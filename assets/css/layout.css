@@ -412,6 +412,7 @@ html[data-nav-transition="push"]::view-transition-old(app-page) {
 html:active-view-transition-type(push)::view-transition-new(app-page),
 html[data-nav-transition="push"]::view-transition-new(app-page) {
   z-index: 2;
+  background: var(--bg-main, #f5f7fb);
   animation: app-page-push-new 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
   box-shadow: -18px 0 34px rgba(31, 35, 41, 0.12);
 }
@@ -419,6 +420,7 @@ html[data-nav-transition="push"]::view-transition-new(app-page) {
 html:active-view-transition-type(pop)::view-transition-old(app-page),
 html[data-nav-transition="pop"]::view-transition-old(app-page) {
   z-index: 2;
+  background: var(--bg-main, #f5f7fb);
   animation: app-page-pop-old 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
   box-shadow: -18px 0 34px rgba(31, 35, 41, 0.12);
 }
@@ -438,8 +440,8 @@ html.nav-fallback-pop .app-nav-layer {
 }
 
 @keyframes app-page-push-old {
-  from { transform: translateX(0); }
-  to { transform: translateX(-20%); }
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-20%); opacity: 0; }
 }
 
 @keyframes app-page-push-new {

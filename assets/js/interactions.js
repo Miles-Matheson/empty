@@ -461,6 +461,8 @@
 
     document.querySelectorAll("[data-action]").forEach((element) => {
       if (element.tagName === "SELECT") return;
+      if (element.__boundAction) return;
+      element.__boundAction = true;
       if (element.tagName === "INPUT" && element.dataset.action === "filter-expert-history") {
         element.addEventListener("input", (event) => {
           const term = event.target.value.toLowerCase();
@@ -494,13 +496,6 @@
           return;
         }
 
-        if (action === "filter-capital-cat") {
-          const category = element.dataset.value;
-          store.update({ capitalCategory: category });
-          render();
-          return;
-        }
-
         if (action === "switch-industry") {
           state.setIndustry(element.dataset.value);
           toast(`已切换为${element.dataset.value}产业链，相关图表和推荐已刷新。`);
@@ -511,6 +506,35 @@
           const current = state.read();
           state.update({ filters: { ...current.filters, region: element.dataset.value } });
           toast(`${element.dataset.value}已加入筛选条件。`);
+          reloadUi();
+        }
+
+        if (action === "apply-time") {
+          const current = state.read();
+          state.update({ filters: { ...current.filters, time: element.dataset.value } });
+          toast(`统计周期已切换为${element.dataset.value}。`);
+          reloadUi();
+        }
+
+        if (action === "apply-enterprise-type") {
+          const current = state.read();
+          state.update({ filters: { ...current.filters, enterpriseType: element.dataset.value } });
+          toast(`企业口径已切换为${element.dataset.value}。`);
+          reloadUi();
+        }
+
+        if (action === "filter-policy-level") {
+          const currentLevel = state.read().policyLevelFilter || "";
+          const nextLevel = currentLevel === element.dataset.level ? "" : element.dataset.level;
+          state.update({ policyLevelFilter: nextLevel });
+          toast(nextLevel ? `已筛选「${nextLevel}」政策。` : "已显示全部层级政策。");
+          reloadUi();
+        }
+
+        if (action === "filter-innovation-region") {
+          const region = element.dataset.value || "全部";
+          state.update({ innovationRegion: region });
+          toast(region === "全部" ? "已展示全国全部挂链成果。" : `已筛选「${region}」挂链成果。`);
           reloadUi();
         }
 
@@ -571,8 +595,19 @@
         }
 
         if (action === "apply-filter") {
-          toast("常用筛选已应用，正在返回对应业务页。");
-          window.setTimeout(() => navigate(window.KZUI.href("dashboard")), 500);
+          const applied = state.applySavedFilter(element.dataset.filterId);
+          toast(applied ? `已应用「${applied.title}」，正在返回对应业务页。` : "常用筛选已应用，正在返回对应业务页。");
+          const targetPage = applied && applied.page === "market" ? "market" : "dashboard";
+          window.setTimeout(() => navigate(window.KZUI.href(targetPage)), 450);
+        }
+
+        if (action === "delete-filter") {
+          const id = element.dataset.filterId;
+          if (id) {
+            state.deleteFilter(id);
+            toast("筛选方案已删除。");
+            reloadUi();
+          }
         }
 
         if (action === "delete-first-filter") {
@@ -594,6 +629,108 @@
           });
           toast(added ? "已加入我的关注，后续动态会进入消息中心。" : "已取消关注。");
           reloadUi();
+        }
+
+        if (action === "unfavorite") {
+          const entityId = element.dataset.entityId;
+          if (entityId) {
+            state.removeFavorite(entityId);
+            toast("已取消关注。");
+            reloadUi();
+          }
+        }
+
+        if (action === "regenerate-report") {
+          const reportId = element.dataset.reportId;
+          const updated = state.regenerateReport(reportId);
+          toast(updated ? "报告已按最新数据重新生成。" : "报告已刷新。");
+          reloadUi();
+        }
+
+        if (action === "delete-report") {
+          const reportId = element.dataset.reportId;
+          if (reportId) {
+            openConfirmModal({
+              title: "确认删除报告",
+              message: "删除后将无法恢复该条本地研判记录，确定继续吗？",
+              confirmText: "确认删除",
+              onConfirm: () => {
+                state.deleteReport(reportId);
+                toast("报告已删除，正在返回报告列表...");
+                window.setTimeout(() => navigate(window.KZUI.href("reports")), 450);
+              }
+            });
+          }
+          return;
+        }
+
+        if (action === "open-enterprise-profile") {
+          openEnterpriseProfileModal();
+          return;
+        }
+
+        if (action === "open-publish-demand") {
+          openPublishDemandModal();
+          return;
+        }
+
+        if (action === "calc-policy-fit") {
+          const box = document.getElementById("policy-calc-box");
+          const resultEl = document.getElementById("policy-calc-result");
+          if (!box || !resultEl) return;
+          const inFujian = document.getElementById("calc-in-fujian")?.checked;
+          const highTech = document.getElementById("calc-high-tech")?.checked;
+          const rdOk = document.getElementById("calc-rd-ratio")?.checked;
+          const score = (inFujian ? 40 : 10) + (highTech ? 35 : 15) + (rdOk ? 25 : 10);
+          const subsidy = box.dataset.policySubsidy || "最高50-200万元";
+          const levelText = score >= 85 ? "高度符合申报条件，建议立即准备材料" : score >= 60 ? "基本符合条件，建议补充佐证材料后申报" : "当前条件匹配偏低，建议先培育高企/研发资质";
+          resultEl.style.background = score >= 85 ? "#f0fdf4" : score >= 60 ? "#fffbeb" : "#fef2f2";
+          resultEl.style.borderColor = score >= 85 ? "#bbf7d0" : score >= 60 ? "#fde68a" : "#fecaca";
+          resultEl.style.color = score >= 85 ? "#166534" : score >= 60 ? "#92400e" : "#991b1b";
+          resultEl.innerHTML = `<strong>测算匹配度：${score}分</strong><br/>结论：${levelText}。<br/>参考扶持力度：${subsidy}`;
+          resultEl.classList.remove("hidden");
+          toast(`测算完成：匹配度 ${score} 分。`);
+          return;
+        }
+
+        if (action === "toggle-thinking") {
+          const box = element.closest("[data-thinking-box]");
+          if (!box) return;
+          const willCollapse = !box.classList.contains("is-collapsed");
+          box.classList.toggle("is-collapsed", willCollapse);
+          element.setAttribute("aria-expanded", String(!willCollapse));
+          const toggleLabel = box.querySelector("[data-thinking-toggle-text]");
+          if (toggleLabel) toggleLabel.textContent = willCollapse ? "查看推理过程 ▾" : "收起推理过程 ▴";
+          return;
+        }
+
+        if (action === "run-agent-combo") {
+          const inputEl = document.getElementById("agentComboInput");
+          const query = (inputEl?.value || "").trim();
+          if (!query) {
+            toast("请输入您想查询的技术问题、专家方向或政策需求。");
+            return;
+          }
+          runAgentComboWithThinking(query);
+          return;
+        }
+
+        if (action === "pick-agent-prompt") {
+          const promptText = element.dataset.prompt || "";
+          const inputEl = document.getElementById("agentComboInput");
+          if (inputEl) inputEl.value = promptText;
+          runAgentComboWithThinking(promptText);
+          return;
+        }
+
+        if (action === "open-booking") {
+          openBookingModal({
+            targetType: element.dataset.targetType || "合作对象",
+            targetId: element.dataset.targetId || "",
+            targetTitle: element.dataset.targetTitle || "目标项目",
+            targetRoute: element.dataset.targetRoute || "mine"
+          });
+          return;
         }
 
         if (action === "toggle-subscription") {
@@ -622,55 +759,83 @@
         if (action === "run-ai") {
           const btn = document.getElementById("run-ai-btn");
           if (btn) {
-            btn.innerText = "正在唤醒智能引擎...";
+            btn.innerText = "正在深度思考中...";
             btn.style.opacity = "0.7";
             btn.style.pointerEvents = "none";
           }
           const valInput = document.getElementById("ai-input-val");
           const textInput = document.getElementById("ai-textarea-val");
-          if(valInput) valInput.setAttribute("readonly", "true");
-          if(textInput) textInput.setAttribute("readonly", "true");
+          const inputVal = (valInput?.value || "").trim() || "当前目标";
+          const textVal = (textInput?.value || "").trim();
+          if (valInput) valInput.setAttribute("readonly", "true");
+          if (textInput) textInput.setAttribute("readonly", "true");
 
-          document.getElementById("ai-processing")?.classList.remove("hidden");
-          setTimeout(() => {
-            document.getElementById("ai-step1")?.classList.remove("hidden");
-            setTimeout(() => {
-              document.getElementById("ai-step2")?.classList.remove("hidden");
-              setTimeout(() => {
-                document.getElementById("ai-step3")?.classList.remove("hidden");
+          const page = document.body.dataset.page;
+          const profile = state.read().enterpriseProfile || {};
+          const processingEl = document.getElementById("ai-processing");
+          const slotEl = document.getElementById("ai-thinking-slot");
+          processingEl?.classList.remove("hidden");
 
-                const page = document.body.dataset.page;
+          let thinkingLines = [];
+          let dynamicAchRes = null;
+          if (page === "achievementMatch") {
+            dynamicAchRes = window.KZUI?.computeDynamicAchievementMatches
+              ? window.KZUI.computeDynamicAchievementMatches(inputVal, textVal)
+              : { total: 219, matchedCount: 5, top: [], terms: [] };
+            const hitWords = dynamicAchRes.terms.slice(0, 4).join(" / ") || inputVal;
+            thinkingLines = [
+              `正在解析成果检索需求「${inputVal}」，提取核心技术特征：${hitWords}…`,
+              `检索高校科技成果库（${dynamicAchRes.total} 项），过滤年份与产业化成熟度…`,
+              `初筛命中 ${dynamicAchRes.matchedCount || dynamicAchRes.top.length} 项相关成果，结合应用场景交叉评估转化可行性…`,
+              `完成技术契合度重排，输出 Top ${dynamicAchRes.top.length || 5} 推荐成果及对接依据。`
+            ];
+          } else if (page === "policyMatch") {
+            thinkingLines = [
+              `读取企业主体「${inputVal}」画像（${profile.region || "福建省"} · ${profile.qualification || "高新技术企业"}）…`,
+              `提取政策匹配标签：${(textVal || "研发补贴、专精特新").slice(0, 28)}…`,
+              `扫描国家 / 省 / 市 / 区四级科技政策库，核验注册地与研发投入门槛…`,
+              `完成申报适配度打分与扶持额度测算，生成高优先级政策清单。`
+            ];
+          } else {
+            thinkingLines = [
+              `正在解析主体「${inputVal}」的供需特征与行业背景…`,
+              `关联福建省重点产业链上下游知识图谱，识别潜在承接能力与技术互补点…`,
+              `并发检索供需案例库与合作企业池，过滤地域与行业约束…`,
+              `完成双向契合度加权排序，生成精准供需对接方案。`
+            ];
+          }
 
-                // 对于成果匹配和专家智寻，如果没有case参数，通过修改URL添加case参数但不跳转
-                if ((page === "achievementMatch" || page === "expertSearch" || page === "policyMatch") && !new URLSearchParams(window.location.search).has("case")) {
-                  const newUrl = new URL(window.location.href);
-                  newUrl.searchParams.set("case", "case-catl");
-                  window.history.replaceState({}, "", newUrl.toString());
-                  // 手动触发页面重新渲染
-                  if (window.KZUI && typeof window.KZUI.render === 'function') {
-                    window.KZUI.render();
-                  }
-                }
+          playAiThinking({
+            container: slotEl,
+            lines: thinkingLines,
+            onComplete: ({ durationLabel }) => {
+              const resultEl = document.getElementById("ai-result");
+              if (page === "achievementMatch" && !new URLSearchParams(window.location.search).has("case") && window.KZUI?.renderDynamicAchievementResultsHtml) {
+                if (resultEl) resultEl.innerHTML = window.KZUI.renderDynamicAchievementResultsHtml(inputVal, textVal);
+              } else if (page === "policyMatch" && !new URLSearchParams(window.location.search).has("case")) {
+                // 保持动态思考胶囊，直接展示政策匹配结果
+              }
+              if (slotEl && window.KZUI?.renderCollapsedThinkingHtml) {
+                slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(thinkingLines, durationLabel);
+              }
+              resultEl?.classList.remove("hidden");
+              document.getElementById("ai-initial")?.classList.add("hidden");
+              bind();
+              toast("AI 深度研判已完成，匹配结果已生成。");
 
-                document.getElementById("ai-result")?.classList.remove("hidden");
-                document.getElementById("ai-initial")?.classList.add("hidden");
-                toast("AI 研判已完成，匹配结果已生成。");
+              if (page === "needMatch") {
+                const resultUrl = new URL(window.location.href);
+                resultUrl.searchParams.set("view", "results");
+                window.history.replaceState({}, "", resultUrl);
+              }
 
-                if (document.body.dataset.page === "needMatch") {
-                  const resultUrl = new URL(window.location.href);
-                  resultUrl.searchParams.set("view", "results");
-                  window.history.replaceState({}, "", resultUrl);
-                }
-
-                const target = document.getElementById("ai-result");
-                const screen = document.querySelector(".app-screen");
-                if (target && screen) {
-                  const targetTop = target.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - 14;
-                  screen.scrollTop = targetTop;
-                }
-              }, 1500);
-            }, 1200);
-          }, 800);
+              const screen = document.querySelector(".app-screen");
+              if (processingEl && screen) {
+                const targetTop = processingEl.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - 12;
+                screen.scrollTop = Math.max(0, targetTop);
+              }
+            }
+          });
         }
 
         if (action === "predict-enterprise") {
@@ -681,33 +846,50 @@
           }
           const btn = document.getElementById("predict-btn");
           if (btn) {
-            btn.innerText = "正在调用预测模型...";
+            btn.innerText = "正在深度推演...";
             btn.style.opacity = "0.7";
             btn.style.pointerEvents = "none";
           }
           const input = document.getElementById("enterpriseInput");
-          if(input) input.setAttribute("readonly", "true");
+          if (input) input.setAttribute("readonly", "true");
 
-          document.getElementById("predict-processing")?.classList.remove("hidden");
-          setTimeout(() => {
-            document.getElementById("predict-step1")?.classList.remove("hidden");
-            setTimeout(() => {
-              document.getElementById("predict-step2")?.classList.remove("hidden");
-              setTimeout(() => {
-                document.getElementById("predict-step3")?.classList.remove("hidden");
-                document.getElementById("predict-result")?.classList.remove("hidden");
-                document.getElementById("predict-initial")?.classList.add("hidden");
-                toast("技术需求预测已生成。");
-                
-                const target = document.getElementById("predict-result");
-                const screen = document.querySelector(".app-screen");
-                if (target && screen) {
-                  const targetTop = target.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - 14;
-                  screen.scrollTop = targetTop;
-                }
-              }, 1500);
-            }, 1200);
-          }, 800);
+          const profile = state.read().enterpriseProfile || {};
+          const processingEl = document.getElementById("predict-processing");
+          const slotEl = document.getElementById("predict-thinking-slot");
+          processingEl?.classList.remove("hidden");
+
+          const predictLines = [
+            `正在拉取「${value}」企业主体画像（${profile.industry || "重点产业"} · 研发投入占比 ${profile.rdRatio || "6.5%"}）…`,
+            `分析近 3 年专利布局趋势与所在产业链上下游技术瓶颈…`,
+            `关联全国高校院所科研团队库，推演未来 12–18 个月高优先级技术攻关需求…`,
+            `已完成技术需求优先级排序与高校团队契合度预评估。`
+          ];
+
+          playAiThinking({
+            container: slotEl,
+            lines: predictLines,
+            onComplete: ({ durationLabel }) => {
+              if (slotEl && window.KZUI?.renderCollapsedThinkingHtml) {
+                slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(predictLines, durationLabel);
+              }
+              document.getElementById("predict-result")?.classList.remove("hidden");
+              document.getElementById("predict-initial")?.classList.add("hidden");
+              const enterpriseLabel = document.getElementById("predict-enterprise-label");
+              if (enterpriseLabel) enterpriseLabel.textContent = value;
+              document.querySelectorAll('[data-action="generate-prediction-report"]').forEach((reportBtn) => {
+                const suffix = reportBtn.dataset.reportSuffix || "技术预测报告";
+                reportBtn.dataset.title = `${value}${suffix}`;
+              });
+              bind();
+              toast(`已为「${value}」生成技术需求预测。`);
+
+              const screen = document.querySelector(".app-screen");
+              if (processingEl && screen) {
+                const targetTop = processingEl.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - 12;
+                screen.scrollTop = Math.max(0, targetTop);
+              }
+            }
+          });
         }
 
         if (action === "show-teams") {
@@ -767,13 +949,31 @@
         }
 
         if (action === "save-expert-search") {
-          const query = document.getElementById("expert-query").value.trim() || "新能源";
-          const results = Array.from(document.querySelectorAll(".expert-card[data-expert-id]"))
-            .map((card) => card.dataset.expertName)
+          const inputEl = document.getElementById("expertSearchInput") || document.getElementById("expert-query");
+          const activeChip = document.querySelector(".chip-row .chip.active");
+          const tagLabel = activeChip && activeChip.dataset.tag && activeChip.dataset.tag !== "全部" ? activeChip.dataset.tag : "";
+          const query = (inputEl?.value || "").trim() || tagLabel || "全部领域专家";
+          let titleNodes = document.querySelectorAll("#expert-results-container .row-title-text");
+          if (!titleNodes.length) {
+            titleNodes = document.querySelectorAll(".expert-card[data-expert-id]");
+          }
+          let results = Array.from(titleNodes)
+            .map((node) => node.dataset?.expertName || node.textContent?.trim())
             .filter(Boolean);
+          results = Array.from(new Set(results)).slice(0, 6);
+          if (!results.length) {
+            toast("当前暂无可保存的检索结果。");
+            return;
+          }
           state.addExpertHistory(query, results);
-          toast("结果已持久化保存！即将进入回溯库...");
-          setTimeout(() => navigate(window.KZUI.href("expertHistory")), 1500);
+          toast("检索结果已保存，正在进入回溯库...");
+          setTimeout(() => navigate(window.KZUI.href("expertHistory")), 800);
+        }
+
+        if (action === "clear-new-home-search") {
+          state.update({ newHomeQuery: "" });
+          reloadUi();
+          return;
         }
 
         if (action === "nav-expert-search") {
@@ -782,24 +982,9 @@
         }
 
         if (action === "run-node-report") {
-          const title = element.dataset.title;
+          const title = element.dataset.title || "核心节点研判简报";
           state.update({ pendingReportTitle: title });
           navigate(window.KZUI.href("nodeReportGenerating"));
-          
-          setTimeout(() => {
-            document.getElementById("node-report-step2")?.classList.remove("hidden");
-            document.getElementById("node-report-step2")?.classList.add("active");
-            setTimeout(() => {
-              document.getElementById("node-report-step3")?.classList.remove("hidden");
-              document.getElementById("node-report-step3")?.classList.add("active");
-              setTimeout(() => {
-                const finalTitle = window.KZState.read().pendingReportTitle || "核心节点研判简报";
-                const report = window.KZState.addReport(finalTitle, "产业链预警与研判");
-                toast("报告已生成，正在为您打开...");
-                setTimeout(() => navigate(window.KZUI.href("reportView", { id: report.id })), 1000);
-              }, 1000);
-            }, 1500);
-          }, 800);
         }
 
         // 三个筛选项已改为 <select>，由上面的 change 监听处理。
@@ -844,14 +1029,14 @@
     if (toggleHomeBtn && !toggleHomeBtn.__boundToggle) {
       toggleHomeBtn.__boundToggle = true;
       toggleHomeBtn.addEventListener("click", () => {
-        const currentMode = localStorage.getItem("kz-home-mode") || "new";
-        const newMode = currentMode === "new" ? "classic" : "new";
+        const isCurrentlyNew = document.body.dataset.page === "newHome";
+        const newMode = isCurrentlyNew ? "classic" : "new";
         localStorage.setItem("kz-home-mode", newMode);
         const inPages = window.location.pathname.includes("/pages/");
         const targetUrl = newMode === "new"
           ? (inPages ? "../pages/new-home.html" : "pages/new-home.html")
           : (inPages ? "../index.html" : "index.html");
-        toast(newMode === "new" ? "已切换到新版首页" : "已切换到经典首页");
+        toast(newMode === "new" ? "已切换到企业服务端首页" : "已切换到产业分析端首页");
         setTimeout(() => {
           window.location.href = targetUrl;
         }, 300);
@@ -859,9 +1044,382 @@
     }
   }
 
+  function playAiThinking({ container, lines = [], stepMs = 520, onComplete }) {
+    if (window.__kzThinkingCleanup) {
+      window.__kzThinkingCleanup();
+      window.__kzThinkingCleanup = null;
+    }
+    if (!container || !lines.length) {
+      if (typeof onComplete === "function") onComplete({ durationLabel: "0.8 秒" });
+      return;
+    }
+
+    const startTime = Date.now();
+    const timers = [];
+    let finished = false;
+
+    container.innerHTML = `
+      <div class="ai-thinking-box" data-thinking-box>
+        <div class="ai-thinking-head" style="cursor:default;">
+          <span class="ai-thinking-head-left">
+            <span class="ai-thinking-dot"></span>
+            <span data-thinking-status>科创智链 AI 正在深度思考（0.1 秒）…</span>
+          </span>
+          <span class="ai-thinking-toggle">推理中</span>
+        </div>
+        <div class="ai-thinking-body">
+          <div class="ai-thinking-lines" data-thinking-lines></div>
+        </div>
+      </div>
+    `;
+
+    const statusEl = container.querySelector("[data-thinking-status]");
+    const linesEl = container.querySelector("[data-thinking-lines]");
+
+    const tickInterval = window.setInterval(() => {
+      if (finished) return;
+      const elapsed = Math.max(0.1, (Date.now() - startTime) / 1000).toFixed(1);
+      if (statusEl) statusEl.textContent = `科创智链 AI 正在深度思考（${elapsed} 秒）…`;
+    }, 100);
+
+    const cleanup = () => {
+      finished = true;
+      window.clearInterval(tickInterval);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+    window.__kzThinkingCleanup = cleanup;
+
+    const streamLine = (index) => {
+      if (finished) return;
+      if (index >= lines.length) {
+        const doneTimer = window.setTimeout(() => {
+          if (finished) return;
+          const durationLabel = `${Math.max(1.2, (Date.now() - startTime) / 1000).toFixed(1)} 秒`;
+          cleanup();
+          window.__kzThinkingCleanup = null;
+          if (typeof onComplete === "function") onComplete({ durationLabel });
+        }, 260);
+        timers.push(doneTimer);
+        return;
+      }
+
+      const fullText = String(lines[index] || "");
+      const lineNode = document.createElement("div");
+      lineNode.className = "ai-thinking-line";
+      const textSpan = document.createElement("span");
+      const cursorSpan = document.createElement("span");
+      cursorSpan.className = "ai-thinking-cursor";
+      lineNode.appendChild(textSpan);
+      lineNode.appendChild(cursorSpan);
+      linesEl.appendChild(lineNode);
+
+      const chars = Array.from(fullText);
+      const chunks = Math.min(10, Math.max(4, Math.ceil(chars.length / 4)));
+      const chunkSize = Math.ceil(chars.length / chunks);
+      const charDelay = Math.max(24, Math.floor((stepMs - 90) / chunks));
+      let pos = 0;
+
+      const stepChar = () => {
+        if (finished) return;
+        pos = Math.min(chars.length, pos + chunkSize);
+        textSpan.textContent = chars.slice(0, pos).join("");
+        if (pos < chars.length) {
+          timers.push(window.setTimeout(stepChar, charDelay));
+        } else {
+          cursorSpan.remove();
+          timers.push(window.setTimeout(() => streamLine(index + 1), 90));
+        }
+      };
+      stepChar();
+    };
+
+    streamLine(0);
+  }
+
+  function runAgentComboWithThinking(query) {
+    state.update({ agentQuery: query });
+    const container = document.getElementById("agent-combo-result");
+    if (!container || !window.KZUI || typeof window.KZUI.computeAgentComboData !== "function") return;
+    const combo = window.KZUI.computeAgentComboData(query);
+    const domainText = combo.domainLabels.length ? combo.domainLabels.join(" / ") : query.slice(0, 14);
+    const enterpriseName = (combo.profile && combo.profile.name) || "当前企业主体";
+    const thinkingLines = [
+      `正在解析用户意图「${query}」及企业画像（${enterpriseName}）…`,
+      `提取核心技术语义：${domainText}，自动扩展同义技术图谱…`,
+      `并发检索高校专家库（${combo.teacherTotal} 位）与科技成果库（${combo.achievementTotal} 项），初筛命中 ${combo.experts.length} 位高契合专家、${combo.achievements.length} 项相关成果…`,
+      `结合福建省四级政策库（${combo.policyTotal} 项）交叉校验申报门槛，正在生成四链组合对接方案。`
+    ];
+
+    playAiThinking({
+      container,
+      lines: thinkingLines,
+      onComplete: ({ durationLabel }) => {
+        container.innerHTML = window.KZUI.renderAgentComboResultHtml(query, {
+          thinkingLines,
+          durationLabel
+        });
+        bind();
+        toast("AI 深度思考完成，已生成专家/成果/政策组合方案。");
+      }
+    });
+  }
+
+  function openConfirmModal({ title, message, confirmText = "确认", onConfirm }) {
+    document.getElementById("kz-confirm-modal")?.remove();
+    const shell = document.querySelector(".phone-shell") || document.body;
+    const overlay = document.createElement("div");
+    overlay.id = "kz-confirm-modal";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:center;justify-content:center;padding:20px;";
+    overlay.innerHTML = `
+      <div style="width:100%;max-width:340px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);">
+        <div id="kz-confirm-title" style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:8px;"></div>
+        <div id="kz-confirm-msg" style="font-size:13px;color:#475569;line-height:1.5;margin-bottom:16px;"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="kz-confirm-cancel" class="ghost-btn" style="flex:1;">取消</button>
+          <button type="button" id="kz-confirm-ok" class="danger-btn" style="flex:1;"></button>
+        </div>
+      </div>
+    `;
+    shell.appendChild(overlay);
+    overlay.querySelector("#kz-confirm-title").textContent = title;
+    overlay.querySelector("#kz-confirm-msg").textContent = message;
+    overlay.querySelector("#kz-confirm-ok").textContent = confirmText;
+    const close = () => overlay.remove();
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    overlay.querySelector("#kz-confirm-cancel")?.addEventListener("click", close);
+    overlay.querySelector("#kz-confirm-ok")?.addEventListener("click", () => {
+      close();
+      if (typeof onConfirm === "function") onConfirm();
+    });
+  }
+
+  function openEnterpriseProfileModal() {
+    document.getElementById("kz-profile-modal")?.remove();
+    const profile = state.read().enterpriseProfile || {};
+    const shell = document.querySelector(".phone-shell") || document.body;
+    const overlay = document.createElement("div");
+    overlay.id = "kz-profile-modal";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;";
+    overlay.innerHTML = `
+      <div style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);max-height:85vh;overflow-y:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div>
+            <div style="font-size:16px;font-weight:700;color:#0f172a;">编辑我的企业档案</div>
+            <div style="font-size:12px;color:#64748b;margin-top:2px;">保存后将自动联动政策测算、需求预测与对接预约</div>
+          </div>
+          <button type="button" id="kz-profile-close" style="border:none;background:#f1f5f9;color:#475569;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;">×</button>
+        </div>
+        <form id="kz-profile-form" style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>企业名称 *</span><input name="name" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>所属行业</span><input name="industry" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>所在设区市</span><input name="region" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>企业资质</span><input name="qualification" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>研发投入占比</span><input name="rdRatio" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>联系人</span><input name="contactName" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>联系电话</span><input name="phone" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button type="button" id="kz-profile-cancel" class="ghost-btn" style="flex:1;">取消</button>
+            <button type="submit" class="action-btn" style="flex:1;">保存企业档案</button>
+          </div>
+        </form>
+      </div>
+    `;
+    shell.appendChild(overlay);
+    const form = overlay.querySelector("#kz-profile-form");
+    ["name", "industry", "region", "qualification", "rdRatio", "contactName", "phone"].forEach((k) => {
+      if (form.elements[k]) form.elements[k].value = profile[k] || "";
+    });
+    const close = () => overlay.remove();
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    overlay.querySelector("#kz-profile-close")?.addEventListener("click", close);
+    overlay.querySelector("#kz-profile-cancel")?.addEventListener("click", close);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      state.updateEnterpriseProfile({
+        name: String(fd.get("name") || "").trim(),
+        industry: String(fd.get("industry") || "").trim() || "电子信息",
+        region: String(fd.get("region") || "").trim() || "福州市",
+        qualification: String(fd.get("qualification") || "").trim() || "高新技术企业",
+        rdRatio: String(fd.get("rdRatio") || "").trim() || "5%",
+        contactName: String(fd.get("contactName") || "").trim() || "张明",
+        phone: String(fd.get("phone") || "").trim() || "138-0000-8888"
+      });
+      close();
+      toast("企业档案已更新并同步至全站匹配引擎。");
+      reloadUi();
+    });
+  }
+
+  function openPublishDemandModal() {
+    document.getElementById("kz-demand-modal")?.remove();
+    const profile = state.read().enterpriseProfile || {};
+    const shell = document.querySelector(".phone-shell") || document.body;
+    const overlay = document.createElement("div");
+    overlay.id = "kz-demand-modal";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;";
+    overlay.innerHTML = `
+      <div style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div>
+            <div style="font-size:16px;font-weight:700;color:#0f172a;">发布企业科创需求</div>
+            <div style="font-size:12px;color:#64748b;margin-top:2px;">发布后立即上线需求广场并触发智能匹配</div>
+          </div>
+          <button type="button" id="kz-demand-close" style="border:none;background:#f1f5f9;color:#475569;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;">×</button>
+        </div>
+        <form id="kz-demand-form" style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>需求标题 *</span><input name="title" required placeholder="例如：高导热碳化硅功率模块封装工艺攻关" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>需求类型</span><select name="demandType" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;"><option value="技术需求">技术需求</option><option value="人才需求">人才需求</option><option value="成果需求">成果需求</option><option value="产学研">产学研</option><option value="资金需求">资金需求</option></select></label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>紧急程度</span><select name="urgency" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;"><option value="紧急">紧急</option><option value="高优先">高优先</option><option value="常规">常规</option></select></label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>所属领域</span><input name="field" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>技术难点与合作要求</span><textarea name="difficulty" rows="3" placeholder="简述关键技术指标、中试条件或预算区间..." style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;resize:none;"></textarea></label>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button type="button" id="kz-demand-cancel" class="ghost-btn" style="flex:1;">取消</button>
+            <button type="submit" class="action-btn" style="flex:1;">立即发布</button>
+          </div>
+        </form>
+      </div>
+    `;
+    shell.appendChild(overlay);
+    const form = overlay.querySelector("#kz-demand-form");
+    if (form.elements.field) form.elements.field.value = profile.industry || "电子信息";
+    const close = () => overlay.remove();
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    overlay.querySelector("#kz-demand-close")?.addEventListener("click", close);
+    overlay.querySelector("#kz-demand-cancel")?.addEventListener("click", close);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const title = String(fd.get("title") || "").trim();
+      if (!title) {
+        toast("请填写需求标题。");
+        return;
+      }
+      state.addDemand({
+        title,
+        demandType: String(fd.get("demandType") || "技术需求"),
+        urgency: String(fd.get("urgency") || "紧急"),
+        field: String(fd.get("field") || profile.industry || "电子信息").trim(),
+        difficulty: String(fd.get("difficulty") || "").trim() || "寻求省内外高校及科研团队联合技术攻关。"
+      });
+      close();
+      toast("需求发布成功！已置顶展示在「需求广场」。");
+      reloadUi();
+    });
+  }
+
+  function openBookingModal(target) {
+    document.getElementById("kz-booking-modal")?.remove();
+    const profile = state.read().enterpriseProfile || {};
+    const shell = document.querySelector(".phone-shell") || document.body;
+    const overlay = document.createElement("div");
+    overlay.id = "kz-booking-modal";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;";
+    const actionName = target.targetType === "金融产品" ? "金融咨询预约" : "产学研对接预约";
+    overlay.innerHTML = `
+      <div style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);font-family:inherit;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div>
+            <div style="font-size:16px;font-weight:700;color:#0f172a;">${actionName}</div>
+            <div id="kz-booking-target-title" style="font-size:12px;color:#64748b;margin-top:2px;"></div>
+          </div>
+          <button type="button" id="kz-booking-close" style="border:none;background:#f1f5f9;color:#475569;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;">×</button>
+        </div>
+        <form id="kz-booking-form" style="display:flex;flex-direction:column;gap:10px;">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;">
+            <span>联系人姓名 *</span>
+            <input name="contactName" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;">
+            <span>所属企业/单位 *</span>
+            <input name="orgName" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;">
+            <span>联系电话 *</span>
+            <input name="phone" required placeholder="请输入手机号或固话" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;">
+            <span>对接需求简述</span>
+            <textarea name="note" rows="3" placeholder="简述合作意向、期望沟通时间或技术指标..." style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;resize:none;"></textarea>
+          </label>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button type="button" id="kz-booking-cancel" class="ghost-btn" style="flex:1;">取消</button>
+            <button type="submit" class="action-btn" style="flex:1;">提交预约</button>
+          </div>
+        </form>
+      </div>
+    `;
+    shell.appendChild(overlay);
+    const bForm = overlay.querySelector("#kz-booking-form");
+    if (bForm) {
+      bForm.elements.contactName.value = profile.contactName || "张明";
+      bForm.elements.orgName.value = profile.name || "福建智链微电子科技有限公司";
+      bForm.elements.phone.value = profile.phone || "138-0000-8888";
+    }
+    const titleEl = overlay.querySelector("#kz-booking-target-title");
+    if (titleEl) titleEl.textContent = `对象：${target.targetTitle || ""}`;
+    const close = () => overlay.remove();
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) close();
+    });
+    overlay.querySelector("#kz-booking-close")?.addEventListener("click", close);
+    overlay.querySelector("#kz-booking-cancel")?.addEventListener("click", close);
+    overlay.querySelector("#kz-booking-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const contactName = String(formData.get("contactName") || "").trim();
+      const orgName = String(formData.get("orgName") || "").trim();
+      const phone = String(formData.get("phone") || "").trim();
+      const note = String(formData.get("note") || "").trim();
+      if (!contactName || !phone) {
+        toast("请填写联系人和联系电话。");
+        return;
+      }
+      state.addAppointment({
+        ...target,
+        contactName,
+        orgName,
+        phone,
+        note
+      });
+      close();
+      toast("预约已提交，可在「我的工作台」和「消息中心」查看进度。");
+    });
+  }
+
+  function runNodeReportProgress() {
+    if (document.body.dataset.page !== "nodeReportGenerating" || window.__kzNodeReportRunning) return;
+    window.__kzNodeReportRunning = true;
+    window.setTimeout(() => {
+      const step2 = document.getElementById("node-report-step2");
+      step2?.classList.remove("hidden");
+      step2?.classList.add("active");
+      window.setTimeout(() => {
+        const step3 = document.getElementById("node-report-step3");
+        step3?.classList.remove("hidden");
+        step3?.classList.add("active");
+        window.setTimeout(() => {
+          const finalTitle = state.read().pendingReportTitle || "核心节点研判简报";
+          const report = state.addReport(finalTitle, "产业链预警与研判");
+          toast("报告已生成，正在为您打开...");
+          window.setTimeout(() => navigate(window.KZUI.href("reportView", { id: report.id })), 800);
+        }, 900);
+      }, 1100);
+    }, 600);
+  }
+
   if (document.body.dataset.page === "home" && !window.location.search.includes("industry")) {
     state.update({ selectedIndustry: "电子信息" });
   }
   window.KZUI.render();
   bind();
+  runNodeReportProgress();
 })();

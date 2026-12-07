@@ -2,6 +2,7 @@
   const NAV_INTENT_KEY = "kz-nav-transition-intent";
   const PRIMARY_PATHS = new Set([
     "/index.html",
+    "/pages/new-home.html",
     "/pages/market.html",
     "/pages/agent.html",
     "/pages/mine.html"
