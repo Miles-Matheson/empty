@@ -1,0 +1,30 @@
+{
+  "name": "kz-collected-data-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lossless collection and normalization pipeline for university teacher and achievement data.",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "test": "mocha --timeout 15000 \"test/data-collection/**/*.test.cjs\"",
+    "data:collect": "node scripts/data-collection/cli.cjs collect",
+    "data:build": "node scripts/data-collection/cli.cjs build",
+    "data:validate": "node scripts/data-collection/cli.cjs validate",
+    "data:all": "node scripts/data-collection/cli.cjs all"
+  },
+  "engines": {
+    "node": ">=14.21"
+  },
+  "dependencies": {
+    "abort-controller": "3.0.0",
+    "cheerio": "1.0.0-rc.12",
+    "markdown-it": "13.0.2",
+    "mime-types": "2.1.35",
+    "node-fetch": "2.7.0",
+    "robots-parser": "3.0.1",
+    "sanitize-html": "2.11.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "mocha": "10.2.0"
+  }
+}

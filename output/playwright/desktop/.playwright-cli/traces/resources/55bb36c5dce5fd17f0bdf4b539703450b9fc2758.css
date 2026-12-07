@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light;
+  --device-w: 402px;
+  --device-h: 874px;
+
+  /* ─── Typography Scale ──────────────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+
+  --text-xs:   12px;
+  --text-sm:   13px;
+  --text-base: 14px;
+  --text-md:   16px;
+  --text-lg:   18px;
+  --text-xl:   22px;
+  --text-2xl:  28px;
+  --text-3xl:  36px;
+
+  --fw-normal:   400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  --lh-tight:  1.2;
+  --lh-snug:   1.4;
+  --lh-normal: 1.5;
+
+  --ls-normal: 0;
+
+  /* ─── Spacing (4px grid) ────────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+
+  /* ─── Border Radius ─────────────────────────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  /* ─── B-End Tech Shadows & Borders ──────────────────────────────── */
+  --shadow-float: none;
+  --shadow-card:  none;
+  --shadow-btn:   none;
+
+  --shadow-soft:  var(--shadow-float);
+  --shadow-glass: var(--shadow-card);
+  --shadow-deep:  var(--shadow-float);
+
+  /* ─── Ant Design 5 / Ant Design Mobile palette ─────────────────── */
+  /* Backgrounds */
+  --bg-app:    #F5F5F5;
+  --bg-card:   #FFFFFF;
+  --bg-elevated:#FFFFFF;
+  --bg-subtle: #FAFAFA;
+  --bg-hover:  #F5F5F5;
+  
+  /* Text */
+  --text-primary:   #1F1F1F;
+  --text-secondary: #595959;
+  --text-tertiary:  #8C8C8C;
+  --text-inverse:   #FFFFFF;
+
+  /* Brand / Action */
+  --brand-primary:  #1677FF;
+  --brand-gradient: #1677FF;
+  --brand-subtle:   #E6F4FF;
+  
+  /* Semantic */
+  --color-ai:       #1677FF;
+  --color-ai-bg:    #E6F4FF;
+  --color-success:  #52C41A;
+  --color-success-bg:#F6FFED;
+  --color-warning:  #FAAD14;
+  --color-warning-bg:#FFFBE6;
+  --color-danger:   #FF4D4F;
+  --color-danger-bg:#FFF2F0;
+
+  /* Dividers */
+  --divider:        #F0F0F0;
+  --divider-strong: #D9D9D9;
+
+  /* Legacy aliases for JS */
+  --primary:        var(--brand-primary);
+  --primary-strong: #0958D9;
+  --ai:             var(--color-ai);
+  --ai-strong:      #0958D9;
+  --success:        var(--color-success);
+  --warning:        var(--color-warning);
+  --danger:         var(--color-danger);
+  --line:           var(--divider);
+  --line-strong:    var(--divider-strong);
+  --text-main:      var(--text-primary);
+  --text-muted:     var(--text-secondary);
+  --text-soft:      var(--text-tertiary);
+  --surface:        var(--bg-card);
+  --surface-soft:   var(--bg-subtle);
+
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  background: #E5E7EB;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  border: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(22, 119, 255, 0.45);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

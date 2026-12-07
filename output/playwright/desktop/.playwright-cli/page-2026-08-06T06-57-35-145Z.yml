@@ -1,0 +1,53 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e3]:
+    - generic "科创智链AI" [ref=f2e4]:
+      - link "返回人才雷达" [ref=f2e5] [cursor=pointer]:
+        - /url: ./talent-radar.html
+        - text: ←
+      - generic [ref=f2e6]: KZ
+    - generic [ref=f2e8]:
+      - generic [ref=f2e9]: 教师研究档案
+      - generic [ref=f2e10]: 真实采集数据
+  - main [ref=f2e12]:
+    - region [ref=f2e13]:
+      - img "陈明志教师照片" [ref=f2e15]
+      - generic [ref=f2e16]:
+        - paragraph [ref=f2e17]: RESEARCH PROFILE / 75CA4F
+        - heading "陈明志" [level=1] [ref=f2e18]
+        - paragraph [ref=f2e19]:
+          - generic [ref=f2e20]: 福州大学
+          - generic [ref=f2e21]: 教授
+          - generic [ref=f2e22]: 博士生导师
+        - generic [ref=f2e23]: 博士
+      - generic "当前档案重点" [ref=f2e25]:
+        - generic [ref=f2e27]: 基础资料
+        - generic [ref=f2e28]: 0 TYPES / VERIFIED
+    - generic [ref=f2e29]:
+      - complementary [ref=f2e30]:
+        - generic [ref=f2e31]:
+          - heading "成果索引" [level=2] [ref=f2e32]
+          - tablist "成果栏目"
+        - generic [ref=f2e33]:
+          - heading "来源与联系" [level=2] [ref=f2e34]
+          - generic [ref=f2e36]:
+            - term [ref=f2e37]: 邮箱
+            - definition [ref=f2e38]: mchen@fzu.edu.cn
+          - link "查看官方主页" [ref=f2e39] [cursor=pointer]:
+            - /url: https://ccds.fzu.edu.cn/info/1240/10296.htm
+            - text: 查看官方主页
+            - generic [ref=f2e40]: ↗
+      - generic [ref=f2e41]:
+        - region [ref=f2e42]:
+          - generic [ref=f2e44]:
+            - heading "人物概览" [level=2] [ref=f2e45]
+            - paragraph [ref=f2e46]: 来源栏目 · 正文
+          - generic [ref=f2e47]:
+            - paragraph [ref=f2e48]: 陈明志，博士/教授级高工，博士生导师，中共党员，北卡科技有限公司创办人兼CEO。系国家级重大人才计划专家、国务院政府特殊津贴专家、国家科技部科技创新创业人才等，长期从事加密通信领域科研与产业化。作为第一完成人，拥有知识产权100余项，其中发明专利40多项；并获得国家保密科技奖、福建省专利奖一等奖、紫金科技创新奖、福建省科技进步二等奖等。兼任中国科协全国委员会委员、福建省人民政府顾问、福建省党代表、北京市东城区政协委员、欧美同学会总会理事、中国计算机学会（CCF）高级会员、中国密码学会高级会员、中国工程科技发展战略福建研究院学术委员、福建省欧美同学会副会长、福州市人才发展促进会常务副会长等。本课题组与知名企业合作联培，不仅学习理论知识，还可进行工程实践，欢迎有计算机相关背景、勤奋好学的同学们发邮件咨询！
+            - button "展开概览" [ref=f2e49] [cursor=pointer]
+        - region [ref=f2e50]:
+          - generic [ref=f2e52]:
+            - generic [ref=f2e53]:
+              - heading "研究与教学成果" [level=2] [ref=f2e54]
+              - paragraph [ref=f2e55]: 福州大学官方教师主页栏目
+            - generic [ref=f2e56]: 0 个有效类别
+          - generic [ref=f2e57]: 当前官方主页未收录可展示的成果栏目。

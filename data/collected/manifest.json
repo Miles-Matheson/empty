@@ -1,0 +1,2601 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-08-07T05:49:13.637Z",
+  "sourceRoot": "采集数据",
+  "counts": {
+    "sourceRecords": 321,
+    "teachers": 102,
+    "achievements": 219,
+    "byUniversity": {
+      "福州大学": {
+        "teachers": 52,
+        "achievements": 117
+      },
+      "浙江大学": {
+        "teachers": 50,
+        "achievements": 102
+      }
+    }
+  },
+  "sourceFiles": [
+    {
+      "id": "achievement-fzu-b3f703e049a7f910",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/2003-2004年全局性长期旱情对福建省农业用地结构影响的定量分析及对策研究.md",
+      "sourceBytes": 2028,
+      "sha256": "462491f43adea1544f51cff68121e4ef627066266e0b1c2d248974e36fb7c415"
+    },
+    {
+      "id": "achievement-fzu-6d947a989414bd9c",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/薄壁钢管混凝土理论及应用关键技术研究.md",
+      "sourceBytes": 3005,
+      "sha256": "7d24c3a892654dc8eb5ece978f5c5f72d280f3177e63a336347b98dd9a621cd0"
+    },
+    {
+      "id": "achievement-fzu-fe48c146bac47672",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/不确定非线性系统的鲁棒H∞控制及应用研究.md",
+      "sourceBytes": 2819,
+      "sha256": "6c436059d6c38cccf79d6d983fb1aea2c90bebfda54530c545288c0abf0c388b"
+    },
+    {
+      "id": "achievement-fzu-7bbb8a91c67fe60e",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/常微分方程线性化与Hill方程的研究.md",
+      "sourceBytes": 3083,
+      "sha256": "c4ebf30d877c7dc9426bf922f5743593d89aec7ebc09a8a5af8555ef0e46479f"
+    },
+    {
+      "id": "achievement-fzu-3d808b864e095cc6",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/超大规模集成电路版图设计中的图论与算法.md",
+      "sourceBytes": 3789,
+      "sha256": "aea726414adc66a9d400912d4576bc178168fe36df48fc25f81714e25255e743"
+    },
+    {
+      "id": "achievement-fzu-05a40c1b4a8cc07d",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/超环面行星蜗杆传动关键技术研究.md",
+      "sourceBytes": 1993,
+      "sha256": "cf22c8134c99d83a009b902707f5564ebb6bff458409647a470a090a55a38697"
+    },
+    {
+      "id": "achievement-fzu-238e712816a318b6",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/从荷叶中分离纯化荷叶碱和荷叶黄酮技术.md",
+      "sourceBytes": 2261,
+      "sha256": "e13b308b68dfa55544c0d3f551ed89be6d5a0c196c212d5143dc6c8f2af14204"
+    },
+    {
+      "id": "achievement-fzu-3f1b0935b9dd7be5",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/达到欧Ⅲ欧Ⅳ排放限值的汽车尾气净化器研发.md",
+      "sourceBytes": 3377,
+      "sha256": "b357f5024ce57d9db1501b74d9de311d801b25febfdd128986c51046506fe9da"
+    },
+    {
+      "id": "achievement-fzu-4a5d311851700a1c",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/大开间组合桁架叠合楼面系统设计与应用关键技术研究.md",
+      "sourceBytes": 1212,
+      "sha256": "b0732dc00a1ef25825186770e8bfcbb88c30aaa7865027c1faef650d58c9de4b"
+    },
+    {
+      "id": "achievement-fzu-c24c406307622be2",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/大型结构健康监测若干关键技术研究.md",
+      "sourceBytes": 2823,
+      "sha256": "e9773b6eeb717d32bdd59108d9662117f4dc533b58dabbe7147c22ba366499b8"
+    },
+    {
+      "id": "achievement-fzu-a2be14f8348828cd",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/电磁系统仿真优化设计平台.md",
+      "sourceBytes": 2855,
+      "sha256": "2d8d6f13c7d21a5b8c8a0cd4021a6116b94444b180de61b90d400335812b82e0"
+    },
+    {
+      "id": "achievement-fzu-f5ddb5e473c7421f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/豆科植物种子中系列生物防御蛋白的研究.md",
+      "sourceBytes": 2871,
+      "sha256": "90bc161e31164a4abe6b3e4541e0e5ed68a46e1785d63cb4663370e670511884"
+    },
+    {
+      "id": "achievement-fzu-87244575836e5eb4",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/多变量先进控制器的开发.md",
+      "sourceBytes": 2988,
+      "sha256": "6a8ecf2700da018717184c1ec0afa56bba1b6c3183bf008ab1125b6d36b28194"
+    },
+    {
+      "id": "achievement-fzu-b10c5fd185328972",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/多孔塑料光纤传感探头的理论及应用研究.md",
+      "sourceBytes": 3019,
+      "sha256": "ef8c067c3730c6eb9a0bc827e14298c16b07fb0e7235ad9c76520a3f50eb93ea"
+    },
+    {
+      "id": "achievement-fzu-e2e94a4d32ab2802",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/多源异构环境空间数据的多尺度挖掘算法及可视化.md",
+      "sourceBytes": 2837,
+      "sha256": "974f7f1cfb3ef11971d3e0f2062cea3d29cb6528e5248166ce856197db869256"
+    },
+    {
+      "id": "achievement-fzu-39216f18be8f3d44",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/反应精馏成套开发技术及工业应用.md",
+      "sourceBytes": 3665,
+      "sha256": "83f175e97854c7bc288629b156099e1310d5b00ac6f9f65b8baba3da89a2ab8d"
+    },
+    {
+      "id": "achievement-fzu-991dd5a5db84cbfb",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/非晶态Fe-Ni-P合金的电沉积及其镀层性能.md",
+      "sourceBytes": 5918,
+      "sha256": "53373a57d58c5c9ba3f141c25014fb1f67a68cdae298516e7d7daf8909778e99"
+    },
+    {
+      "id": "achievement-fzu-c5ae2a2c9ec3e8ea",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/福建省某些沿海城市土地利用变化的遥感动态监测研究.md",
+      "sourceBytes": 3055,
+      "sha256": "5c0cafe61ff50d9f2a4974abb3444781b782bf68cd82254c91caa65447f92a46"
+    },
+    {
+      "id": "achievement-fzu-18d679283236464f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/复杂物质体系的现代分离检测技术研究.md",
+      "sourceBytes": 5233,
+      "sha256": "660d610afc42d2f5c5e0705f945f629ebb89754af20c3eed1d77699d64b30a07"
+    },
+    {
+      "id": "achievement-fzu-7ed35735cf149d70",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/钢管混凝土哑铃形拱桥受力性能分析与新型截面应用研究.md",
+      "sourceBytes": 1986,
+      "sha256": "ef8c0d59a9a6a7523897c8ad3674d893094773f0452490159362cffb1e6b21f9"
+    },
+    {
+      "id": "achievement-fzu-5c4fa942d54c06ba",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/钢管与钢管混凝土复合拱桥新桥型研究.md",
+      "sourceBytes": 2039,
+      "sha256": "e9d0dc56a87e77f440591caa820a8c613cbda6ab54fa92d471028c0f784f3f7b"
+    },
+    {
+      "id": "achievement-fzu-8e4e080527e46628",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/钢纤维高强混凝土扁梁体系和板柱体系设计方法的研究.md",
+      "sourceBytes": 5531,
+      "sha256": "16f4acb3e2b726891660229ec7eeec33fcd022fe755dc68104e9d95a99b53b0a"
+    },
+    {
+      "id": "achievement-fzu-dc2ea0728bdd3ca4",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/钢纤维高强砼复合受力构件试验研究及工程应用.md",
+      "sourceBytes": 2447,
+      "sha256": "f878e6b25313f894bbd8afcae4fa79578ae9539ca8be6b9f203e6235985311da"
+    },
+    {
+      "id": "achievement-fzu-c5f8c4f5f8635c5f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/高品质铸态贝氏体气缸套关键技术及应用.md",
+      "sourceBytes": 2291,
+      "sha256": "44e3642877f875b27f6cc067415f4d2f909d44a8a66fd6ba6ea5eb8df571d491"
+    },
+    {
+      "id": "achievement-fzu-9b80d18efb13086b",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/高强高性能混凝土复杂受力构件的抗剪承载力和延性的研究.md",
+      "sourceBytes": 3622,
+      "sha256": "62da823a397352d727b5fe28c7dfb281c8ed87e20208fef3e9e1a606c93c5f61"
+    },
+    {
+      "id": "achievement-fzu-9646f725c414c39e",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/高强与高性能混凝土结构的抗裂研究.md",
+      "sourceBytes": 3024,
+      "sha256": "44b4863f26114664439b56da8064c76d6a57b246bd202180b599463660f95560"
+    },
+    {
+      "id": "achievement-fzu-c5ca85813359fb57",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/高体积稳定性自密实混凝土及其加固工程结构的成套技术研发.md",
+      "sourceBytes": 2409,
+      "sha256": "2dbbd2a06283ab0af2d4cb9bca34039393cb5d06e3f49ca504f6869aa3a23e08"
+    },
+    {
+      "id": "achievement-fzu-1a60aaa289393389",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/工程结构实时模态测试和分析系统研究与开发.md",
+      "sourceBytes": 1799,
+      "sha256": "615ad54aeea22e4cb28701ecf3b83447e44512105528019d65e6fa3406c1ad86"
+    },
+    {
+      "id": "achievement-fzu-74eb208d02618d28",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/古建木结构健康监测、损伤预后及原位快速加固技术研究.md",
+      "sourceBytes": 2471,
+      "sha256": "a8fe9d31ec5e71fae7bfa95dc61bb5b7ba4a379d12c8a8baf8a2551e7dc90e8c"
+    },
+    {
+      "id": "achievement-fzu-0271329b7ddb0dce",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/鼓山闽江大桥独塔自锚式悬索桥关键技术研究.md",
+      "sourceBytes": 1759,
+      "sha256": "70f5a9e72645ec73f705bc6530eac997753527cbda3f52cd559139ff660cb279"
+    },
+    {
+      "id": "achievement-fzu-1d89b0156c797744",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/固体材料含水率测试原理的研究.md",
+      "sourceBytes": 2750,
+      "sha256": "f6ce1f6f08811653f4f6fcd2bb7331fdf9b19c57deafd9be1e2ae3fe1e5f2494"
+    },
+    {
+      "id": "achievement-fzu-998e15caa231b94e",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/固体超强酸型高效光催化剂的研究与中试生产技术开发.md",
+      "sourceBytes": 7398,
+      "sha256": "e3d0bd6f5a942d94e7777ee39ccae5d7cd7bc6780425f998d454f96232a97f6d"
+    },
+    {
+      "id": "achievement-fzu-35c0c8da7980494f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/固体电解质电池材料研究.md",
+      "sourceBytes": 3468,
+      "sha256": "138fda20fae815760f89ad777d4e125b39f31b7ece42fd6339a03b6b75ab8049"
+    },
+    {
+      "id": "achievement-fzu-c2c63bc1cdd96569",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/光机电接触器动态测试装置.md",
+      "sourceBytes": 3623,
+      "sha256": "92f5981bd9dcfd273044cf8ad9040e9412c55da15d3b7ceea062cece1bba3643"
+    },
+    {
+      "id": "achievement-fzu-5e787c5fe73a0545",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/国土空间基础信息管理系统.md",
+      "sourceBytes": 4761,
+      "sha256": "f42dce0b583b6201e1c3943fde2aa809d4fcbef9f86c93eeaa6b5d735ea80259"
+    },
+    {
+      "id": "achievement-fzu-568c88179bef02ee",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/哈密顿圈及覆盖理论.md",
+      "sourceBytes": 1152,
+      "sha256": "fb42fbb49f691f32e7399cc3f577185686dd9d391d9546dbb2ebbcb7494ee7de"
+    },
+    {
+      "id": "achievement-fzu-ac9fac7f9bcc685d",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/海洋光学遥感信息应用技术研究.md",
+      "sourceBytes": 2769,
+      "sha256": "7acb8bf1afbc5ba4e93bcc29478c23239a0754ee976b2a3cda58935b7e64c43d"
+    },
+    {
+      "id": "achievement-fzu-fece3c6f9398a145",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/灰知识表示与灰知识灰性测度研究.md",
+      "sourceBytes": 5700,
+      "sha256": "66e921de0ce31f59218f0b3000c8bda99944deb47a984ce8232862ba3b19a012"
+    },
+    {
+      "id": "achievement-fzu-09a45ba406f2172a",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于表面增强电致化学发光原理的重金属、兽药残留分析及其从环境到食品的迁移规律研究.md",
+      "sourceBytes": 4166,
+      "sha256": "c5714b4f6688126ddc0a9de13d9971398238a97092ef08491ed2667c98376838"
+    },
+    {
+      "id": "achievement-fzu-248be359764ce07a",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于粗糙集的属性约简算法研究.md",
+      "sourceBytes": 2766,
+      "sha256": "ae82f3612d54c3cae551e0fcc6e7633c3aba6a981599ad8f1965ca6e3e1e1637"
+    },
+    {
+      "id": "achievement-fzu-83e31ce0a30a62c7",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于点击化学的化学传感器应用研究.md",
+      "sourceBytes": 1418,
+      "sha256": "c2fc102dfe16160a783d1f26129ea6e3e300fd8dda2c2c789abfa1843d439e6e"
+    },
+    {
+      "id": "achievement-fzu-73fb0e48b480a341",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于非对称修饰贵金属纳米粒子LSPR耦合的食品安全传感器的研制与应用.md",
+      "sourceBytes": 1577,
+      "sha256": "ea851ef73995ac175be710efbc00f3cedf26425df9e544296081a2669cb18026"
+    },
+    {
+      "id": "achievement-fzu-844700b429009b2c",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于非线性光学效应的新型激光防护材料的研制及性能研究.md",
+      "sourceBytes": 5378,
+      "sha256": "ea66bf2930c147b371c5b20cb7143416a8826ee9f9358d77d7a4494010b2b73a"
+    },
+    {
+      "id": "achievement-fzu-951e30cd5c360796",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于分子发光的整体聚合床层研究.md",
+      "sourceBytes": 2947,
+      "sha256": "9daa85dc830cb04d4a904ae0fbbf05a40d2ab3eccbdc6d8c4d45e3005364ceda"
+    },
+    {
+      "id": "achievement-fzu-629ab1f9aa755c71",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于高速宽带网的异构信息共享交换平台.md",
+      "sourceBytes": 1799,
+      "sha256": "e8e6aab4898d496f85def8c82a8dcf710701ef619d4114e2c7ca989a44a25fd8"
+    },
+    {
+      "id": "achievement-fzu-4a9edf078db3bed7",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于计算机视觉的制鞋款式快速设计系统.md",
+      "sourceBytes": 3439,
+      "sha256": "7b25c61c6cea572865b34dd46637371f93d5920738aaee439f2c4e0c526e4910"
+    },
+    {
+      "id": "achievement-fzu-54cc9fc0e9b992af",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于食品复杂体系的分离检测技术与应用.md",
+      "sourceBytes": 5470,
+      "sha256": "8efb3794638690c8569fc96cd6ccc0e15b1673c81647ea0f2629ce5309a332b2"
+    },
+    {
+      "id": "achievement-fzu-eb9f9e67ee748852",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于碳基量子点纳米材料的化学与生物传感界面的构建与应用研究.md",
+      "sourceBytes": 1655,
+      "sha256": "0b006b4bbc2b5cd3162c522112a90acf71fd6f4ea26bb5660c8ddb28beadde7d"
+    },
+    {
+      "id": "achievement-fzu-d883a73fd534f38d",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于碳纳米复合体系的电子器件设计与性能优化.md",
+      "sourceBytes": 6105,
+      "sha256": "ea1233eabdfa58f9643232b6e4a365b52adc4ede54dd9c139af377f780c7e68d"
+    },
+    {
+      "id": "achievement-fzu-cd149cc9ba1baf2e",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于图像识别技术的纳米金免疫层析定量测试仪的研制.md",
+      "sourceBytes": 2971,
+      "sha256": "1ae7bec2a27ca445a85c65d0fc4b8f4c6a93214eea5a4cedd3068f064cc68458"
+    },
+    {
+      "id": "achievement-fzu-d51b9f281a602902",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于网络环境中小企业集成化CAPP应用系统的研究与开发.md",
+      "sourceBytes": 3777,
+      "sha256": "22e5bd3f455831a77f9e7c566ee85614e85f645df59ea5d192ab1c7c4191c40c"
+    },
+    {
+      "id": "achievement-fzu-d8195860d7397407",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于虚拟仪器技术的谐波功率标准源校准装置的研制.md",
+      "sourceBytes": 3760,
+      "sha256": "04162f24f7d651ae25ef1b246d0274a63900fa32952fce1e25dff7ae4453d2ab"
+    },
+    {
+      "id": "achievement-fzu-5e1ab59d87872b51",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/基于中国人群样本的金免疫层析法产前筛查软件的研究.md",
+      "sourceBytes": 3160,
+      "sha256": "a91e77998afebf3808e1193ff24581029cd394ef1aa9a86f12e82ab7a25e17fd"
+    },
+    {
+      "id": "achievement-fzu-f4bb7f05ec30ffd9",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/碱木素改性三聚氰胺系水煤浆添加剂及其制备工艺.md",
+      "sourceBytes": 4620,
+      "sha256": "5877526866a10dc93fe9b4ab45aa6b179651798eece7d54f6c560dee9d7d8b1b"
+    },
+    {
+      "id": "achievement-fzu-abeffb8e28d20072",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/建筑节能关键技术研究与应用示范.md",
+      "sourceBytes": 2960,
+      "sha256": "4a43c0ee01117b5cc74e49db78dbb0c30df099901578011685306d7bec9b3d65"
+    },
+    {
+      "id": "achievement-fzu-33ba959901dd5a96",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/金属及其氧（碳，氮）化物固体与表面反应的第一性原理研究.md",
+      "sourceBytes": 3646,
+      "sha256": "cad949492872e7228b60fbc983bda7292769383d3b433eb88075bb096bd0e5ec"
+    },
+    {
+      "id": "achievement-fzu-d96dc16cd4686f8b",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/金属橡胶螺旋网状结构线匝空间多点随机接触特性研究.md",
+      "sourceBytes": 4190,
+      "sha256": "d4e7f6e8e253315ae928c6d7d90e201272e71bffad6dc2ce840d064e178c6fe3"
+    },
+    {
+      "id": "achievement-fzu-bd223588d55cc62f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/金属有机骨架材料在环境与食品安全分析中的应用基础研究.md",
+      "sourceBytes": 2884,
+      "sha256": "9d8c13b3a53a647005a18a049a007782a55fb02a0274cd96ec7948afa5a95119"
+    },
+    {
+      "id": "achievement-fzu-be8d2ba762ab8dd9",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/金属有机铜氟化试剂的合成与反应性质研究.md",
+      "sourceBytes": 4767,
+      "sha256": "7135ebe85ad6e4fff72ee940bcde2ca5697b7003464dbb1693c80796e4215aaa"
+    },
+    {
+      "id": "achievement-fzu-9adb4b89618fe588",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/精细纳米种子镀及阳极制备的技术.md",
+      "sourceBytes": 2686,
+      "sha256": "d6a85ff03566b54d0395cb74e240acd68ea9075f15c23fa204716775046f4c5d"
+    },
+    {
+      "id": "achievement-fzu-3e5417a536084fb3",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/竞争策略优化选择的模糊矩阵对策理论模型、求解方法及其应用.md",
+      "sourceBytes": 4253,
+      "sha256": "ddd2aca6d43dab4fd747442d4ebbd40ba3b35573323a2ad2597776aaaf8a39a6"
+    },
+    {
+      "id": "achievement-fzu-daad048db6fe3115",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/竞争性策略优化选择的模糊矩阵对策理论模型方法及其应用.md",
+      "sourceBytes": 3957,
+      "sha256": "23a0fad0952de17bb0d7b53590a7add1a956ebd93195cec8e2cd8527832fce84"
+    },
+    {
+      "id": "achievement-fzu-6241ef2a073ad807",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/局域表面等离子共振传感仪器与试剂开发及应用.md",
+      "sourceBytes": 2715,
+      "sha256": "62fa10f74437d0d6f09aab161a9ec3d402c7a427d80fc0a330b04d591d347aff"
+    },
+    {
+      "id": "achievement-fzu-8da3e268295f62fc",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/矩阵理论的若干研究.md",
+      "sourceBytes": 4809,
+      "sha256": "c0354f3544f3de1d591bbff169ca323d34fd012361870d3cb68bd1b609f67a88"
+    },
+    {
+      "id": "achievement-fzu-843c29691faba8f3",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/具有快速动态响应的PWM型开关变换器非线性控制新策略.md",
+      "sourceBytes": 5061,
+      "sha256": "5f46843f20921ca10aaa9bda932541c622c5ef1ce66f14fd4f8ec40a5614e36f"
+    },
+    {
+      "id": "achievement-fzu-ba4334b61389d006",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/考虑传感器故障与环境影响的结构损伤识别方法研究.md",
+      "sourceBytes": 1817,
+      "sha256": "1ba0b26b9b4f10a6ef7f8217de9fe3a455763e35d43dfeea1ea6bf6fb488405c"
+    },
+    {
+      "id": "achievement-fzu-7955eebabb58bb37",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/考虑直觉模糊性等复杂管理情形的多属性决策理论模型与方法.md",
+      "sourceBytes": 6593,
+      "sha256": "2687138d46de97cf0f8441774e1e753f408955fa8c092d8db5f18054eb8311ec"
+    },
+    {
+      "id": "achievement-fzu-ae32077b2406d83d",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/颗粒床高效除尘装置的开发.md",
+      "sourceBytes": 1805,
+      "sha256": "a29bbff11344598c76f6de18b3d42052acb4c7c1165140f7fe3e7205c7cb8b8e"
+    },
+    {
+      "id": "achievement-fzu-dd7b1a354a6aa430",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/可见光激发的纳米光催化剂的研制及其反应机理.md",
+      "sourceBytes": 1554,
+      "sha256": "fbbe10e3155481ef566ab3f0b8191ba77ba5e5d2bf663711b609e138cb668bcb"
+    },
+    {
+      "id": "achievement-fzu-a784aa0bfba77401",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/利用腔QED和离子阱进行量子态的制备与操纵.md",
+      "sourceBytes": 1969,
+      "sha256": "e336975b632204851ea81a8ebc54a0804cbc09aac6410e4386758391ab2dfe94"
+    },
+    {
+      "id": "achievement-fzu-2ea94e3c4a708291",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/连续全局优化和非线性整数规划的算法研究.md",
+      "sourceBytes": 2637,
+      "sha256": "2c402d0a1ae6f1c6c404cde8260251328ea52c762d8463d34c0545ea2250c22a"
+    },
+    {
+      "id": "achievement-fzu-00d7dec6b7ba9ff4",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/钌系氨合成催化剂表面结构与性能关系的研究.md",
+      "sourceBytes": 2887,
+      "sha256": "e583938ec5095249c1b6e7f26b734b99e56d838b9651a9c81dddfc2095d0bab6"
+    },
+    {
+      "id": "achievement-fzu-2f20144d6411fb48",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/铝土矿制备一氧化碳耐硫变换催化剂.md",
+      "sourceBytes": 3249,
+      "sha256": "01cdc5cf8960bc085a4378a562c636668ebe6276b95c2b255e21c31b096f121c"
+    },
+    {
+      "id": "achievement-fzu-4d76bd5146b88e46",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/鳗鲡生态精养新技术模式的研究与示范.md",
+      "sourceBytes": 1995,
+      "sha256": "c486ce3d4ba644bc5a31db7f703244fab603c69803b65b907b110df6bd53a2d7"
+    },
+    {
+      "id": "achievement-fzu-0ce0b213dfdbc20a",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/毛细管电泳和电感耦合等离子体质谱联用接口一体化装置.md",
+      "sourceBytes": 1636,
+      "sha256": "93cbf733a10af07ea971fa77b01fb9eaeb4ab14e6ff6016b21e626544e9f046f"
+    },
+    {
+      "id": "achievement-fzu-0a84c6e159f2aebe",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/免疫层析试条（HCG）测试系统的研究.md",
+      "sourceBytes": 4301,
+      "sha256": "386f422bfbf0c79177c849cf19612ad7959a882553a8a900733673cf3572a772"
+    },
+    {
+      "id": "achievement-fzu-869decf05c9ebb20",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/面向功能的嵌入式系统测试技术及其应用.md",
+      "sourceBytes": 1277,
+      "sha256": "c7e157e7ff99348e9d9af1df3004418a781ad9bcd5ec3b68f60159be4667786e"
+    },
+    {
+      "id": "achievement-fzu-48a5be1440739241",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/面向森林景观演化的虚拟地理环境研究.md",
+      "sourceBytes": 1856,
+      "sha256": "690279f6a61edb4abb3d463f220a9b6e720a4b2c82503bdad5a9e67b294dc9cf"
+    },
+    {
+      "id": "achievement-fzu-4cdf446197a37c1b",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/模型参数优化估计与递归学习算法.md",
+      "sourceBytes": 6007,
+      "sha256": "71da364541de556784d2ad55ea8b8fa6ecf028e0fa71abeeb366af756fbd0c1e"
+    },
+    {
+      "id": "achievement-fzu-c7e08fe7b3ac78b1",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/嵌入式多功能控制器的研究.md",
+      "sourceBytes": 3028,
+      "sha256": "1f928113c3587f21cb92c4f2869e600b23bcd725a9f9f1133a1865f0c1c701c8"
+    },
+    {
+      "id": "achievement-fzu-586d3203234b8472",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/曲线箱梁的受力分析研究.md",
+      "sourceBytes": 6431,
+      "sha256": "6f94a2f584820cfe106a09ac4c7e9dd82a8958e612ae65beaee1b441efa52b33"
+    },
+    {
+      "id": "achievement-fzu-1b6822d7660a0208",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/深部工程岩体损伤破坏机理与支护理论.md",
+      "sourceBytes": 2706,
+      "sha256": "2861d9173df92d8f785d0ce5d6b09db773bc8ac51890efe1c601695afe045229"
+    },
+    {
+      "id": "achievement-fzu-16e8ff2a277ea18f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/深基坑支护设计优化与远程智能监测.md",
+      "sourceBytes": 2805,
+      "sha256": "989bdf70a0be62bf416c3ce82f57b2769e057053062ad322ab222925567c6ed6"
+    },
+    {
+      "id": "achievement-fzu-aa116775f8ffc256",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/生物活性物质的电化学与电致化学发光研究.md",
+      "sourceBytes": 3535,
+      "sha256": "0e49a63ae5f5457a3ad71e28fc268f5c90f5fd2eb4b6dcb059f7f0e3c23ef522"
+    },
+    {
+      "id": "achievement-fzu-ce61f11f76f47de0",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/石墨相氮化碳光催化体系的构建及其反应机理.md",
+      "sourceBytes": 1854,
+      "sha256": "5eea7c5ee4a998ff003848ed527f45c2c3d0c9266ec32e72a4068b64320ae7be"
+    },
+    {
+      "id": "achievement-fzu-4a2173c947068bb7",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/食品安全分析与检测新技术开发及其示范应用.md",
+      "sourceBytes": 5435,
+      "sha256": "8f8fd814ad9ae4404c01b66d4ef456afb9b2b993bf9178673c1aba952c49bd7c"
+    },
+    {
+      "id": "achievement-fzu-9cc098a75eebffb3",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/水产品中甲醛、抗生素、激素、重金属等快速低成本检测设备和方法.md",
+      "sourceBytes": 2891,
+      "sha256": "263193acc7089a4b495bc524a8c0cbfdcf1dcfbc253aa92ed7348b17f8be0e2a"
+    },
+    {
+      "id": "achievement-fzu-0dbd824d562c7097",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/碳纳米复合体系的电荷输运调控与电子器件应用研究.md",
+      "sourceBytes": 6032,
+      "sha256": "d02b969a0c24a74d72ffd0e0fc760b33735540c517fd477e7a4d70cc674fc614"
+    },
+    {
+      "id": "achievement-fzu-03847d612373e85b",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/提高神经网络泛化能力的研究及其应用.md",
+      "sourceBytes": 2492,
+      "sha256": "7d387d4fb4c5f30f5c77ffd9b63a5e1723dc224c4065765c868af331d35f9512"
+    },
+    {
+      "id": "achievement-fzu-0df99bd031ef1ebc",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/图的列表和无圈染色.md",
+      "sourceBytes": 1473,
+      "sha256": "52caf61ae3a9314852305eeb6d8ba0789c48b4c06511acbd1a42d18e4adbbf1c"
+    },
+    {
+      "id": "achievement-fzu-7cd691ff23264274",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/图论研究中的若干问题.md",
+      "sourceBytes": 3966,
+      "sha256": "f4fb07e3a78e99c0575f0e2b7f48dbcdf2ccc1260e4b1a8eddab9b9389b8aba4"
+    },
+    {
+      "id": "achievement-fzu-3b3aabdf23e7cd94",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/微藻固定化培养与沼液脱氮磷的耦合机制.md",
+      "sourceBytes": 4683,
+      "sha256": "05009363010e0b5c8eb16e63bd1409699b8e674dda714fbc5c83c02bae3053df"
+    },
+    {
+      "id": "achievement-fzu-1c80ac41022e70ac",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/温室的节能优化控制.md",
+      "sourceBytes": 1655,
+      "sha256": "05a98fc9fc08eab20df0eaf8da2fd817ae9ed55d03e46ca8de71becd19192261"
+    },
+    {
+      "id": "achievement-fzu-67605ba7846992e9",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/无镉铅酸蓄电池多阶段内化成工艺.md",
+      "sourceBytes": 2598,
+      "sha256": "fc5e921bdb6065e68de4b2899f5e3ba84c9db1b5b65f717e0980318f654dd590"
+    },
+    {
+      "id": "achievement-fzu-324b1988c4487c78",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/小城镇污水生态净化系统成套装置示范工程研究.md",
+      "sourceBytes": 3302,
+      "sha256": "0c3cdf3a98c61fd5a4a2c910d3ca8a423c01cf396add8ea84b820adb50760d7c"
+    },
+    {
+      "id": "achievement-fzu-b59dd92f04e6a717",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/新型防污闪陶瓷高压绝缘子的研制及其工业生产技术开发.md",
+      "sourceBytes": 4026,
+      "sha256": "a107fbada3a5f16bf42a19d0e9bd197194c88ef491106be3d164ebc32e720243"
+    },
+    {
+      "id": "achievement-fzu-5991f5919fb33494",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/新型复合氧化物纳米光催化材料的设计合成、结构形貌和性能研究.md",
+      "sourceBytes": 1170,
+      "sha256": "43b898709951e3eb1c938cdad6eaf295eecfdf3d847a790716fd2dfe2e9f65aa"
+    },
+    {
+      "id": "achievement-fzu-f0bc41f260ada52e",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/新型抗癌光敏剂的研究与产业化.md",
+      "sourceBytes": 2901,
+      "sha256": "1c93da3fa5517e1ee10541cbaee7387df3a53b1cc2466c402307eb00d672fb81"
+    },
+    {
+      "id": "achievement-fzu-960ff6828140bc1d",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/新型滤波与控制算法的研究.md",
+      "sourceBytes": 2588,
+      "sha256": "2712751e2564abff84fba0f70b2cb67770b70e4f672acfb98df06ffc9ad2c215"
+    },
+    {
+      "id": "achievement-fzu-b655bb1dd3e78b2f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/新型装配式结构抗震性能及结构三维隔震减震关键技术.md",
+      "sourceBytes": 4103,
+      "sha256": "c992adc5923d9236c4efb36255ca51e01ebd40fa7f0bdc886d080fff9341e754"
+    },
+    {
+      "id": "achievement-fzu-d876d2e4c5a26e9b",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/序列图像的运动分析与全方向M型心动图的研究.md",
+      "sourceBytes": 2540,
+      "sha256": "eb7a42673a7881269629dcb3275004542a1c801b4dca1652aed3584ba333c1b3"
+    },
+    {
+      "id": "achievement-fzu-95c0ed0ccd82e0e3",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/血红蛋白基因在金霉素产生中的克隆与表达.md",
+      "sourceBytes": 3017,
+      "sha256": "68bbfb492efafa9303c223de8b5db237c49745ce5f97bd3d2e6d2c8b894244f8"
+    },
+    {
+      "id": "achievement-fzu-de9f3c5f4224f7e5",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/有机废气的微波辅助光催化净化研究.md",
+      "sourceBytes": 2993,
+      "sha256": "f1ebe9c43ddc89c6224a1f46357b015ab76ebdb281c73a54c131ae437fbc47e3"
+    },
+    {
+      "id": "achievement-fzu-11331d022d77bc33",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/预应力钢-混凝土组合结构的研究.md",
+      "sourceBytes": 8064,
+      "sha256": "7bcbc2485550f3335848d86b40d4d0086a04a5ee03ed39423a22f317519d8c2c"
+    },
+    {
+      "id": "achievement-fzu-1477385c93ee8135",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/预应力钢－混凝土组合结构的研究.md",
+      "sourceBytes": 8028,
+      "sha256": "89b7297af30a065982be87fd6259c750a68cc3728db137545ffa4a4c9b563e9c"
+    },
+    {
+      "id": "achievement-fzu-1ca32198da391ffd",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/预应力混凝土梁拱组合体系静动力性能研究.md",
+      "sourceBytes": 4090,
+      "sha256": "7e43056f2bddb671a232b53b678e9c1b864bc340c078753fffd911c511b3418f"
+    },
+    {
+      "id": "achievement-fzu-9c1a57d639a636ea",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/远场涡流检测技术研究与应用.md",
+      "sourceBytes": 1007,
+      "sha256": "3e54b781b8d7aa8e0458ba0bbc8c7353fdce089a72ac42457cd8ae2784e793f4"
+    },
+    {
+      "id": "achievement-fzu-45b0afadc3b345b6",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/智能故障诊断技术在电气设备故障诊断中的应用研究.md",
+      "sourceBytes": 3639,
+      "sha256": "8ac87e4b71f6807186e7a133f3cd41dcaa392d6be51da2848eb5f1134f06b695"
+    },
+    {
+      "id": "achievement-fzu-0b6022051df47326",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/自密实高性能混凝土及其结构的研究与应用.md",
+      "sourceBytes": 5743,
+      "sha256": "1170a22fff947dbea381ed6f610be81473629a0e8e4751059019f149ccc9d026"
+    },
+    {
+      "id": "achievement-fzu-d67d5fd3a73a7302",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/组合型氯氧双析电极新产品开发.md",
+      "sourceBytes": 2152,
+      "sha256": "22106039532a3022ee164d9b615a4164130f618e7bc8cf74d78ca6fcde27cc0c"
+    },
+    {
+      "id": "achievement-fzu-1ce21869eb60c6c1",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/AFP、HCG金标试条定量测试仪器.md",
+      "sourceBytes": 2131,
+      "sha256": "ebed4354d603bf1895a6820348803c8a6192ddd35e4c6ef0cd597e3494f01fa1"
+    },
+    {
+      "id": "achievement-fzu-f506d27a0bc9431d",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/AFP免疫层析试条智能测试仪.md",
+      "sourceBytes": 4309,
+      "sha256": "2b0b1bc60104f650a6d506710cdcca20742b46f1ba268357183341d5f2d438e7"
+    },
+    {
+      "id": "achievement-fzu-026b5f3615a23339",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/CD-R光盘专用酞菁染料的扩试.md",
+      "sourceBytes": 3597,
+      "sha256": "7bf05e8a0d1cce18d5cb9a7806fd969fd9daae85d9dcb2b7f59b12a70ec3d4ff"
+    },
+    {
+      "id": "achievement-fzu-6399ed7edc70856f",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/FA401型低温氨合成催化剂.md",
+      "sourceBytes": 2529,
+      "sha256": "ca97b07b2079cf2c1d15e71c9078d619246a47fea37ce0de7671f967c159e48f"
+    },
+    {
+      "id": "achievement-fzu-e2db762dd786323a",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/FBD型一氧化碳高温变换催化剂.md",
+      "sourceBytes": 1147,
+      "sha256": "f6f1350873a92bd51d90aba5c6b75146c811efe7a909919322a349901310c1fb"
+    },
+    {
+      "id": "achievement-fzu-30a6bfef54b6fa6c",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/FRP-PVC管混凝土新型组合结构构件力学性能研究.md",
+      "sourceBytes": 2011,
+      "sha256": "7705c398a014e0467afd90d5aaf219c5c974a99f75b9624322e57b3d764244af"
+    },
+    {
+      "id": "achievement-fzu-7cd4df95d066ee20",
+      "entityType": "achievement",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学-科技成果采集/SM阵列编码及其应用研究.md",
+      "sourceBytes": 4387,
+      "sha256": "c39b5ca34b1ebd39cc7914e64a294d1958573e5308ec7e4858464753c6a6b4e0"
+    },
+    {
+      "id": "teacher-fzu-7ea03c86e3efe11f",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/白清源.md",
+      "sourceBytes": 1728,
+      "sha256": "f99001cb7457a405591ba0390e9064b9ff10faf31391e283fa01605406ac733a"
+    },
+    {
+      "id": "teacher-fzu-d867159e2d9baa76",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈勃.md",
+      "sourceBytes": 3387,
+      "sha256": "5f1fc388d3122e34d5f68088be6ba4ffe5e1bd43e0959025a83968e05bf599b7"
+    },
+    {
+      "id": "teacher-fzu-de8e3c7fe34e9589",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈飞.md",
+      "sourceBytes": 5898,
+      "sha256": "09d88cd3ea563daee0b63a607370393a5a432636c03c086b6d7cf333b6b1b0e1"
+    },
+    {
+      "id": "teacher-fzu-124d54e54cc55a77",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈光永.md",
+      "sourceBytes": 6683,
+      "sha256": "b54a941b3a3a4c7d132d2a6921d5110ebf4c88477018f6850edb8593d9626376"
+    },
+    {
+      "id": "teacher-fzu-5df63716b71bfb70",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈国龙.md",
+      "sourceBytes": 8520,
+      "sha256": "36699644055f0ca03ff6822cdc465649072925632701950f8a6b8ba665ef9c5c"
+    },
+    {
+      "id": "teacher-fzu-eb1e8361a275ca4f",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈明志.md",
+      "sourceBytes": 1365,
+      "sha256": "fedc1dfe34727fdecd223c52900dce7dc01a4aec32b20d0ea30356ce7f916d29"
+    },
+    {
+      "id": "teacher-fzu-eb548dd7b501a85e",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈星.md",
+      "sourceBytes": 6684,
+      "sha256": "2dd94953182c17ab39dd6e2c8bdc25dfec782dfd00a57d62a3b9a0b6f627189a"
+    },
+    {
+      "id": "teacher-fzu-9722b8a9fc9a709d",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈羽中.md",
+      "sourceBytes": 12368,
+      "sha256": "79a94fd6fe29307e033037d471a2f9422b378b1183b281daae0e3cb5d5491843"
+    },
+    {
+      "id": "teacher-fzu-19d512c1fb1e621f",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈昭炯.md",
+      "sourceBytes": 5316,
+      "sha256": "77b7eff6aa974dcf4812e7f3c9b6747ff5e525b9fb3425f6c252654c34af2b05"
+    },
+    {
+      "id": "teacher-fzu-aa396420792483e0",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈哲毅.md",
+      "sourceBytes": 14165,
+      "sha256": "b300be8695557f9b04f2e1ae8f15ad271b83cdadd1e72b55102241db4ab53f5c"
+    },
+    {
+      "id": "teacher-fzu-3d52f950f67f4df3",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/陈志华.md",
+      "sourceBytes": 5928,
+      "sha256": "c39e002ff7ac616afff2bf0f0ff53ba56584079defb1482392f518127cdc6b27"
+    },
+    {
+      "id": "teacher-fzu-10077c31b30fe1d6",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/程红举.md",
+      "sourceBytes": 10115,
+      "sha256": "079be75fbbec64749539d3c327dd21cbf823400b150a5ba1c821b7653a149242"
+    },
+    {
+      "id": "teacher-fzu-aa739c35dc94610e",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/程日.md",
+      "sourceBytes": 5044,
+      "sha256": "b353ef39d2b8abeff5cad5de54a7f8cf642a8c82a17713e6b0c625805040e82a"
+    },
+    {
+      "id": "teacher-fzu-79526ca799b266c6",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/程永利.md",
+      "sourceBytes": 14143,
+      "sha256": "6255b6662535cfddd8073c82d3ee87dbfeba3b05ffa6cb2b6b8cc0161e25d80d"
+    },
+    {
+      "id": "teacher-fzu-3ef17cd6b5988c25",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/邓新国.md",
+      "sourceBytes": 6432,
+      "sha256": "3d3f50df0dc523d15172565f5f8f1babd7a819e9624226de6d96c0e993ec36ab"
+    },
+    {
+      "id": "teacher-fzu-7abf074be2892142",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/董晨.md",
+      "sourceBytes": 5812,
+      "sha256": "0e6c22d521f5e3c619e31d3862a569fe602e2b0bd5f19abbf8e7bc71e2dbb152"
+    },
+    {
+      "id": "teacher-fzu-50c72a5de95d781c",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/傅仰耿.md",
+      "sourceBytes": 16256,
+      "sha256": "0e032d229a841b1190d0e2311243c38d94b4aa2eb9f252c050341e6a85616cf8"
+    },
+    {
+      "id": "teacher-fzu-d05375bf9d771f6c",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/郭昆.md",
+      "sourceBytes": 10772,
+      "sha256": "19c7a77c81fa64e27a1026622c758f7b94e9a30138289adb2877fa615bb657b6"
+    },
+    {
+      "id": "teacher-fzu-b6eab953218b885a",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/郭文忠.md",
+      "sourceBytes": 19918,
+      "sha256": "b24e75047fbc666ada29ac047a5eb748f51f63b76a5bc668a1525e527e64c984"
+    },
+    {
+      "id": "teacher-fzu-28106b4347330f4f",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/黄志华.md",
+      "sourceBytes": 2230,
+      "sha256": "6f54fcdcccce493e04156d6a9b4696592af592e880634a6107493bf6102575bf"
+    },
+    {
+      "id": "teacher-fzu-b7a8203282d7a028",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/柯嵩宇.md",
+      "sourceBytes": 3006,
+      "sha256": "c45fbff631cec81d2ca17a7a60f78ee70cf15e0893385d8d44ec3e4318d5bbc1"
+    },
+    {
+      "id": "teacher-fzu-6bdbc276b0016f22",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/柯逍.md",
+      "sourceBytes": 16572,
+      "sha256": "37bad11bd8a8da670d28a6cac0a6521bb96955c849a176847b9da437e7df52fd"
+    },
+    {
+      "id": "teacher-fzu-3455d69e600a7665",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/李应.md",
+      "sourceBytes": 5409,
+      "sha256": "537d0a547553a06f489738a4ac64ff138d3b7588f760fc4104546fa628335422"
+    },
+    {
+      "id": "teacher-fzu-d4bdce7266c6a3be",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/廖祥文.md",
+      "sourceBytes": 4906,
+      "sha256": "e35b7a40d3917d85450b1631129104551e8c3e4efddaf0d6ccdd99536cc236ae"
+    },
+    {
+      "id": "teacher-fzu-cd66a2d87342cbf4",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/林德坤.md",
+      "sourceBytes": 1889,
+      "sha256": "454258f04a9e79fe981934781634db21bc904fc4c980737f195eabad8f3bf396"
+    },
+    {
+      "id": "teacher-fzu-bbe005e8d59a9849",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/刘耿耿.md",
+      "sourceBytes": 20369,
+      "sha256": "c1bddd7831e89c627dd4d900f865017621c5d4db1f0522bfe21c043a4b539717"
+    },
+    {
+      "id": "teacher-fzu-3395a7e0f3204f88",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/刘文犀.md",
+      "sourceBytes": 2959,
+      "sha256": "8256dd9678bbb96a90406f7bdd2264a3c4908d90edd53434368e9a0c91c73941"
+    },
+    {
+      "id": "teacher-fzu-46f8bc9806399288",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/刘延华.md",
+      "sourceBytes": 6297,
+      "sha256": "efc25bbc014457f49ab0ccab1af3f7eaf1ab65bf3444305d6c881dba43760c34"
+    },
+    {
+      "id": "teacher-fzu-b0649dce893740aa",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/刘漳辉.md",
+      "sourceBytes": 7043,
+      "sha256": "445aa5fcd095ba82c6e91f408f8c000e4058a0fde19a57dbb7da6da76a6498d3"
+    },
+    {
+      "id": "teacher-fzu-303f3019ce70b51e",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/牛玉贞.md",
+      "sourceBytes": 13787,
+      "sha256": "0d46aeccccd38651cd9bbf3a625294e790ed25af52dff1e7800280e364fe3367"
+    },
+    {
+      "id": "teacher-fzu-e6ec15691ff7603b",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/苏友峰.md",
+      "sourceBytes": 14064,
+      "sha256": "e1a567721bad111ef7d4e04e942da29baec6d4ce892f94815eda0e01d6e5e084"
+    },
+    {
+      "id": "teacher-fzu-06c1a42308db5129",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/檀彦超.md",
+      "sourceBytes": 6018,
+      "sha256": "d1d0f1debfc02cb3aca3a622a8805bf475b84ab2a55fb1c6a8120f70b91b6231"
+    },
+    {
+      "id": "teacher-fzu-e7dacf7f5180949f",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/汪璟玢.md",
+      "sourceBytes": 7413,
+      "sha256": "a82a5e5821e049affe7720aee64d59e65de9f0fae21b210452622fa2de46311d"
+    },
+    {
+      "id": "teacher-fzu-ab21a381395e3b24",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/王石平.md",
+      "sourceBytes": 6494,
+      "sha256": "4b609ea43afcd9d8c6cea7512a8f8dbb07bb858b374773e2bf97ee7b1c3c65f6"
+    },
+    {
+      "id": "teacher-fzu-dc348f69b54ba44e",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/王正鸿.md",
+      "sourceBytes": 3037,
+      "sha256": "1e981fdbeb8c59f7946d153abbaf70384885e96f9ec489a6bb1dd35dcb7290ef"
+    },
+    {
+      "id": "teacher-fzu-3a9326a1b8944c6c",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/翁谦.md",
+      "sourceBytes": 16325,
+      "sha256": "389b0747528cca185bd20280b1372001a78308658d7bb497fae96998e5ccce90"
+    },
+    {
+      "id": "teacher-fzu-29d64063a655a728",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/吴运兵.md",
+      "sourceBytes": 5843,
+      "sha256": "d407db0300b459894b73bf65ec82077be72dcfa33d56543ed53200c0363c88af"
+    },
+    {
+      "id": "teacher-fzu-f5d338ab4cf3ce14",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/谢伙生.md",
+      "sourceBytes": 4800,
+      "sha256": "efeae64227173b291a6ea1a1376755bd26c801e1e07276babf8be2c2fad840ce"
+    },
+    {
+      "id": "teacher-fzu-83a657bf2a3ff8f9",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/叶菁.md",
+      "sourceBytes": 2935,
+      "sha256": "a659b3b3cb49184f705cdbfa3ff4d0e1eac296a8e71dab593cd642e079495af4"
+    },
+    {
+      "id": "teacher-fzu-517cc244b1bc1677",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/叶泽坤.md",
+      "sourceBytes": 2829,
+      "sha256": "b996e5ef5b2092ce079548d95e0ea2a775bbc11b1a15e31fd10e5aa9c2f35231"
+    },
+    {
+      "id": "teacher-fzu-7c14a685d39db881",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/印佳丽.md",
+      "sourceBytes": 5859,
+      "sha256": "fe51415c8a120772830671d2b71956372ac0062956811303f2328d7c62953e80"
+    },
+    {
+      "id": "teacher-fzu-4f2b6dfbfb466ec9",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/游天童.md",
+      "sourceBytes": 7523,
+      "sha256": "6af1d67ffc0f66999c33b8c2c4c8e1c0a27c6193dd22c5412f344f2380519526"
+    },
+    {
+      "id": "teacher-fzu-fd0cdc5cc1d81a0a",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/于元隆.md",
+      "sourceBytes": 4836,
+      "sha256": "9767940e1016617c8ece3650b98ae27140c4dee246b46206e2e6b56a180005a5"
+    },
+    {
+      "id": "teacher-fzu-297fe505afb7bca4",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/於志勇.md",
+      "sourceBytes": 7709,
+      "sha256": "ac8db45f8cb21d1e3951c45ba9ba587dca43a07373266451a62ca09fb59594ef"
+    },
+    {
+      "id": "teacher-fzu-cce6c737450a4360",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/张百一.md",
+      "sourceBytes": 3573,
+      "sha256": "25561682a1fc1e7b0a8d41be3bd9d16a27ff65eb25e50cbefc637beec4374c7e"
+    },
+    {
+      "id": "teacher-fzu-2e6bc3315f7c6499",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/张春阳.md",
+      "sourceBytes": 11152,
+      "sha256": "5cfd44990d53dda24b5de1d890c1538f24990af92ac67fa915c9e6e1f579be8c"
+    },
+    {
+      "id": "teacher-fzu-87b16734916778a3",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/张栋.md",
+      "sourceBytes": 18368,
+      "sha256": "2fc7574047dad55b860c155ce2cf6640de94cd027e8dd785385859f6f841704d"
+    },
+    {
+      "id": "teacher-fzu-36454a50c6623c69",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/张浩.md",
+      "sourceBytes": 14009,
+      "sha256": "ae90899ca6b5f60bb1f301eea2e7eaa9a46b35664181ff74b9fa5c1126bef2bb"
+    },
+    {
+      "id": "teacher-fzu-d4fe2c9b09a0f550",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/张和洪.md",
+      "sourceBytes": 4855,
+      "sha256": "7fdb66340fc83c1bbdc6d09475d4891a13c6068ba765f52f621cfed183eea728"
+    },
+    {
+      "id": "teacher-fzu-b71d12dd2dd45c34",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/郑相涵.md",
+      "sourceBytes": 9616,
+      "sha256": "3479ffa3f0d7d12dc9e94ff80ea03f7d8c11e679e91879a99f85f68894232a78"
+    },
+    {
+      "id": "teacher-fzu-b3e64ad8457d1cdc",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/钟尚平.md",
+      "sourceBytes": 6196,
+      "sha256": "a4e9f684035def4f7639a4fda0cb94e6a79521b3847edf51795ef976ab294a2d"
+    },
+    {
+      "id": "teacher-fzu-b821024e19efbeb0",
+      "entityType": "teacher",
+      "collectionUniversity": "福州大学",
+      "sourcePath": "采集数据/福州大学/福州大学教师数据采集/邹剑.md",
+      "sourceBytes": 4277,
+      "sha256": "4eb26f3e133da2eeda1d32d940d074f1ecd7c5c60f663da7732e1a770b231fa8"
+    },
+    {
+      "id": "achievement-zju-a85aaf079ffd0db2",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/“配体-超声-转运体”级联介导MTX滋养细胞精准给药及机制研究.md",
+      "sourceBytes": 3515,
+      "sha256": "1fb17cd17cc035ad8787268277cfb9c19a63bae33a1a2bf042a193decc153dc6"
+    },
+    {
+      "id": "achievement-zju-4d82db6551219223",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/“走出去”企业境外合规经营风险防范操作细则研究.md",
+      "sourceBytes": 4047,
+      "sha256": "e65ac59fb2828ef393a137977ddaabec7edfd0355818dc2b358b6b2a7144d168"
+    },
+    {
+      "id": "achievement-zju-2afc8257c63e5279",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/30 K温区大功率高频回热制冷机理研究.md",
+      "sourceBytes": 2627,
+      "sha256": "f5d3bb804b6e77d6576c5902c36973c370277e6ff7160718e79177aabcbb702d"
+    },
+    {
+      "id": "achievement-zju-9aab848edd688129",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/4.35V及以上中镍单晶高电压三元前驱体产品开发.md",
+      "sourceBytes": 5931,
+      "sha256": "bede407d01b024358ebd09e4e056671a55aede32581a87e5dad6df85bd7a1a63"
+    },
+    {
+      "id": "achievement-zju-378ae25e9c385da4",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/埃米尺度离子传输与单分子测量.md",
+      "sourceBytes": 2667,
+      "sha256": "91dd084c3be22d4e424bef8cede487b546fc85999b5c00a9d2a6ffed99117029"
+    },
+    {
+      "id": "achievement-zju-a943d9711338388a",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/百万千瓦超超临界机组的精细状态监测、故障诊断与自愈调控关键技术研究.md",
+      "sourceBytes": 3278,
+      "sha256": "0881c4d218a7ab6a7721915bfa2d529327152476b0f8b059218636db1b568c4b"
+    },
+    {
+      "id": "achievement-zju-fd82dac83d7f06ac",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/半固态锂金属电池的微纳结构与界面设计相关基础研究.md",
+      "sourceBytes": 3710,
+      "sha256": "8393382f3da0c3d7cd043f057b3149c866162e1b875c1034009a9d17a42f44a0"
+    },
+    {
+      "id": "achievement-zju-2b6ad2a7cb05eb02",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/饱和软黏土蛋形边界面本构理论及工程应用.md",
+      "sourceBytes": 3124,
+      "sha256": "90f9da68fcbe933f091e188e11b483d4d46a5d51bf56e208488b828c2ab55731"
+    },
+    {
+      "id": "achievement-zju-aeaef21a8dcb43a6",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/变电站立体协同智能巡视系统研发与应用.md",
+      "sourceBytes": 2204,
+      "sha256": "d749a6efc310ebee386f2cb2772ca825bdc95ef398af8d643aecf3c94c485017"
+    },
+    {
+      "id": "achievement-zju-b65280d159b7e7d6",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/产时宫外胎儿手术（EXIT）技术探索与体系创建研究.md",
+      "sourceBytes": 6167,
+      "sha256": "cece67855a18d9336a82a6688eacde6a96d0ba8f0bd081abd568c87b70394140"
+    },
+    {
+      "id": "achievement-zju-32423dfb4c42e4a8",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/城市电动汽车充电设施布局规划与运营管理优化方法.md",
+      "sourceBytes": 3455,
+      "sha256": "0acdbb3d3d9f2e1f09dab29fbb1060e000e5330d9f625c7b3c9477296b3d5e79"
+    },
+    {
+      "id": "achievement-zju-08ada981941d6f5b",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/城镇建筑结构安全风险监测、预警关键技术及应用.md",
+      "sourceBytes": 2288,
+      "sha256": "9c184e242d1f6ac7d3ee9e9bd6ad14696782c4fa856ffb17609bebf4f13631cb"
+    },
+    {
+      "id": "achievement-zju-71fa2956f7d61273",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/大数据人工智能普适化平台.md",
+      "sourceBytes": 4123,
+      "sha256": "1e4b2bf6dfc05fbcc28f85781e56aeb8cd8fd7cd856289f9ff89e2a36469093f"
+    },
+    {
+      "id": "achievement-zju-7eabd54736e12dbc",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/丹参多酚酸盐对高血流储备分数伴心肌微循环障碍的慢性冠脉综合征的作用.md",
+      "sourceBytes": 2694,
+      "sha256": "1337f772ed95315e107908147109c97d9840fc4380c1db191e1a272095b35708"
+    },
+    {
+      "id": "achievement-zju-4a1c3acfbecafad0",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/单晶复合有机光电功能材料与器件.md",
+      "sourceBytes": 2471,
+      "sha256": "f11585395caab903348b58a946760067a79b0966f4829deea1ce21e8c02d8638"
+    },
+    {
+      "id": "achievement-zju-dbf2d29709b1f821",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/胆固醇感受器SCAPSREBP2Insig-1在NLRP3炎症小体活化及其相关炎症代谢性疾病中的功能和机制研究.md",
+      "sourceBytes": 5006,
+      "sha256": "87cef1283bc084080ac2bab35562db5c01a8d6c3c77a5da853f858677a6f83ff"
+    },
+    {
+      "id": "achievement-zju-b32a0b87a091b848",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/灯盏花素对冠状动脉慢性完全闭塞病变血运重建后存活心肌数量及左室重构的影响.md",
+      "sourceBytes": 2147,
+      "sha256": "40939f1ac9017a3fd38dbfc35c67947ec7e1128cb1c4982367b96636b1381378"
+    },
+    {
+      "id": "achievement-zju-c93547aae258d96e",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/低温冷能驱动的高效行波热声发电系统研究.md",
+      "sourceBytes": 2037,
+      "sha256": "b9caa6f936f7635234b62d9692f672c98db76c9ed4837d51b6fdd2060eea2b72"
+    },
+    {
+      "id": "achievement-zju-b96a2ba9b4c944be",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/电驱控软材料人工肌肉群理论与系统关键技术.md",
+      "sourceBytes": 2254,
+      "sha256": "073c9d45cdb33bbfe35a972d0712702617250d318b2320a34b624bfacbc020be"
+    },
+    {
+      "id": "achievement-zju-5ffb3fdfb188fd8f",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/多回热循环耦合型大功率高效行波热声转换机理研究.md",
+      "sourceBytes": 2735,
+      "sha256": "53ba1fa5379d878ed24bb5c0e5fb43da22d368d01bf714425b2cdabed210faa9"
+    },
+    {
+      "id": "achievement-zju-5ffa77ad1a537140",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/多能干细胞和早期胚胎发育的代谢调控.md",
+      "sourceBytes": 3659,
+      "sha256": "b8ade0699b0a540f37b52fe50353e5705c19de2375b75a20625aebb40f96b99e"
+    },
+    {
+      "id": "achievement-zju-6f1541b2e3608881",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/恶性肿瘤放化疗新技术研究-多模式自适应呼吸管理系统在精准放疗领域的开发与应用.md",
+      "sourceBytes": 4582,
+      "sha256": "8400d09944a9083b6ae46248c7d950c3affcaaae64efd7553e7894f18ba9806a"
+    },
+    {
+      "id": "achievement-zju-29e1e25c86b39b2c",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/耳鼻喉及口腔疾病诊治新技术研究-新型牙周软硬组织再生复合体的研发与应用.md",
+      "sourceBytes": 4425,
+      "sha256": "be8c0351e21aac80e017ab9303093374b3d804a79a733833443946633e0700a6"
+    },
+    {
+      "id": "achievement-zju-8d14a4cf5cba78ab",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/仿生光交联凝胶调控整合素αvβ6-TGF-β轴促进脂肪基质细胞修复椎间盘的效应及机制研究.md",
+      "sourceBytes": 2395,
+      "sha256": "b6af4561269b157ddc813270dc72f38c30dc7c099e957ab5cec5b6791edfd739"
+    },
+    {
+      "id": "achievement-zju-3a3ca083e7e24dfb",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/仿生载药脂质体靶向治疗胰腺癌不可逆电穿孔术后残癌的疗效及机制研究.md",
+      "sourceBytes": 3174,
+      "sha256": "7d39bdf7bf451d52198a464f310cbd80a7293b82c5dbd5545307046b5178326a"
+    },
+    {
+      "id": "achievement-zju-b9c7777ba43252f9",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/非编码RNA多维度调控功能与机制.md",
+      "sourceBytes": 5528,
+      "sha256": "33a92ba21725385e38a545691a7de6c5909fbc45c26ec67ec06c36cc395fa910"
+    },
+    {
+      "id": "achievement-zju-54d1c3bea84f810b",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/复杂工业网络环境下的动态系统鲁棒控制.md",
+      "sourceBytes": 1646,
+      "sha256": "e0106d8505d3c5f334ac549e5a776d5cfb60d548e2cddb73434cf9651cc44c37"
+    },
+    {
+      "id": "achievement-zju-fe24d7ac9b16aace",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/改良的3岁以下儿童社交-情绪评估技术.md",
+      "sourceBytes": 1560,
+      "sha256": "2968ac8d1eb2debf80f83624f491a51c8a2da7878f020f8ce28fa1ef6d2459ae"
+    },
+    {
+      "id": "achievement-zju-3b0772acc88749b2",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/高端装备部件激光增材制造与修复关键技术研究.md",
+      "sourceBytes": 1128,
+      "sha256": "a266726e316692fa960578f80e9779e949aee423750e892fd7033d5257c23cd9"
+    },
+    {
+      "id": "achievement-zju-a4aeb29dc3374a4d",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/高性能、低成本的多尺度孔道与结构催化材料.md",
+      "sourceBytes": 4154,
+      "sha256": "54cec90801a68587066ef780d12a5e0b791405e3f7ac9567842fcb62b75a6769"
+    },
+    {
+      "id": "achievement-zju-417d2452efd3e30e",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/骨损伤微环境中钾离子稳态调控巨噬细胞糖转运蛋白GLUT1内化及其介导的糖代谢重编程参与骨损伤修复的机制研究.md",
+      "sourceBytes": 2818,
+      "sha256": "f0ad8c7d5338cf00534f6805f64b7c901fe6c351e893f71d910660368c30434f"
+    },
+    {
+      "id": "achievement-zju-0b652b8805dbbd49",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/果蔬产地精准化贮藏保鲜技术装备开发与示范.md",
+      "sourceBytes": 2020,
+      "sha256": "37131dc42478fbe0d1240c8b74161f4121582fd28cf1d3082cd1a25a803ce7d6"
+    },
+    {
+      "id": "achievement-zju-522c00213b41462d",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/化工分离过程.md",
+      "sourceBytes": 3748,
+      "sha256": "a1b88e3b7faf6e760563ce45ad2752c91dd48c7f95fa9c3b987ba9b335445c18"
+    },
+    {
+      "id": "achievement-zju-a71856900c8c63f8",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/环杭州湾滩涂池塘生态容量评估及污染物减排技术研究与示范.md",
+      "sourceBytes": 6036,
+      "sha256": "87bf713d1a267e43d0fd8c4e18256e3eef8a1cef5e5c7d2d5234cdbfc6e05bb9"
+    },
+    {
+      "id": "achievement-zju-f2524f120aca0cc2",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于表面超亲水改性的强耐污染高通量反渗透纳滤膜的设计与便捷制备.md",
+      "sourceBytes": 2922,
+      "sha256": "2b8ecc224a05a9a1686d223d5264de321825ba2f24462ed3757c0b2edc64a73b"
+    },
+    {
+      "id": "achievement-zju-ce6e4d5346e7e399",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于单层MoS2异质结的超薄、超快响应二极管建模和联合仿真方法研究.md",
+      "sourceBytes": 2937,
+      "sha256": "c73766586cdd9f5f946e34988c4c104c315e6963990498a03fda2f9e5904041b"
+    },
+    {
+      "id": "achievement-zju-ddbe64c3cb2d19fb",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于多源信息融合的大型供水管网水力模型实时校核算法研究.md",
+      "sourceBytes": 3474,
+      "sha256": "34a861fecc8bca916267c08687c0e3a67ac9527a53a6d726ef1e6a7eb2f8f4e0"
+    },
+    {
+      "id": "achievement-zju-e6719a5df01b255d",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于高光谱分辨率激光雷达的大气气溶胶类型识别关键技术.md",
+      "sourceBytes": 2708,
+      "sha256": "7c16c1a7c39fa5418e292b288c3309c4fbd0d5b2fbd0ca0cac3118d415177207"
+    },
+    {
+      "id": "achievement-zju-4d8fb6eb2bf5dfa1",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于硫化物电解质的全固态锂电池设计及界面稳定性改善.md",
+      "sourceBytes": 3580,
+      "sha256": "461ba44a45f47b1898e41abd6dc5df375011662f3cd3fac2938511df32ec28a8"
+    },
+    {
+      "id": "achievement-zju-36cd9ab8fad430a0",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于微纳米技术的高强高韧海洋结构新材料.md",
+      "sourceBytes": 2319,
+      "sha256": "df86c0cb20a6ce3c5509d69569dd53a2b11049a87f4747dddb2af14175c39b35"
+    },
+    {
+      "id": "achievement-zju-ab38f3871fd2226a",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于我国资源特性的海洋能高效利用创新技术研发.md",
+      "sourceBytes": 3550,
+      "sha256": "60ccadd55ca0a207539f580c8da9fba0233cc9ab0e7a5917fc5f49ce8333c77e"
+    },
+    {
+      "id": "achievement-zju-1546f2edcef8385c",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于物联网的智慧农业融合平台关键技术及示范应用.md",
+      "sourceBytes": 1151,
+      "sha256": "2a9ba2bbbb9729788ebfe5dc5f48ca5aa787cd69f136e0cbfc59e3c54f725dd6"
+    },
+    {
+      "id": "achievement-zju-bde5d6089a79fb42",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于AgNPsPTFE复合材料的新型牙椅水路抗菌管路的研发与应用.md",
+      "sourceBytes": 5053,
+      "sha256": "60d36083321ebe104960e5d8317e608e0dd4eee71483a2206979ae233862de0e"
+    },
+    {
+      "id": "achievement-zju-c3be418c16be9122",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/基于PPARG1介导线粒体调控的补肾填精法改善高雄性PCOS不孕IVF-ET妊娠结局和子代表型的作用机制.md",
+      "sourceBytes": 3520,
+      "sha256": "3879e031670efe1e67dc30b08b9168269f26b5a18f850e752eca03f34b278dfd"
+    },
+    {
+      "id": "achievement-zju-43173a0c25153989",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/金属锂负极表面非晶碳纳米多层膜的构建与循环稳定性改善的作用机理.md",
+      "sourceBytes": 2872,
+      "sha256": "89cb3b1848639d65a4bfd88d327696695403cc2c72df725b4ff4149b4692bca6"
+    },
+    {
+      "id": "achievement-zju-69a9fd62370ea8c2",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/精神、神经及脑血管疾病诊治新技术研究—颅内动脉瘤破裂风险评估体系的建立及精准治疗技术研究.md",
+      "sourceBytes": 4029,
+      "sha256": "54961b7801a5b4de861dd4056d2e3bb8a4a0dec02aa3ac95ce1f706e0dd3a4ed"
+    },
+    {
+      "id": "achievement-zju-ea70e16f951e7481",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/聚乙烯管道电熔焊接接头超声检测特征线的形成机理研究.md",
+      "sourceBytes": 6242,
+      "sha256": "f7bf1e9bb0fa1f82d1956ec7c3cf80e03843dddd62fdadc5f57a654b17a2128f"
+    },
+    {
+      "id": "achievement-zju-371feca2ef04adda",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/考虑碳氢燃料裂解吸热反应的超临界传热研究.md",
+      "sourceBytes": 2492,
+      "sha256": "5f1ff3160c2fa285a2be64af4159057c434d16c371b70d8e0d563efa9a349e30"
+    },
+    {
+      "id": "achievement-zju-2f69e669fe3f1315",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/考虑有界混合不确定性的产品结构静动热多域性能稳健设计技术.md",
+      "sourceBytes": 2077,
+      "sha256": "21e677829cc021f17f5fb8a80342719b32bc526cc716b23cdc59878273d9d0ad"
+    },
+    {
+      "id": "achievement-zju-4af9f9e76c27e125",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/跨海桥梁与海上风电工程无线监测感知关键技术及应用.md",
+      "sourceBytes": 3152,
+      "sha256": "6096d2560453942068cc899cc5ed887fcd95c94c9f9681352ae29cc490ff77ee"
+    },
+    {
+      "id": "achievement-zju-9e8e77b0c0780a77",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/垃圾填埋场复合衬垫长期性能的离心模型试验与污染防控技术.md",
+      "sourceBytes": 4397,
+      "sha256": "232de0cc72518bb43964e09b185a458e28bdaae87f3c59b98a684320e9b7402f"
+    },
+    {
+      "id": "achievement-zju-e68e459c0612d428",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/利用有限元分析不同术式的椎体成形术生物力学及临床相关性研究.md",
+      "sourceBytes": 3715,
+      "sha256": "be0830906b9335f34b2338f6d856d4790d3268dba704348d03bd24d3f78c18d9"
+    },
+    {
+      "id": "achievement-zju-33df3fe6d8e8c6e9",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/龙旋风滑动弧低温等离子体降解飞灰中二噁英的机理研究.md",
+      "sourceBytes": 2323,
+      "sha256": "119f9452028009f2bab299dcfbc1ddd9e4407f21383e1734e6ff7d758805d3db"
+    },
+    {
+      "id": "achievement-zju-a95aa8f16a798986",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/密度层结重力流运动与演变机制研究.md",
+      "sourceBytes": 4914,
+      "sha256": "941cb2aadbaab220ae6a5fa11941591a56882cdf8cb742d9ac184c6981b069a8"
+    },
+    {
+      "id": "achievement-zju-b07a2517146d9722",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/棉花高产、优质纤维基因资源的挖掘，形成和传递规律及新疆品种的遗传改良.md",
+      "sourceBytes": 3054,
+      "sha256": "75212e5cdf5de4f5a1c189b5d88177933e10757098a073d75d42fff86b72eef3"
+    },
+    {
+      "id": "achievement-zju-24fde384f2645082",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/面向代码提交的即时软件质量保障技术研究.md",
+      "sourceBytes": 5562,
+      "sha256": "4f97fe5e055121924bfe27041eefa73f1351bd45eaa33fedd67c686ed116587a"
+    },
+    {
+      "id": "achievement-zju-98ff530a4ebf8a70",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/面向电力设备运检的跨模态模型边云协同推理技术研究及应用.md",
+      "sourceBytes": 6923,
+      "sha256": "97687563a21f096cd9631172c26fbf763f263634bd2e4350fc4e6325b46f136e"
+    },
+    {
+      "id": "achievement-zju-d12a3c5e9334d836",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/面向电力智能系统高性能主控芯片与设备研制及规模化应用.md",
+      "sourceBytes": 3273,
+      "sha256": "e6e023bcdabd0c72aca087ded075468070eb660f9004d0e21ab88482919187e8"
+    },
+    {
+      "id": "achievement-zju-b7b80c555c7de4ce",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/面向智能电网的信息物理安全理论及主动防御技术.md",
+      "sourceBytes": 2724,
+      "sha256": "d4b2b756f4f0aeda50f5955adcf4a2ecfac8dbf411e8fc4ca0dc31e4661c1179"
+    },
+    {
+      "id": "achievement-zju-074535e6bf2f2cad",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/脓毒症心肌病线粒体Sirt3依赖性能量代谢障碍机制和代谢复苏研究.md",
+      "sourceBytes": 2525,
+      "sha256": "d09cb5127885709736ec9c578c8e2aa9e8249f3692b4843874af5b113e59ba23"
+    },
+    {
+      "id": "achievement-zju-75465eebca26a72a",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/气固湍流燃烧的多尺度耦合机理研究.md",
+      "sourceBytes": 4670,
+      "sha256": "38edb0369427be1a9afceb1a91298b9477a86702f65196b291669ecbea389fe5"
+    },
+    {
+      "id": "achievement-zju-6dfc7769ea104579",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/人类MSC免疫排斥分子机制研究及诱导耐受的关键技术的建立.md",
+      "sourceBytes": 4961,
+      "sha256": "9fa338a1f30cacbf0879d85c0b753877bb7ccaa8144dbb7582eabc7c629d719f"
+    },
+    {
+      "id": "achievement-zju-8d29bf4e62cb2396",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/射频OAM传播规律与通信系统研究.md",
+      "sourceBytes": 2705,
+      "sha256": "b983848cac76674d8ee1c7298068b8ff6805161860f32d65d5cb6e7d3aae6a1b"
+    },
+    {
+      "id": "achievement-zju-98ab8b3c04f8bb39",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/生物质流化床气化炉内介尺度结构和气化性能的研究.md",
+      "sourceBytes": 2358,
+      "sha256": "804e4b19d03d4a1de3478aa8cc727d5017b7366dd8323a18d16a6c91fda765d3"
+    },
+    {
+      "id": "achievement-zju-4a7c369fb91ad4fa",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/声表面波电子鼻实时监测血浆异丙酚浓度的可行性研究.md",
+      "sourceBytes": 2366,
+      "sha256": "e3cdb627b90aff15c177c1ab604a4d2ae664dc0471e98c440bc90af0a554c1de"
+    },
+    {
+      "id": "achievement-zju-939b9fa458902e7a",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/手性磷酸共价有机框架材料的构建及其不对称催化氧化性能研究.md",
+      "sourceBytes": 6363,
+      "sha256": "8346943d4addf7b2059c99dc80f61420ba0f2b82808c2e6da46cfde656caf227"
+    },
+    {
+      "id": "achievement-zju-e2713aa2272563b5",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/受激形变高分子.md",
+      "sourceBytes": 2995,
+      "sha256": "3c98f6083ffc198362296e5b0a15302839fcd684e9c8cb778de8af15c42522db"
+    },
+    {
+      "id": "achievement-zju-c1f18adfa6bdef58",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/属性失忆现象及其机制的系统探讨.md",
+      "sourceBytes": 4232,
+      "sha256": "5543783c11f47599b8aca70d31a537cc47986d1f8112177a5e22e03a429c4f02"
+    },
+    {
+      "id": "achievement-zju-a9f8e3430df90e2e",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/树莓花色苷防护氨基甲酸乙酯所致氧化应激损伤的分子机理研究.md",
+      "sourceBytes": 2706,
+      "sha256": "1751e36bcc3fdeb466a7e4925a9f085bb30f283dc777373917e6de5a3472abd3"
+    },
+    {
+      "id": "achievement-zju-4c84982936946af3",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/双基因活性真皮支架介导VEGF和Angiopoietin-1共表达及序贯性调控血管化进程的研究.md",
+      "sourceBytes": 2960,
+      "sha256": "9a64d0aad0460ba03eabf54da9166ca99284b9565657c29d62bd4026f59f5ba5"
+    },
+    {
+      "id": "achievement-zju-dcd8fc991c8a1a67",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/晚更新世以来中国沙漠地区气候演变与水资源时空格局研究.md",
+      "sourceBytes": 2547,
+      "sha256": "12b9daf899ba8827950daddeff3e0d80b7e0364ce0271c1c827d17e08d37903d"
+    },
+    {
+      "id": "achievement-zju-b4760d6de26c4d4a",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/微流控可控制备Janus纳米颗粒及其稳定的微气泡分散体系传质强化与高效给氧的研究.md",
+      "sourceBytes": 3669,
+      "sha256": "d7990fd86c948b60ca1cabd91f74366593318a4c81c02cf1b621f9f18dbe7299"
+    },
+    {
+      "id": "achievement-zju-4b948dbb81823fea",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/微纳尺度芯片电磁理论模型及应用.md",
+      "sourceBytes": 2378,
+      "sha256": "fd71e8d007ecf0aaa44fb6c95af3bfb414a46f39c52e08082ae63ecc53a793f6"
+    },
+    {
+      "id": "achievement-zju-5d97afd767716e06",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/无人机快速目标识别与跟踪技术.md",
+      "sourceBytes": 6069,
+      "sha256": "3220e1f1ebcee6a07b2c44a530c19520aeeac9be2ddcb38f504718fdc60d088f"
+    },
+    {
+      "id": "achievement-zju-147bab74cc72f410",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/消化道内乳成分前体物生成与吸收的规律及其调节机制.md",
+      "sourceBytes": 4541,
+      "sha256": "5afbc346e9ac85601574265b27e5eb4d5a4d483c71143edcb9dc8c20c16f20ab"
+    },
+    {
+      "id": "achievement-zju-c333fd5131dec4ae",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/新型材料的力学问题.md",
+      "sourceBytes": 1908,
+      "sha256": "65c7e13f9a9a16c0d3a15afe9e9becffbac2ef63fd271cecce27b9122a2a5bda"
+    },
+    {
+      "id": "achievement-zju-a3929cb100419d32",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/新型电磁隐身技术.md",
+      "sourceBytes": 3601,
+      "sha256": "ab348bb43d57c5c939a25f2e6de592c46977c9720fd34b9cceb14cabe1455cd9"
+    },
+    {
+      "id": "achievement-zju-0cf1392c6f5b86c3",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/压力性损伤护理评估智能决策系统的设计与研发.md",
+      "sourceBytes": 5435,
+      "sha256": "b7c219f4e5b62549efe39d4e2899b6ecc5ab612b6ff051a60a2dba37a07a1f28"
+    },
+    {
+      "id": "achievement-zju-3b44d2f11b936a25",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/沿海输变电工程混凝土结构耐久性提升关键技术及应用.md",
+      "sourceBytes": 3494,
+      "sha256": "6aaaddf01dd900371b3decf6b6f0293395f8c53ef80badd501a6cd386ffcd79e"
+    },
+    {
+      "id": "achievement-zju-4e4437f9009f47c6",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/炎症细胞中DNA损伤对肺损伤的免疫调控作用机制研究.md",
+      "sourceBytes": 5869,
+      "sha256": "132830d3344341f41f5e87b260ad8e11dd9ccde9cd1b9010b782b518717cdc1a"
+    },
+    {
+      "id": "achievement-zju-e53658e691f9a7aa",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/一种膀胱测压预警装置在经尿道前列腺电切术中的应用.md",
+      "sourceBytes": 2947,
+      "sha256": "a5c1962ac93543346c6a98d82a4a0d35138ba0bb917f03a671feb58f9363f42c"
+    },
+    {
+      "id": "achievement-zju-2eed1248b8a3a9d0",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/以尼克酰胺-N-甲基转移酶为靶点的中药小分子筛选及对结直肠癌化疗方案优化的研究.md",
+      "sourceBytes": 6150,
+      "sha256": "f6e8d47ae47506bccab6309f7a185bdcd0563d0101728a79db7a0adce60f608a"
+    },
+    {
+      "id": "achievement-zju-89d1d8b2b9a6a722",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/用于CO2捕集的碱性离子液体的结构设计及其调控规律研究.md",
+      "sourceBytes": 2017,
+      "sha256": "5a44aba7014f25366e948fec28dd8115b9dc071e8138284a0ebfc9159d1bb006"
+    },
+    {
+      "id": "achievement-zju-d166fa9ac83cb2dc",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/有机无机复合光伏材料微纳结构调控与性能研究.md",
+      "sourceBytes": 3088,
+      "sha256": "477b53014192f5a3c3b62254f8fa6f07c4f5cdf0ad54f8662c90f663671841bc"
+    },
+    {
+      "id": "achievement-zju-340181ffee3646cf",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/有序微孔材料的光子功能构筑基础研究.md",
+      "sourceBytes": 1805,
+      "sha256": "d98bf65bc64954ab3c0f337e20fd2e43c8ed136aa71ce4cc031cbe6e7a876ef7"
+    },
+    {
+      "id": "achievement-zju-3aeb53e700819b06",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/原发性免疫缺陷病及脊髓性肌萎缩症新生儿早期筛诊治体系建立及集成关键技术.md",
+      "sourceBytes": 2293,
+      "sha256": "f1360357be8dbad23816bc11aff60fde964686f676a6e5bb14ffc88d3a3a9348"
+    },
+    {
+      "id": "achievement-zju-7441b8e94ac00c51",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/长春地区贫困妇女宫颈癌筛查状况与面临挑战分析.md",
+      "sourceBytes": 6447,
+      "sha256": "710a0f2808bb7bbd5e2cc99f96da14b865cad41eefc7f8ad409af85e0fc6cc93"
+    },
+    {
+      "id": "achievement-zju-65d2f47b7cabf5a0",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/浙江地区婴幼儿感染人巨细胞病毒临床分离株糖蛋白基因分布及多态性研究.md",
+      "sourceBytes": 4030,
+      "sha256": "a67c9b5450f493acbc0c71bc3fd738edb0b30cc6d5fe44d573d00a285d660550"
+    },
+    {
+      "id": "achievement-zju-e8babb952107a650",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/智能控温相变微胶囊整理剂制备关键技术与应用.md",
+      "sourceBytes": 3245,
+      "sha256": "a349c146d4cb1f92eca4f382a37f9bd6145502adc452fb396901316b7ac67cba"
+    },
+    {
+      "id": "achievement-zju-f1f823154b0ca9d4",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/重症乙肝精准诊疗的新技术和新方案研究.md",
+      "sourceBytes": 5498,
+      "sha256": "70b7f5fe87f915e648bdde2bfdb05355d54950c84910015104cdce0c0dd58748"
+    },
+    {
+      "id": "achievement-zju-4fdad2a6da09099c",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/主客体识别驱动的自组装及功能.md",
+      "sourceBytes": 3627,
+      "sha256": "8cd68680f3d5ea4b6ec0d0e42d534340489eaf1dc771a241411a27021c105cf9"
+    },
+    {
+      "id": "achievement-zju-1d153d7124eccaf2",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/ChildLife在临床中的开展与应用.md",
+      "sourceBytes": 4762,
+      "sha256": "0ad0a2b0c317b5b458a949c52f13ee26f25fa885d194860fc4cf33d13b038410"
+    },
+    {
+      "id": "achievement-zju-260491294d4e0a53",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/II型固有淋巴细胞调控巨噬细胞焦亡在脓毒症肺损伤中的作用及机制研究.md",
+      "sourceBytes": 2494,
+      "sha256": "e3175551166dbc35269f0ebbc2a69901e931866e71cd116f463add20c78cb54d"
+    },
+    {
+      "id": "achievement-zju-6e03741e7ff66cbb",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/IL-36通过自噬调控脓毒症状态下调节性T细胞免疫功能的作用及其机制.md",
+      "sourceBytes": 3735,
+      "sha256": "07a5a27f2fec7830a1dae7d7563b6e9493df132fe28f9f4a84f21ce18cc8763c"
+    },
+    {
+      "id": "achievement-zju-384d78966d44ffa9",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/KAT2A调控组蛋白琥珀酰化修饰的机制研究.md",
+      "sourceBytes": 4784,
+      "sha256": "49585baabfcdac1e096a5a6116c6510ff5b26004fc56643ed3588927dfe63b1e"
+    },
+    {
+      "id": "achievement-zju-b224047a08e8d24d",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/Lin28调控小鼠胚胎干细胞内源性病毒表达和胚胎二细胞期合子基因组激活.md",
+      "sourceBytes": 2841,
+      "sha256": "745fa2d1f594e22c49ead356450869683d48ed128eea21465f77c7ac00f8e2fd"
+    },
+    {
+      "id": "achievement-zju-e1ad70704eab9e8a",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/miR-26a抑制炎症相关性结直肠癌的发生发展及其机制研究.md",
+      "sourceBytes": 2328,
+      "sha256": "01823e5a67afeb8be42bb0554942e9abbcccc75909190be5189cbdba109262e7"
+    },
+    {
+      "id": "achievement-zju-c89763c72e3a0275",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/Neddylation蛋白质机器调控肺部炎-癌转化机制及靶向药物研发.md",
+      "sourceBytes": 3640,
+      "sha256": "37b80666d182ee6f65b3e97983980701bde313e1e67b0f2402a04b963b759400"
+    },
+    {
+      "id": "achievement-zju-5861ec314c8d6941",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/NR2F2PPARγVEGF-A信号通路在MSCs促进急性淋巴细胞白血病移植后复发中的作用和机制研究.md",
+      "sourceBytes": 3100,
+      "sha256": "ca9731e0b3dc93fedf593f149f26b47a1f34821d1401c30955e2018f3c33ddc7"
+    },
+    {
+      "id": "achievement-zju-e391b616fdaf61c3",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/O3及单重态氧分子强化低热值气体燃料燃烧的机理研究.md",
+      "sourceBytes": 5616,
+      "sha256": "d763403511a0bb51b6dae8d45adcbd923790bcf7e0e2384bb7344991db4f0443"
+    },
+    {
+      "id": "achievement-zju-d3561d772254c5c3",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/PAK1信号调控树突状细胞归巢的机制及在哮喘中的意义.md",
+      "sourceBytes": 5941,
+      "sha256": "f1023d9fc2f301e6248db5f474edfcd546de3f9967989d14792a01a1b90eff32"
+    },
+    {
+      "id": "achievement-zju-307eede24602ddc1",
+      "entityType": "achievement",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/SIRT3调控小胶质细胞极化保护新生儿脑室内出血后脑损伤的作用及机制研究.md",
+      "sourceBytes": 2373,
+      "sha256": "41afba84a42c5cd74acdc2c53a9af7ebc839e1eff0a149fd4c6f7bc0c4be8386"
+    },
+    {
+      "id": "teacher-zju-c8517d4d43982f8f",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/陈红胜.md",
+      "sourceBytes": 2800,
+      "sha256": "33c69877c42de7bfe3124b8ff9573f4b2a2b2b19c3e657246df48411b0cb3d91"
+    },
+    {
+      "id": "teacher-zju-2be95cc912a0fea3",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/陈华钧.md",
+      "sourceBytes": 4679,
+      "sha256": "de3f0d4b69579e3b4b5e7fa96af7e1e73bdbaedf10ab4610b2ab209e494bb443"
+    },
+    {
+      "id": "teacher-zju-3a352e07100bdda7",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/陈积明.md",
+      "sourceBytes": 1970,
+      "sha256": "20ba08a6e1ac79dad0a685acf9bf7f245c53408260de587b454b80208ecb8d85"
+    },
+    {
+      "id": "teacher-zju-a1306d73691fbbf4",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/陈喜群.md",
+      "sourceBytes": 40267,
+      "sha256": "c6291393402392cb843fd7ee325bf3c84a6eeaa8c95b3451b5814944bf8627f2"
+    },
+    {
+      "id": "teacher-zju-3696f1bc2482223e",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/陈晓.md",
+      "sourceBytes": 16919,
+      "sha256": "4778f55cc6cc88efd12ea07cd713fe4f558e36a04ee325b6d967e231089d203c"
+    },
+    {
+      "id": "teacher-zju-d6311a72a27ae260",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/戴道锌.md",
+      "sourceBytes": 9083,
+      "sha256": "a16fd7042edcf51aeb6f2fe60df0fc39f55847542c67ae986bda59a00a5c16dc"
+    },
+    {
+      "id": "teacher-zju-d5799536ffb1ed10",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/刁常宇.md",
+      "sourceBytes": 12889,
+      "sha256": "614691d8c79ebd02dac183eda8b9fc22fef97d4769e3c22da3dd9f228ad00c45"
+    },
+    {
+      "id": "teacher-zju-2bd28e08f87f2bc5",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/丁寒锋.md",
+      "sourceBytes": 3909,
+      "sha256": "065dff94847970525bc3ad979e697a628553300b3cce3711f0641c6f949bf878"
+    },
+    {
+      "id": "teacher-zju-3b780f806f16d7c9",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/方红生.md",
+      "sourceBytes": 6625,
+      "sha256": "628e76ca5f434cc366694c4faa9eace058e451f1b431d175cf931a8c71185349"
+    },
+    {
+      "id": "teacher-zju-f0a1e7b5b17b1dcd",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/高超.md",
+      "sourceBytes": 3252,
+      "sha256": "420f5cf498eb2652addb5b8d6606ed604e0b2f8f59a287ebf254fcd16e5d4a4a"
+    },
+    {
+      "id": "teacher-zju-7cda432f6807cc98",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/高海春.md",
+      "sourceBytes": 2115,
+      "sha256": "630a1f3363ec77c16e4d8fe907ded40f82b70093658071f437d03b443d122639"
+    },
+    {
+      "id": "teacher-zju-799a211a974a6b5f",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/关怡新.md",
+      "sourceBytes": 2311,
+      "sha256": "8d7132d9408fb3c2cf13ccf03b5511dbd3e025939569baf4faa69d8d29f5f70b"
+    },
+    {
+      "id": "teacher-zju-a4993ca8626d2712",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/何勇.md",
+      "sourceBytes": 5484,
+      "sha256": "1c2d033a388d30c1b2dcfca02341b82b817d76e1772c84d92b681168f2a7eca2"
+    },
+    {
+      "id": "teacher-zju-9fd72f5ae579c79b",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/胡海岚.md",
+      "sourceBytes": 1795,
+      "sha256": "005b6b12ae57740dc0e42d071e8b128d92d43a34edb7177b7fbf2b219e73335c"
+    },
+    {
+      "id": "teacher-zju-3b87f19192c31d0c",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/黄飞鹤.md",
+      "sourceBytes": 8543,
+      "sha256": "374306643e5a3d98167865de31b056df53bac714c8165b5b5a29838f7d93dee6"
+    },
+    {
+      "id": "teacher-zju-054f175291e8ad02",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/柯越海.md",
+      "sourceBytes": 13280,
+      "sha256": "2120aaba63e2887c1958440cd4fda97c7b6a75b02aea152fbc43d6b4e5b1b679"
+    },
+    {
+      "id": "teacher-zju-bfb0170e80b249a2",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/匡翠方.md",
+      "sourceBytes": 1520,
+      "sha256": "81274592098353decb709490bcf24bd9d93ff149365d13561306e20b1de171f5"
+    },
+    {
+      "id": "teacher-zju-ba75ff60a5cd8c82",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/李春光.md",
+      "sourceBytes": 2566,
+      "sha256": "035c1f1557e23280b4d69b68a9f1dedceca7f297e97c9c0646a4d3a1c41fc89a"
+    },
+    {
+      "id": "teacher-zju-b04e602410f9293b",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/李兰娟.md",
+      "sourceBytes": 2157,
+      "sha256": "521add78db114a57cfeb02cef80699d9b2900552fc3e5fb91ae4ed89ebd88fae"
+    },
+    {
+      "id": "teacher-zju-7fa5c3972b312aff",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/李玺.md",
+      "sourceBytes": 6355,
+      "sha256": "b83ca831c7c6d93485040e65d970e8f7af2bf800baeb5925a0b17f80ce43b0d5"
+    },
+    {
+      "id": "teacher-zju-71ae850db0088477",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/刘东.md",
+      "sourceBytes": 13381,
+      "sha256": "9fb5887bdb44dd28fedb394ad14b5c7231ea60d55ce10b25709d6d52cf75662c"
+    },
+    {
+      "id": "teacher-zju-ca28a7017bb9aefd",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/刘鹏.md",
+      "sourceBytes": 5106,
+      "sha256": "cfc0541610498f1ab1c77614517bf3393f6f381fe1618e4a7ac6b6c40c9927c0"
+    },
+    {
+      "id": "teacher-zju-2fb857c219ee2d4b",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/刘旭.md",
+      "sourceBytes": 1954,
+      "sha256": "b5f4bedc2e1aca3afd5aca02809c365723bbcca6d07d045a4c4b5da8947fc7d1"
+    },
+    {
+      "id": "teacher-zju-564d355cf8f52a36",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/鲁林荣.md",
+      "sourceBytes": 3202,
+      "sha256": "9ae7ca510d44d54fd87d55148512dbe15b79f69226f1405ecd8c479de26e597e"
+    },
+    {
+      "id": "teacher-zju-b2214635a9e6f92d",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/陆盈盈.md",
+      "sourceBytes": 2074,
+      "sha256": "961b5d6b2b0c6943e3b718d407b54e58788c3801d43831cf8b32fdc03b72ffba"
+    },
+    {
+      "id": "teacher-zju-1bdb5b35b8666509",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/陆展.md",
+      "sourceBytes": 4323,
+      "sha256": "d443586faab12280978b7ab44b81b71ef10de89f7c3a7efa987563b6eb663133"
+    },
+    {
+      "id": "teacher-zju-837483fd63556473",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/欧阳宏伟.md",
+      "sourceBytes": 3079,
+      "sha256": "6512ad931b2196ef89d4f08546e277e6f7ac0284c4fa8ef05bc4c4160a8209cf"
+    },
+    {
+      "id": "teacher-zju-96634a7abad57709",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/沈建新.md",
+      "sourceBytes": 6884,
+      "sha256": "176169f82f39ab4f4a5335d4d2aaa79d67885b097c18b7fff57e9ec7341b709c"
+    },
+    {
+      "id": "teacher-zju-b5c11b6eace9cd32",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/史炳锋.md",
+      "sourceBytes": 6794,
+      "sha256": "f51558daa2fee5bcb5bb69cc890e2b1298213a6e95e0e58a242fdeb695cf930a"
+    },
+    {
+      "id": "teacher-zju-5a08aec3d97fc2a1",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/苏彬.md",
+      "sourceBytes": 6982,
+      "sha256": "6fd7322cc08ebc278ba4fd3da369df2444815cd41b4e8fd6ef7e04c59e638be1"
+    },
+    {
+      "id": "teacher-zju-10cc42044d5dfd49",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/王迪.md",
+      "sourceBytes": 2330,
+      "sha256": "d2513f25faaf94e859b0ae2c3ae6a9f74d58af43780d896ddbc799a07e820d6d"
+    },
+    {
+      "id": "teacher-zju-a1c0b4766f5a2ed8",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/王建安.md",
+      "sourceBytes": 1905,
+      "sha256": "f4f1fe735d4a96f931b867aefd27e519ab0866c8717e39178c667f2be1eed0d2"
+    },
+    {
+      "id": "teacher-zju-8b78cb4ea239d74c",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/王勇.md",
+      "sourceBytes": 3480,
+      "sha256": "d8a905288e4906fc96ed406f5ee8d39eb4a6796c0ca5960f9fe068442bc7a77e"
+    },
+    {
+      "id": "teacher-zju-93f2f4367ea8a1c2",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/王勇。.md",
+      "sourceBytes": 3403,
+      "sha256": "20d567e749ba9096d629d973e524cb9b8331a99a26cb4630e9796c47af05438d"
+    },
+    {
+      "id": "teacher-zju-39f0c50ea5caaaf3",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/吴飞.md",
+      "sourceBytes": 3051,
+      "sha256": "4635dbcf817096c2c1e812d7c9f43537c952929fde6fe299c59d9457e60341d0"
+    },
+    {
+      "id": "teacher-zju-00d64af900017679",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/吴健.md",
+      "sourceBytes": 1598,
+      "sha256": "fb35e6d6b9fcb4a967dba07f4d64d3eab4f9160882ddac1b1e78cfec158a5a0a"
+    },
+    {
+      "id": "teacher-zju-1d424479aa5cb0fd",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/徐杨.md",
+      "sourceBytes": 7138,
+      "sha256": "6690f2beadfaeccf74e1ed29933a08d5bfff2a1f8b6cadb366179dd272eae4fd"
+    },
+    {
+      "id": "teacher-zju-f1df945a4293d407",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/杨强.md",
+      "sourceBytes": 9373,
+      "sha256": "03606af8533e49cc53a8a62e68c318b66d6a30600b1a6d41c1f3fb0cd9137120"
+    },
+    {
+      "id": "teacher-zju-e3be98d1c771c191",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/虞露.md",
+      "sourceBytes": 4005,
+      "sha256": "57eddb5e93e036f2c8a2760976604c70d0a4566d84fb48d60d7fcc1f6e3b0472"
+    },
+    {
+      "id": "teacher-zju-d7a4192006132208",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/张朝阳.md",
+      "sourceBytes": 7219,
+      "sha256": "af50f8c52a28dda1d1f292cdec5226929a3715e5bbd9f7c234a5aa776df39a41"
+    },
+    {
+      "id": "teacher-zju-3d4967965057662f",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/张光新.md",
+      "sourceBytes": 1762,
+      "sha256": "21415b12a4c9754af8461bcd3595c47c7037671d6822ab8b6a1f32f15c5d14d5"
+    },
+    {
+      "id": "teacher-zju-682f9763b8daed82",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/张宏纲.md",
+      "sourceBytes": 25139,
+      "sha256": "5c6d7ef6441824eafc0d8b83ee0b3fdd79e72c3bb0fb3998b7c17b0c82d263ce"
+    },
+    {
+      "id": "teacher-zju-39bd7e96bc394d00",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/张绍志.md",
+      "sourceBytes": 1948,
+      "sha256": "4959cbe65bd5a8d1c022cd4c45ef3c5e7b088612a16492135b7d33bf6de0dd96"
+    },
+    {
+      "id": "teacher-zju-d9ad2a7598b15558",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/赵春晖.md",
+      "sourceBytes": 7018,
+      "sha256": "f48a6c1cfe25a32ca2021fbe1bbecb4ee47730bddbac1745464f97bcc764fd9a"
+    },
+    {
+      "id": "teacher-zju-335f82f03cba30bd",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/赵洲.md",
+      "sourceBytes": 3754,
+      "sha256": "000dd0a01baa64c261dfd3a2e9a34d8ff0fb5f3a3477b0bd794d8a8ffd647ce1"
+    },
+    {
+      "id": "teacher-zju-ba39b0e8f1c24576",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/郑强.md",
+      "sourceBytes": 3245,
+      "sha256": "a9bcf8674f1bb707c7e5ac302be4108dd31c1df0da1fe45baf25f2591f1f3183"
+    },
+    {
+      "id": "teacher-zju-32a69f5148ecfd51",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/郑绍建.md",
+      "sourceBytes": 4091,
+      "sha256": "b54f2f1fefa1b825d51889fc2eaff4a37c65d30426d0bf293e5366a09203c3bf"
+    },
+    {
+      "id": "teacher-zju-13bdc80166c45b62",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/周昆.md",
+      "sourceBytes": 2896,
+      "sha256": "8cef23abf7889a0a156d56ed0fac05edd4a843ac962487c4b291193df72236ed"
+    },
+    {
+      "id": "teacher-zju-d6be75f4e47bf32d",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/庄越挺.md",
+      "sourceBytes": 6184,
+      "sha256": "f91b3204f5379369693dd6b816cb0634cf097eca34c2d2c18c174d900eb09592"
+    },
+    {
+      "id": "teacher-zju-2b88c1ec089f3aed",
+      "entityType": "teacher",
+      "collectionUniversity": "浙江大学",
+      "sourcePath": "采集数据/浙江大学/浙江大学数据采集/SAILING HE.md",
+      "sourceBytes": 4224,
+      "sha256": "d7e9fd213c3dc3e83427de993f5b156cc397ff9a473bf098189a566c43b16b14"
+    }
+  ],
+  "webCollection": {
+    "completeProfiles": 102,
+    "capturedSections": 577,
+    "mediaReferences": 40,
+    "achievementDetails": {
+      "linked": 44,
+      "available": 0,
+      "restricted": 44,
+      "unavailable": 0
+    }
+  }
+}

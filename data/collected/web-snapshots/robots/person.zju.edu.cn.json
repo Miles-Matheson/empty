@@ -1,0 +1,7 @@
+{
+  "url": "https://person.zju.edu.cn/robots.txt",
+  "status": 200,
+  "retrievedAt": "2026-08-03T13:35:52.248Z",
+  "sha256": "d72680160fcff7e343ee1ba7a5e75da119827a0bd1e57f02dae8f3ca0d5f32f4",
+  "body": "User-Agent: *\nDisallow: /person/attachments\nDisallow: /person/default\nDisallow: /person/template\nDisallow: /person/wescms\nDisallow: /person/teacherimage\nDisallow: /person/userimages\nDisallow: /person/QRcode\nDisallow: /person/mobile\nDisallow: /person/crop\nDisallow: /person/images\nDisallow: /attachments\nDisallow: /default\nDisallow: /template\nDisallow: /wescms\nDisallow: /teacherimage\nDisallow: /userimages\nDisallow: /QRcode\nDisallow: /mobile\nDisallow: /crop\nDisallow: /images\nDisallow: .jpg$\nDisallow: .jpeg$\nDisallow: .gif$\nDisallow: .png$\nDisallow: .bmp$\nDisallow: /server/api/*\nDisallow: /0091227/*"
+}

@@ -1,0 +1,131 @@
+- generic [ref=f10e4]:
+  - generic [ref=f10e5]:
+    - generic [ref=f10e6]: 15:02
+    - generic [ref=f10e8]: 5G
+  - generic [ref=f10e19]:
+    - generic [ref=f10e21]:
+      - link "返回" [ref=f10e22] [cursor=pointer]:
+        - /url: javascript:history.back()
+      - generic [ref=f10e25]:
+        - heading "人才画像" [level=1] [ref=f10e26]
+        - paragraph [ref=f10e27]: 收藏、关注、匹配需求
+    - main [ref=f10e28]:
+      - generic [ref=f10e29]:
+        - generic [ref=f10e30]:
+          - generic:
+            - generic:
+              - heading [level=2]
+          - generic [ref=f10e33]:
+            - generic [ref=f10e34]:
+              - generic [ref=f10e35]: 陆
+              - generic [ref=f10e36]:
+                - generic [ref=f10e37]:
+                  - heading "陆盈盈" [level=2] [ref=f10e38]
+                  - generic [ref=f10e39]: 工学博士
+                - paragraph [ref=f10e40]: 长聘教授 / 博士生导师
+            - generic [ref=f10e41]:
+              - generic [ref=f10e42]:
+                - generic [ref=f10e43]: 10余项
+                - generic [ref=f10e44]: 国内/外专利
+              - generic [ref=f10e45]:
+                - generic [ref=f10e46]: 连续3年
+                - generic [ref=f10e47]: 高被引学者
+              - generic [ref=f10e48]:
+                - generic [ref=f10e49]: 数篇
+                - generic [ref=f10e50]: 顶刊论文
+            - paragraph [ref=f10e52]: 浙江大学长聘教授、博士生导师，从事新能源相关研究工作，在锂电、液流电池、固态电池、多价金属电池以及AI预测电池寿命方面具有长期研究经验。在Nat. Mater., Nat. Energy等期刊发表多篇论文，为2021-2023爱思唯尔中国地区高被引学者。
+            - generic [ref=f10e53]:
+              - generic [ref=f10e54]: 浙江大学化学工程与生物工程学院
+              - generic [ref=f10e60]: 杭州市浙大路38号科工楼
+              - generic [ref=f10e65]: yingyinglu@zju.edu.cn
+              - generic [ref=f10e74]:
+                - generic [ref=f10e75]: 锂电池
+                - generic [ref=f10e76]: 电化学催化转化
+                - generic [ref=f10e77]: 水系电池
+                - generic [ref=f10e78]: AI预测电池寿命
+        - generic [ref=f10e79]:
+          - generic [ref=f10e81]:
+            - heading "研究方向与重点成果" [level=2] [ref=f10e82]
+            - paragraph [ref=f10e83]: 论文、专利、科研项目、获奖
+          - generic [ref=f10e84]:
+            - generic [ref=f10e85]: 全球高被引学者
+            - generic [ref=f10e86]: 发明专利 18 件
+            - generic [ref=f10e87]: 麻省理工创新35人
+        - generic [ref=f10e88]:
+          - heading "能力雷达" [level=2] [ref=f10e91]
+          - generic [ref=f10e93]:
+            - generic [ref=f10e94]:
+              - generic [ref=f10e95]: 科研影响
+              - generic [ref=f10e98]: "96"
+            - generic [ref=f10e99]:
+              - generic [ref=f10e100]: 成果转化
+              - generic [ref=f10e103]: "94"
+            - generic [ref=f10e104]:
+              - generic [ref=f10e105]: 产业适配
+              - generic [ref=f10e108]: "88"
+            - generic [ref=f10e109]:
+              - generic [ref=f10e110]: 合作强度
+              - generic [ref=f10e113]: "79"
+            - generic [ref=f10e114]:
+              - generic [ref=f10e115]: 技术前沿
+              - generic [ref=f10e118]: "91"
+        - generic [ref=f10e119]:
+          - generic [ref=f10e121]:
+            - heading "关系图谱" [level=2] [ref=f10e122]
+            - paragraph [ref=f10e123]: 合作人员、关联机构、重点成果
+          - generic [ref=f10e125]:
+            - generic [ref=f10e126]:
+              - generic [ref=f10e127]: 陆
+              - generic [ref=f10e128]:
+                - generic [ref=f10e129]: 陆盈盈
+                - generic [ref=f10e130]: 核心人才节点
+            - generic [ref=f10e131]:
+              - generic [ref=f10e134]:
+                - generic [ref=f10e135]: 合作学者
+                - generic [ref=f10e136]: 王飞研究员 (复旦大学)
+                - generic [ref=f10e137]: 彭章泉教授 (大连化物所)
+                - generic [ref=f10e138]: 陈海锋教授 (浙大)
+              - generic [ref=f10e141]:
+                - generic [ref=f10e142]: 关联机构
+                - generic [ref=f10e143]: 浙江大学杭州国际科创中心
+                - generic [ref=f10e144]: 天目山实验室
+                - generic [ref=f10e145]: 宁德时代
+              - generic [ref=f10e148]:
+                - generic [ref=f10e149]: 核心成果
+                - generic [ref=f10e150]: 《麻省理工科技评论》35人
+                - generic [ref=f10e151]: 《Nature Materials》顶刊论文
+                - generic [ref=f10e152]: 锂电池界面强化机理
+        - generic [ref=f10e153]:
+          - heading "相似/互补人才推荐" [level=2] [ref=f10e156]
+          - generic [ref=f10e157]:
+            - link "郑强 求是特聘教授 / 长江学者 / 浙江大学高分子科学与工程学系 查看" [ref=f10e158] [cursor=pointer]:
+              - /url: ../pages/talent-detail.html?id=zheng
+              - generic [ref=f10e163]:
+                - generic [ref=f10e164]: 郑强
+                - generic [ref=f10e166]: 求是特聘教授 / 长江学者 / 浙江大学高分子科学与工程学系
+              - generic [ref=f10e167]: 查看
+            - link "刁常宇 副教授 / 浙江大学文化遗产研究院 / 艺术与考古学院 查看" [ref=f10e168] [cursor=pointer]:
+              - /url: ../pages/talent-detail.html?id=diao
+              - generic [ref=f10e173]:
+                - generic [ref=f10e174]: 刁常宇
+                - generic [ref=f10e176]: 副教授 / 浙江大学文化遗产研究院 / 艺术与考古学院
+              - generic [ref=f10e177]: 查看
+            - link "戴道锌 求是特聘教授 / 杰青 / 浙江大学光电科学与工程学院 查看" [ref=f10e178] [cursor=pointer]:
+              - /url: ../pages/talent-detail.html?id=dai
+              - generic [ref=f10e183]:
+                - generic [ref=f10e184]: 戴道锌
+                - generic [ref=f10e186]: 求是特聘教授 / 杰青 / 浙江大学光电科学与工程学院
+              - generic [ref=f10e187]: 查看
+        - generic [ref=f10e188]:
+          - button "收藏/关注" [ref=f10e189] [cursor=pointer]
+          - link "产业化需求匹配" [ref=f10e190] [cursor=pointer]:
+            - /url: ../pages/need-match.html
+  - navigation "主导航" [ref=f10e191]:
+    - link "首页" [ref=f10e192] [cursor=pointer]:
+      - /url: ../index.html
+    - link "供需市场" [ref=f10e197] [cursor=pointer]:
+      - /url: ../pages/market.html
+    - link "AI智能体" [ref=f10e203] [cursor=pointer]:
+      - /url: ../pages/agent.html
+    - link "我的" [ref=f10e209] [cursor=pointer]:
+      - /url: ../pages/mine.html

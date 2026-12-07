@@ -1,0 +1,3006 @@
+{
+  "generatedAt": "2026-08-07T05:49:13.637Z",
+  "achievementFieldCoverage": {
+    "completionUnits": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    },
+    "achievers": {
+      "present": 215,
+      "missing": 4,
+      "total": 219
+    },
+    "registrationAuthority": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    },
+    "achievementType": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    },
+    "registrationYear": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    },
+    "researchPeriod": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    },
+    "registrationDate": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    },
+    "evaluationForm": {
+      "present": 218,
+      "missing": 1,
+      "total": 219
+    },
+    "registrationId": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    },
+    "achievementLevel": {
+      "present": 205,
+      "missing": 14,
+      "total": 219
+    },
+    "collaborationUnits": {
+      "present": 38,
+      "missing": 181,
+      "total": 219
+    },
+    "keywords": {
+      "present": 219,
+      "missing": 0,
+      "total": 219
+    }
+  },
+  "missingAchievementFields": [
+    {
+      "field": "achievers",
+      "recordIds": [
+        "achievement-fzu-1a60aaa289393389",
+        "achievement-fzu-d51b9f281a602902",
+        "achievement-fzu-9adb4b89618fe588",
+        "achievement-fzu-f0bc41f260ada52e"
+      ]
+    },
+    {
+      "field": "evaluationForm",
+      "recordIds": [
+        "achievement-zju-54d1c3bea84f810b"
+      ]
+    },
+    {
+      "field": "achievementLevel",
+      "recordIds": [
+        "achievement-fzu-b3f703e049a7f910",
+        "achievement-fzu-3d808b864e095cc6",
+        "achievement-fzu-abeffb8e28d20072",
+        "achievement-fzu-be8d2ba762ab8dd9",
+        "achievement-fzu-4d76bd5146b88e46",
+        "achievement-fzu-0ce0b213dfdbc20a",
+        "achievement-fzu-4cdf446197a37c1b",
+        "achievement-fzu-1b6822d7660a0208",
+        "achievement-fzu-0dbd824d562c7097",
+        "achievement-fzu-0df99bd031ef1ebc",
+        "achievement-fzu-3b3aabdf23e7cd94",
+        "achievement-fzu-9c1a57d639a636ea",
+        "achievement-zju-fe24d7ac9b16aace",
+        "achievement-zju-3b0772acc88749b2"
+      ]
+    },
+    {
+      "field": "collaborationUnits",
+      "recordIds": [
+        "achievement-fzu-fe48c146bac47672",
+        "achievement-fzu-7bbb8a91c67fe60e",
+        "achievement-fzu-3d808b864e095cc6",
+        "achievement-fzu-05a40c1b4a8cc07d",
+        "achievement-fzu-238e712816a318b6",
+        "achievement-fzu-3f1b0935b9dd7be5",
+        "achievement-fzu-c24c406307622be2",
+        "achievement-fzu-a2be14f8348828cd",
+        "achievement-fzu-f5ddb5e473c7421f",
+        "achievement-fzu-87244575836e5eb4",
+        "achievement-fzu-b10c5fd185328972",
+        "achievement-fzu-e2e94a4d32ab2802",
+        "achievement-fzu-39216f18be8f3d44",
+        "achievement-fzu-991dd5a5db84cbfb",
+        "achievement-fzu-c5ae2a2c9ec3e8ea",
+        "achievement-fzu-18d679283236464f",
+        "achievement-fzu-7ed35735cf149d70",
+        "achievement-fzu-5c4fa942d54c06ba",
+        "achievement-fzu-8e4e080527e46628",
+        "achievement-fzu-dc2ea0728bdd3ca4",
+        "achievement-fzu-9b80d18efb13086b",
+        "achievement-fzu-9646f725c414c39e",
+        "achievement-fzu-c5ca85813359fb57",
+        "achievement-fzu-1a60aaa289393389",
+        "achievement-fzu-74eb208d02618d28",
+        "achievement-fzu-0271329b7ddb0dce",
+        "achievement-fzu-1d89b0156c797744",
+        "achievement-fzu-998e15caa231b94e",
+        "achievement-fzu-35c0c8da7980494f",
+        "achievement-fzu-c2c63bc1cdd96569",
+        "achievement-fzu-568c88179bef02ee",
+        "achievement-fzu-fece3c6f9398a145",
+        "achievement-fzu-09a45ba406f2172a",
+        "achievement-fzu-248be359764ce07a",
+        "achievement-fzu-83e31ce0a30a62c7",
+        "achievement-fzu-73fb0e48b480a341",
+        "achievement-fzu-844700b429009b2c",
+        "achievement-fzu-951e30cd5c360796",
+        "achievement-fzu-629ab1f9aa755c71",
+        "achievement-fzu-4a9edf078db3bed7",
+        "achievement-fzu-54cc9fc0e9b992af",
+        "achievement-fzu-eb9f9e67ee748852",
+        "achievement-fzu-d883a73fd534f38d",
+        "achievement-fzu-cd149cc9ba1baf2e",
+        "achievement-fzu-d51b9f281a602902",
+        "achievement-fzu-5e1ab59d87872b51",
+        "achievement-fzu-f4bb7f05ec30ffd9",
+        "achievement-fzu-33ba959901dd5a96",
+        "achievement-fzu-d96dc16cd4686f8b",
+        "achievement-fzu-bd223588d55cc62f",
+        "achievement-fzu-be8d2ba762ab8dd9",
+        "achievement-fzu-9adb4b89618fe588",
+        "achievement-fzu-3e5417a536084fb3",
+        "achievement-fzu-daad048db6fe3115",
+        "achievement-fzu-6241ef2a073ad807",
+        "achievement-fzu-8da3e268295f62fc",
+        "achievement-fzu-843c29691faba8f3",
+        "achievement-fzu-ba4334b61389d006",
+        "achievement-fzu-7955eebabb58bb37",
+        "achievement-fzu-ae32077b2406d83d",
+        "achievement-fzu-dd7b1a354a6aa430",
+        "achievement-fzu-a784aa0bfba77401",
+        "achievement-fzu-2ea94e3c4a708291",
+        "achievement-fzu-00d7dec6b7ba9ff4",
+        "achievement-fzu-2f20144d6411fb48",
+        "achievement-fzu-4d76bd5146b88e46",
+        "achievement-fzu-0ce0b213dfdbc20a",
+        "achievement-fzu-0a84c6e159f2aebe",
+        "achievement-fzu-48a5be1440739241",
+        "achievement-fzu-4cdf446197a37c1b",
+        "achievement-fzu-c7e08fe7b3ac78b1",
+        "achievement-fzu-586d3203234b8472",
+        "achievement-fzu-16e8ff2a277ea18f",
+        "achievement-fzu-aa116775f8ffc256",
+        "achievement-fzu-ce61f11f76f47de0",
+        "achievement-fzu-4a2173c947068bb7",
+        "achievement-fzu-9cc098a75eebffb3",
+        "achievement-fzu-0dbd824d562c7097",
+        "achievement-fzu-03847d612373e85b",
+        "achievement-fzu-7cd691ff23264274",
+        "achievement-fzu-3b3aabdf23e7cd94",
+        "achievement-fzu-1c80ac41022e70ac",
+        "achievement-fzu-324b1988c4487c78",
+        "achievement-fzu-b59dd92f04e6a717",
+        "achievement-fzu-5991f5919fb33494",
+        "achievement-fzu-f0bc41f260ada52e",
+        "achievement-fzu-960ff6828140bc1d",
+        "achievement-fzu-b655bb1dd3e78b2f",
+        "achievement-fzu-d876d2e4c5a26e9b",
+        "achievement-fzu-95c0ed0ccd82e0e3",
+        "achievement-fzu-de9f3c5f4224f7e5",
+        "achievement-fzu-11331d022d77bc33",
+        "achievement-fzu-1477385c93ee8135",
+        "achievement-fzu-1ca32198da391ffd",
+        "achievement-fzu-45b0afadc3b345b6",
+        "achievement-fzu-0b6022051df47326",
+        "achievement-fzu-1ce21869eb60c6c1",
+        "achievement-fzu-f506d27a0bc9431d",
+        "achievement-fzu-026b5f3615a23339",
+        "achievement-fzu-6399ed7edc70856f",
+        "achievement-fzu-e2db762dd786323a",
+        "achievement-fzu-30a6bfef54b6fa6c",
+        "achievement-fzu-7cd4df95d066ee20",
+        "achievement-zju-a85aaf079ffd0db2",
+        "achievement-zju-4d82db6551219223",
+        "achievement-zju-2afc8257c63e5279",
+        "achievement-zju-378ae25e9c385da4",
+        "achievement-zju-fd82dac83d7f06ac",
+        "achievement-zju-b65280d159b7e7d6",
+        "achievement-zju-32423dfb4c42e4a8",
+        "achievement-zju-08ada981941d6f5b",
+        "achievement-zju-7eabd54736e12dbc",
+        "achievement-zju-4a1c3acfbecafad0",
+        "achievement-zju-dbf2d29709b1f821",
+        "achievement-zju-b32a0b87a091b848",
+        "achievement-zju-c93547aae258d96e",
+        "achievement-zju-b96a2ba9b4c944be",
+        "achievement-zju-5ffb3fdfb188fd8f",
+        "achievement-zju-5ffa77ad1a537140",
+        "achievement-zju-6f1541b2e3608881",
+        "achievement-zju-29e1e25c86b39b2c",
+        "achievement-zju-8d14a4cf5cba78ab",
+        "achievement-zju-b9c7777ba43252f9",
+        "achievement-zju-a4aeb29dc3374a4d",
+        "achievement-zju-417d2452efd3e30e",
+        "achievement-zju-0b652b8805dbbd49",
+        "achievement-zju-522c00213b41462d",
+        "achievement-zju-f2524f120aca0cc2",
+        "achievement-zju-ce6e4d5346e7e399",
+        "achievement-zju-ddbe64c3cb2d19fb",
+        "achievement-zju-e6719a5df01b255d",
+        "achievement-zju-4d8fb6eb2bf5dfa1",
+        "achievement-zju-36cd9ab8fad430a0",
+        "achievement-zju-1546f2edcef8385c",
+        "achievement-zju-bde5d6089a79fb42",
+        "achievement-zju-43173a0c25153989",
+        "achievement-zju-69a9fd62370ea8c2",
+        "achievement-zju-ea70e16f951e7481",
+        "achievement-zju-371feca2ef04adda",
+        "achievement-zju-2f69e669fe3f1315",
+        "achievement-zju-4af9f9e76c27e125",
+        "achievement-zju-9e8e77b0c0780a77",
+        "achievement-zju-33df3fe6d8e8c6e9",
+        "achievement-zju-a95aa8f16a798986",
+        "achievement-zju-b07a2517146d9722",
+        "achievement-zju-24fde384f2645082",
+        "achievement-zju-b7b80c555c7de4ce",
+        "achievement-zju-074535e6bf2f2cad",
+        "achievement-zju-75465eebca26a72a",
+        "achievement-zju-8d29bf4e62cb2396",
+        "achievement-zju-98ab8b3c04f8bb39",
+        "achievement-zju-4a7c369fb91ad4fa",
+        "achievement-zju-939b9fa458902e7a",
+        "achievement-zju-e2713aa2272563b5",
+        "achievement-zju-c1f18adfa6bdef58",
+        "achievement-zju-a9f8e3430df90e2e",
+        "achievement-zju-4c84982936946af3",
+        "achievement-zju-dcd8fc991c8a1a67",
+        "achievement-zju-b4760d6de26c4d4a",
+        "achievement-zju-4b948dbb81823fea",
+        "achievement-zju-5d97afd767716e06",
+        "achievement-zju-c333fd5131dec4ae",
+        "achievement-zju-a3929cb100419d32",
+        "achievement-zju-2eed1248b8a3a9d0",
+        "achievement-zju-89d1d8b2b9a6a722",
+        "achievement-zju-d166fa9ac83cb2dc",
+        "achievement-zju-340181ffee3646cf",
+        "achievement-zju-3aeb53e700819b06",
+        "achievement-zju-7441b8e94ac00c51",
+        "achievement-zju-4fdad2a6da09099c",
+        "achievement-zju-1d153d7124eccaf2",
+        "achievement-zju-260491294d4e0a53",
+        "achievement-zju-6e03741e7ff66cbb",
+        "achievement-zju-384d78966d44ffa9",
+        "achievement-zju-b224047a08e8d24d",
+        "achievement-zju-e1ad70704eab9e8a",
+        "achievement-zju-c89763c72e3a0275",
+        "achievement-zju-5861ec314c8d6941",
+        "achievement-zju-e391b616fdaf61c3",
+        "achievement-zju-d3561d772254c5c3",
+        "achievement-zju-307eede24602ddc1"
+      ]
+    }
+  ],
+  "duplicateTeacherNames": [
+    {
+      "value": "王勇",
+      "ids": [
+        "teacher-zju-8b78cb4ea239d74c",
+        "teacher-zju-93f2f4367ea8a1c2"
+      ]
+    }
+  ],
+  "duplicateRegistrationIds": [
+    {
+      "value": "福建科成登字20010175",
+      "ids": [
+        "achievement-fzu-11331d022d77bc33",
+        "achievement-fzu-1477385c93ee8135"
+      ]
+    }
+  ],
+  "truncatedSourceText": [
+    {
+      "id": "achievement-zju-9aab848edd688129",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/4.35V及以上中镍单晶高电压三元前驱体产品开发.md"
+    },
+    {
+      "id": "achievement-zju-a943d9711338388a",
+      "sourcePath": "采集数据/浙江大学/浙江大学科技成果采集/百万千瓦超超临界机组的精细状态监测、故障诊断与自愈调控关键技术研究.md"
+    }
+  ],
+  "unclassifiedLegacySections": [
+    {
+      "teacherId": "teacher-fzu-7ea03c86e3efe11f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-7ea03c86e3efe11f",
+      "sourceTitle": "白清源"
+    },
+    {
+      "teacherId": "teacher-fzu-d867159e2d9baa76",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d867159e2d9baa76",
+      "sourceTitle": "陈勃"
+    },
+    {
+      "teacherId": "teacher-fzu-de8e3c7fe34e9589",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-de8e3c7fe34e9589",
+      "sourceTitle": "陈飞"
+    },
+    {
+      "teacherId": "teacher-fzu-124d54e54cc55a77",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-124d54e54cc55a77",
+      "sourceTitle": "陈光永"
+    },
+    {
+      "teacherId": "teacher-fzu-5df63716b71bfb70",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-5df63716b71bfb70",
+      "sourceTitle": "陈国龙"
+    },
+    {
+      "teacherId": "teacher-fzu-eb1e8361a275ca4f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-eb1e8361a275ca4f",
+      "sourceTitle": "陈明志"
+    },
+    {
+      "teacherId": "teacher-fzu-eb548dd7b501a85e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-eb548dd7b501a85e",
+      "sourceTitle": "陈星"
+    },
+    {
+      "teacherId": "teacher-fzu-9722b8a9fc9a709d",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-9722b8a9fc9a709d",
+      "sourceTitle": "陈羽中"
+    },
+    {
+      "teacherId": "teacher-fzu-19d512c1fb1e621f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-19d512c1fb1e621f",
+      "sourceTitle": "陈昭炯"
+    },
+    {
+      "teacherId": "teacher-fzu-aa396420792483e0",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-aa396420792483e0",
+      "sourceTitle": "陈哲毅"
+    },
+    {
+      "teacherId": "teacher-fzu-3d52f950f67f4df3",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3d52f950f67f4df3",
+      "sourceTitle": "陈志华"
+    },
+    {
+      "teacherId": "teacher-fzu-10077c31b30fe1d6",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-10077c31b30fe1d6",
+      "sourceTitle": "程红举"
+    },
+    {
+      "teacherId": "teacher-fzu-aa739c35dc94610e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-aa739c35dc94610e",
+      "sourceTitle": "程日"
+    },
+    {
+      "teacherId": "teacher-fzu-79526ca799b266c6",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-79526ca799b266c6",
+      "sourceTitle": "程永利"
+    },
+    {
+      "teacherId": "teacher-fzu-3ef17cd6b5988c25",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3ef17cd6b5988c25",
+      "sourceTitle": "邓新国"
+    },
+    {
+      "teacherId": "teacher-fzu-7abf074be2892142",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-7abf074be2892142",
+      "sourceTitle": "董晨"
+    },
+    {
+      "teacherId": "teacher-fzu-50c72a5de95d781c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-50c72a5de95d781c",
+      "sourceTitle": "傅仰耿"
+    },
+    {
+      "teacherId": "teacher-fzu-d05375bf9d771f6c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d05375bf9d771f6c",
+      "sourceTitle": "郭昆"
+    },
+    {
+      "teacherId": "teacher-fzu-b6eab953218b885a",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b6eab953218b885a",
+      "sourceTitle": "郭文忠"
+    },
+    {
+      "teacherId": "teacher-fzu-28106b4347330f4f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-28106b4347330f4f",
+      "sourceTitle": "黄志华"
+    },
+    {
+      "teacherId": "teacher-fzu-b7a8203282d7a028",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b7a8203282d7a028",
+      "sourceTitle": "柯嵩宇"
+    },
+    {
+      "teacherId": "teacher-fzu-6bdbc276b0016f22",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-6bdbc276b0016f22",
+      "sourceTitle": "柯逍"
+    },
+    {
+      "teacherId": "teacher-fzu-3455d69e600a7665",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3455d69e600a7665",
+      "sourceTitle": "李应"
+    },
+    {
+      "teacherId": "teacher-fzu-d4bdce7266c6a3be",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d4bdce7266c6a3be",
+      "sourceTitle": "廖祥文"
+    },
+    {
+      "teacherId": "teacher-fzu-cd66a2d87342cbf4",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-cd66a2d87342cbf4",
+      "sourceTitle": "林德坤"
+    },
+    {
+      "teacherId": "teacher-fzu-bbe005e8d59a9849",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-bbe005e8d59a9849",
+      "sourceTitle": "刘耿耿"
+    },
+    {
+      "teacherId": "teacher-fzu-3395a7e0f3204f88",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3395a7e0f3204f88",
+      "sourceTitle": "个人研究工作经历"
+    },
+    {
+      "teacherId": "teacher-fzu-46f8bc9806399288",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-46f8bc9806399288",
+      "sourceTitle": "刘延华"
+    },
+    {
+      "teacherId": "teacher-fzu-b0649dce893740aa",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b0649dce893740aa",
+      "sourceTitle": "刘漳辉"
+    },
+    {
+      "teacherId": "teacher-fzu-303f3019ce70b51e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-303f3019ce70b51e",
+      "sourceTitle": "牛玉贞"
+    },
+    {
+      "teacherId": "teacher-fzu-e6ec15691ff7603b",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-e6ec15691ff7603b",
+      "sourceTitle": "苏友峰"
+    },
+    {
+      "teacherId": "teacher-fzu-06c1a42308db5129",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-06c1a42308db5129",
+      "sourceTitle": "檀彦超"
+    },
+    {
+      "teacherId": "teacher-fzu-e7dacf7f5180949f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-e7dacf7f5180949f",
+      "sourceTitle": "汪璟玢"
+    },
+    {
+      "teacherId": "teacher-fzu-ab21a381395e3b24",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-ab21a381395e3b24",
+      "sourceTitle": "王石平"
+    },
+    {
+      "teacherId": "teacher-fzu-dc348f69b54ba44e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-dc348f69b54ba44e",
+      "sourceTitle": "王正鸿"
+    },
+    {
+      "teacherId": "teacher-fzu-3a9326a1b8944c6c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3a9326a1b8944c6c",
+      "sourceTitle": "翁谦"
+    },
+    {
+      "teacherId": "teacher-fzu-29d64063a655a728",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-29d64063a655a728",
+      "sourceTitle": "吴运兵"
+    },
+    {
+      "teacherId": "teacher-fzu-f5d338ab4cf3ce14",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-f5d338ab4cf3ce14",
+      "sourceTitle": "谢伙生"
+    },
+    {
+      "teacherId": "teacher-fzu-83a657bf2a3ff8f9",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-83a657bf2a3ff8f9",
+      "sourceTitle": "叶菁"
+    },
+    {
+      "teacherId": "teacher-fzu-517cc244b1bc1677",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-517cc244b1bc1677",
+      "sourceTitle": "叶泽坤"
+    },
+    {
+      "teacherId": "teacher-fzu-7c14a685d39db881",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-7c14a685d39db881",
+      "sourceTitle": "印佳丽"
+    },
+    {
+      "teacherId": "teacher-fzu-4f2b6dfbfb466ec9",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-4f2b6dfbfb466ec9",
+      "sourceTitle": "游天童"
+    },
+    {
+      "teacherId": "teacher-fzu-fd0cdc5cc1d81a0a",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-fd0cdc5cc1d81a0a",
+      "sourceTitle": "于元隆"
+    },
+    {
+      "teacherId": "teacher-fzu-297fe505afb7bca4",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-297fe505afb7bca4",
+      "sourceTitle": "於志勇"
+    },
+    {
+      "teacherId": "teacher-fzu-cce6c737450a4360",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-cce6c737450a4360",
+      "sourceTitle": "张百一"
+    },
+    {
+      "teacherId": "teacher-fzu-2e6bc3315f7c6499",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-2e6bc3315f7c6499",
+      "sourceTitle": "张春阳"
+    },
+    {
+      "teacherId": "teacher-fzu-87b16734916778a3",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-87b16734916778a3",
+      "sourceTitle": "张栋"
+    },
+    {
+      "teacherId": "teacher-fzu-36454a50c6623c69",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-36454a50c6623c69",
+      "sourceTitle": "张浩"
+    },
+    {
+      "teacherId": "teacher-fzu-d4fe2c9b09a0f550",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d4fe2c9b09a0f550",
+      "sourceTitle": "张和洪"
+    },
+    {
+      "teacherId": "teacher-fzu-b71d12dd2dd45c34",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b71d12dd2dd45c34",
+      "sourceTitle": "郑相涵"
+    },
+    {
+      "teacherId": "teacher-fzu-b3e64ad8457d1cdc",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b3e64ad8457d1cdc",
+      "sourceTitle": "钟尚平"
+    },
+    {
+      "teacherId": "teacher-fzu-b821024e19efbeb0",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b821024e19efbeb0",
+      "sourceTitle": "邹剑"
+    },
+    {
+      "teacherId": "teacher-zju-c8517d4d43982f8f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-3a352e07100bdda7",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-3696f1bc2482223e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-3696f1bc2482223e",
+      "sourceTitle": "陈晓,博士,浙江大学教授,博士生导师"
+    },
+    {
+      "teacherId": "teacher-zju-3696f1bc2482223e",
+      "sourceTitle": "国际矫形与创伤外科学会中国区常委"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "链接"
+    },
+    {
+      "teacherId": "teacher-zju-d5799536ffb1ed10",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-2bd28e08f87f2bc5",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-2bd28e08f87f2bc5",
+      "sourceTitle": "链接"
+    },
+    {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-f0a1e7b5b17b1dcd",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-7cda432f6807cc98",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-799a211a974a6b5f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-a4993ca8626d2712",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-9fd72f5ae579c79b",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-3b87f19192c31d0c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-054f175291e8ad02",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-bfb0170e80b249a2",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-ba75ff60a5cd8c82",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-b04e602410f9293b",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-7fa5c3972b312aff",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "链接"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "[5] T. Yan, K. Wang, Z. Zang, A. Lu, X. Hu, N. Chen, H. Zhang, C. Liu\\,D. Liu\\, '[Refractive index distribution of the ice-layer in ICF target from the interference method](https://doi.org/10.1016/j.optlastec.2020.106860)', Opt. Laser Technol.\\, 138, 106860 (2021)."
+    },
+    {
+      "teacherId": "teacher-zju-ca28a7017bb9aefd",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-2fb857c219ee2d4b",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-2fb857c219ee2d4b",
+      "sourceTitle": "一名教师，一名希望与年青人共创明天的老师。"
+    },
+    {
+      "teacherId": "teacher-zju-564d355cf8f52a36",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-b2214635a9e6f92d",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-1bdb5b35b8666509",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-837483fd63556473",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-96634a7abad57709",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-b5c11b6eace9cd32",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-5a08aec3d97fc2a1",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-5a08aec3d97fc2a1",
+      "sourceTitle": "学习和工作经历"
+    },
+    {
+      "teacherId": "teacher-zju-10cc42044d5dfd49",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-10cc42044d5dfd49",
+      "sourceTitle": "王迪  浙江大学求是特聘教授"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-8b78cb4ea239d74c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-93f2f4367ea8a1c2",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-39f0c50ea5caaaf3",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-00d64af900017679",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-1d424479aa5cb0fd",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-f1df945a4293d407",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-e3be98d1c771c191",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-d7a4192006132208",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-3d4967965057662f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "链接"
+    },
+    {
+      "teacherId": "teacher-zju-39bd7e96bc394d00",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-d9ad2a7598b15558",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "sourceTitle": "链接"
+    },
+    {
+      "teacherId": "teacher-zju-ba39b0e8f1c24576",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-32a69f5148ecfd51",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-13bdc80166c45b62",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-d6be75f4e47bf32d",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-zju-2b88c1ec089f3aed",
+      "sourceTitle": "正文"
+    }
+  ],
+  "conflictingCurrentFacts": [
+    {
+      "teacherId": "teacher-fzu-d867159e2d9baa76",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/8176.htm",
+      "currentAsOf": "2026-08-03T13:42:36.793Z"
+    },
+    {
+      "teacherId": "teacher-fzu-eb1e8361a275ca4f",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "教授级高工"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1240/10296.htm",
+      "currentAsOf": "2026-08-03T13:34:58.451Z"
+    },
+    {
+      "teacherId": "teacher-fzu-aa739c35dc94610e",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/11292.htm",
+      "currentAsOf": "2026-08-03T13:35:05.922Z"
+    },
+    {
+      "teacherId": "teacher-fzu-79526ca799b266c6",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/10091.htm",
+      "currentAsOf": "2026-08-03T13:35:06.707Z"
+    },
+    {
+      "teacherId": "teacher-fzu-3ef17cd6b5988c25",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/5006.htm",
+      "currentAsOf": "2026-08-03T13:35:07.713Z"
+    },
+    {
+      "teacherId": "teacher-fzu-cd66a2d87342cbf4",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/11335.htm",
+      "currentAsOf": "2026-08-03T13:35:19.680Z"
+    },
+    {
+      "teacherId": "teacher-fzu-06c1a42308db5129",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/11277.htm",
+      "currentAsOf": "2026-08-03T13:35:28.919Z"
+    },
+    {
+      "teacherId": "teacher-fzu-dc348f69b54ba44e",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/11293.htm",
+      "currentAsOf": "2026-08-03T13:35:31.944Z"
+    },
+    {
+      "teacherId": "teacher-fzu-3a9326a1b8944c6c",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/9819.htm",
+      "currentAsOf": "2026-08-03T13:35:32.994Z"
+    },
+    {
+      "teacherId": "teacher-fzu-29d64063a655a728",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/5019.htm",
+      "currentAsOf": "2026-08-03T13:35:33.990Z"
+    },
+    {
+      "teacherId": "teacher-fzu-f5d338ab4cf3ce14",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "正高级实验师",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1223/8848.htm",
+      "currentAsOf": "2026-08-03T13:35:34.393Z"
+    },
+    {
+      "teacherId": "teacher-fzu-83a657bf2a3ff8f9",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/8171.htm",
+      "currentAsOf": "2026-08-03T13:35:34.850Z"
+    },
+    {
+      "teacherId": "teacher-fzu-cce6c737450a4360",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/11303.htm",
+      "currentAsOf": "2026-08-03T13:35:39.996Z"
+    },
+    {
+      "teacherId": "teacher-fzu-36454a50c6623c69",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/5012.htm",
+      "currentAsOf": "2026-08-03T13:35:48.468Z"
+    },
+    {
+      "teacherId": "teacher-fzu-d4fe2c9b09a0f550",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授"
+      ],
+      "currentValues": [
+        "教授"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1202/8847.htm",
+      "currentAsOf": "2026-08-03T13:35:49.857Z"
+    },
+    {
+      "teacherId": "teacher-fzu-b821024e19efbeb0",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "教授",
+        "硕士生导师"
+      ],
+      "currentValues": [
+        "副教授",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://ccds.fzu.edu.cn/info/1203/8449.htm",
+      "currentAsOf": "2026-08-03T13:35:52.079Z"
+    },
+    {
+      "teacherId": "teacher-zju-c8517d4d43982f8f",
+      "field": "emails",
+      "archivedValues": [
+        "hansomchen@zju.edu.cn"
+      ],
+      "currentValues": [
+        "756045294@qq.comAdministration",
+        "ChinaWangchanzqy9495@163.comAdministration",
+        "Chinacaitong326@zju.edu.cnZJU",
+        "Chinacircling2@gmail.comZJU",
+        "Chinagreendam@zju.edu.cnZJU",
+        "Chinaruizju2020@zju.edu.cnZJU",
+        "Chinaxyz_hang@zju.edu.cn",
+        "gongpengyu7@163.com",
+        "hansomchen@zju.edu.cn",
+        "lilyzhang@zju.edu.cn",
+        "mlsonglu@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/chenhongsheng",
+      "currentAsOf": "2026-08-03T13:35:56.194Z"
+    },
+    {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "副研究员",
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员",
+        "硕士生导师"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/xiqun",
+      "currentAsOf": "2026-08-03T13:36:12.089Z"
+    },
+    {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "field": "emails",
+      "archivedValues": [
+        "chenxiqun@zju.edu.cn"
+      ],
+      "currentValues": [
+        "12212121@zju.edu.cn",
+        "12412134@zju.edu.cn",
+        "12412180@zju.edu.cn",
+        "1354570352@qq.com",
+        "1826909525@qq.com",
+        "18857123234@139.com",
+        "2024010058@hzvtc.edu.cn",
+        "22160302@zju.edu.cn",
+        "22260194@zju.edu.cn",
+        "2889299677@qq.com",
+        "3170104924@zju.edu.cn",
+        "3180101466@zju.edu.cn",
+        "3190100643@zju.edu.cn",
+        "3190100646@zju.edu.cn",
+        "3200104693@zju.edu.cn",
+        "3200104722@zju.edu.cn",
+        "3209472421@qq.com",
+        "3210100181@zju.edu.cn",
+        "3210100257@zju.edu.cn",
+        "3210106090@zju.edu.cn",
+        "328366051@qq.com",
+        "ankeye@intl.zju.edu.cn",
+        "cao_zhen@zju.edu.cn",
+        "chenxiqun@zju.edu.cn",
+        "chuanjia@zju.edu.cn",
+        "chuqiaochen@zju.edu.cn",
+        "cyong@zju.edu.cn",
+        "dongwenli@zju.edu.cn",
+        "fugeny@zju.edu.cn",
+        "fuqinghao@zju.edu.cn",
+        "gengmaosi@zju.edu.cn",
+        "hongjun_1122@163.com",
+        "j.l.zhang@outlook.com",
+        "junyili@intl.zju.edu.cn",
+        "liaochenlei@zju.edu.cn",
+        "longyi.24@intl.zju.edu.cn",
+        "modong@zju.edu.cn",
+        "nkxie@zju.edu.cn",
+        "nll@zju.edu.cn",
+        "qinruhu@intl.zju.edu.cn",
+        "sczhang@zju.edu.cnMajid",
+        "shenloutao@outlook.com",
+        "shili@zju.edn.cn",
+        "wang_xiaohan@zju.edu.cn",
+        "wangze@zju.edu.cn",
+        "wangzhebing@aiidc.com.cn",
+        "xiaoweichen@zju.edu.cn",
+        "xiayj@zju.edu.cn",
+        "xinyue.21@intl.zju.edu.cn",
+        "yujingru@zju.edu.cn",
+        "zahirimajid@zju.edu.cn",
+        "zeencai@zju.edu.cn",
+        "zhangyuliang93@163.com",
+        "zhangzexuann2003@163.com",
+        "zhenghongyu@zju.edu.cn",
+        "zhonglx@zju.edu.cn",
+        "zhoulingxiao@zju.edu.cn",
+        "zhujiangtao@zju.edu.cn",
+        "zsj021498@163.com"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/xiqun",
+      "currentAsOf": "2026-08-03T13:36:12.089Z"
+    },
+    {
+      "teacherId": "teacher-zju-3696f1bc2482223e",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/chenxiao",
+      "currentAsOf": "2026-08-03T14:07:46.936Z"
+    },
+    {
+      "teacherId": "teacher-zju-3696f1bc2482223e",
+      "field": "emails",
+      "archivedValues": [
+        "chenxiao-610@zju.edu.cn"
+      ],
+      "currentValues": [
+        "chenxiao-610@zju.edu.cn",
+        "yinzi.zju@qq.com",
+        "yinzi@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/chenxiao",
+      "currentAsOf": "2026-08-03T14:07:46.936Z"
+    },
+    {
+      "teacherId": "teacher-zju-3696f1bc2482223e",
+      "field": "researchDirections",
+      "archivedValues": [
+        "发表论文",
+        "奖励荣誉",
+        "实验室介绍",
+        "招生招聘",
+        "教学与课程",
+        "科研"
+      ],
+      "currentValues": [
+        "肌腱组织工程"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/chenxiao",
+      "currentAsOf": "2026-08-03T14:07:46.936Z"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/dxdai",
+      "currentAsOf": "2026-08-03T13:36:20.852Z"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "field": "emails",
+      "archivedValues": [
+        "dxdai@zju.edu.cn"
+      ],
+      "currentValues": [
+        "11730043@zju.edu.cnEducationPhD",
+        "11930055@zju.edu.cnEducationPh",
+        "21630025@zju.edu.cnEducationPhD",
+        "21930052@zju.edu.cnEducationMSc",
+        "21960076@zju.edu.cnEducationMSc",
+        "22060534@zju.edu.cnEducationMSc",
+        "3140100676@zju.edu.cnEducationMSc",
+        "3140102275@zju.edu.cnEducationMSc",
+        "changping@hust.edu.cnEducationPh",
+        "dxdai@zju.edu.cn",
+        "gd_lsj@zju.edu.cnEducationMSc",
+        "hengzhencao@zju.edu.cnEducationPh",
+        "hongxuanliu@zju.edu.cn",
+        "hongyuancao@zju.edu.cnEducationMSc",
+        "lichenlei@zju.edu.cnEducationPhD",
+        "ljsong@zju.edu.cnEducationPhD",
+        "longzhang@zju.edu.cnEducationPh",
+        "mingfeiding@zju.edu.cnEducationPh",
+        "pbc@zju.edu.cnEducationPh",
+        "peng_yy@zju.edu.cnEducationPh",
+        "phylx2014@163.comEducationPh",
+        "shihanhong@zju.edu.cn",
+        "sy_borage@163.comEducationMSc",
+        "yanhao5398@163.comEducationMS",
+        "yhwei@zju.edu.cnEducationMSc",
+        "yinpenghu@zju.edu.cnEducationPh",
+        "yixiaolin@zju.edu.cnEducationMSc",
+        "zhuzn@zju.edu.cnEducationMSc"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/dxdai",
+      "currentAsOf": "2026-08-03T13:36:20.852Z"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "field": "researchDirections",
+      "archivedValues": [
+        "2D材料",
+        "Group Members",
+        "Multimode silicon photonics, Silicon-plus photonics, Reconfigurable silicon photonics",
+        "PZT等相融合",
+        "Post-Doc position opening",
+        "Silicon photonics for polarization-handling and wavelength-filtering",
+        "book / 著作",
+        "与金属",
+        "发展了强非对称硅光器件体系及应用",
+        "发展了高性能硅+X异质集成光电子器件。",
+        "开拓了非对称硅光子学研究方向",
+        "开拓发展了硅基多模光子学研究方向",
+        "教学/课程",
+        "热忱欢迎有志于相关方向研究的学生、博士后、青年教师、百人计划等优秀人才加入团队",
+        "论文集",
+        "铌酸锂",
+        "面向光互联/光传感/光计算的硅基光子集成前沿及应用研究",
+        "（1）打破结构对称性",
+        "（2）突破单模条件",
+        "（3）超越硅材料"
+      ],
+      "currentValues": [
+        "Multimode silicon photonics, Silicon-plus photonics, Reconfigurable silicon photonics",
+        "Silicon photonics for polarization-handling and wavelength-filtering",
+        "热忱欢迎有志于相关方向研究的学生、博士后、青年教师、百人计划等优秀人才加入团队",
+        "面向光互联/光传感/光计算的硅基光子集成前沿及应用研究"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/dxdai",
+      "currentAsOf": "2026-08-03T13:36:20.852Z"
+    },
+    {
+      "teacherId": "teacher-zju-d5799536ffb1ed10",
+      "field": "titles",
+      "archivedValues": [
+        "副教授",
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/dcy",
+      "currentAsOf": "2026-08-03T13:36:21.356Z"
+    },
+    {
+      "teacherId": "teacher-zju-2bd28e08f87f2bc5",
+      "field": "researchDirections",
+      "archivedValues": [
+        "天然产物合成及药物化学研究",
+        "奖励荣誉",
+        "导向天然产物（药物）的新合成方法",
+        "有机合成化学"
+      ],
+      "currentValues": [
+        "天然产物合成及药物化学研究",
+        "导向天然产物（药物）的新合成方法",
+        "有机合成化学"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/ding",
+      "currentAsOf": "2026-08-03T13:36:23.310Z"
+    },
+    {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/fhs",
+      "currentAsOf": "2026-08-03T13:36:29.353Z"
+    },
+    {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "field": "emails",
+      "archivedValues": [
+        "fhs@zju.edu.cn"
+      ],
+      "currentValues": [
+        "fhs@zju.edu.cn",
+        "paneldata2013@163.com"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/fhs",
+      "currentAsOf": "2026-08-03T13:36:29.353Z"
+    },
+    {
+      "teacherId": "teacher-zju-f0a1e7b5b17b1dcd",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/chaogao",
+      "currentAsOf": "2026-08-03T13:36:37.368Z"
+    },
+    {
+      "teacherId": "teacher-zju-7cda432f6807cc98",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/haichun",
+      "currentAsOf": "2026-08-03T13:36:41.956Z"
+    },
+    {
+      "teacherId": "teacher-zju-7cda432f6807cc98",
+      "field": "emails",
+      "archivedValues": [
+        "haichung@zju.edu.cn"
+      ],
+      "currentValues": [
+        "12007094@zju.edu.cn",
+        "12107036@zju.edu.cn",
+        "12107062@zju.edu.cn",
+        "12207044@zju.edu.cn",
+        "12307035@zju.edu.cn",
+        "21907023@zju.edu.cn",
+        "22007023@zju.edu.cn",
+        "22107010@zju.edu.cn",
+        "22107013@zju.edu.cn",
+        "22207010@zju.edu.cn",
+        "22207012@zju.edu.cn",
+        "22307010@zju.edu.cn",
+        "22307013@zju.edu.cn",
+        "haichung@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/haichun",
+      "currentAsOf": "2026-08-03T13:36:41.956Z"
+    },
+    {
+      "teacherId": "teacher-zju-054f175291e8ad02",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/yke",
+      "currentAsOf": "2026-08-03T13:37:06.947Z"
+    },
+    {
+      "teacherId": "teacher-zju-bfb0170e80b249a2",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/cfkuang",
+      "currentAsOf": "2026-08-03T13:37:12.004Z"
+    },
+    {
+      "teacherId": "teacher-zju-b04e602410f9293b",
+      "field": "titles",
+      "archivedValues": [
+        "中国工程院院士",
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "中国工程院院士",
+        "博士生导师",
+        "教授",
+        "教授、主任医师"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/0007106",
+      "currentAsOf": "2026-08-03T13:37:20.016Z"
+    },
+    {
+      "teacherId": "teacher-zju-7fa5c3972b312aff",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/xilics",
+      "currentAsOf": "2026-08-03T13:37:25.012Z"
+    },
+    {
+      "teacherId": "teacher-zju-7fa5c3972b312aff",
+      "field": "emails",
+      "archivedValues": [
+        "xilizju@zju.edu.cn",
+        "xwmaster@zju.edu.cn"
+      ],
+      "currentValues": [
+        "xilizju@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/xilics",
+      "currentAsOf": "2026-08-03T13:37:25.012Z"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "副研究员",
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/liudong",
+      "currentAsOf": "2026-08-03T13:37:31.795Z"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "field": "researchDirections",
+      "archivedValues": [
+        "光学检测、激光雷达、机器视觉、深度学习",
+        "发表论文",
+        "教师、博后及访学",
+        "本科生科研",
+        "研究生相关",
+        "课题组新闻（2020年以前）",
+        "邀请报告"
+      ],
+      "currentValues": [
+        "光学检测、激光雷达、机器视觉、深度学习"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/liudong",
+      "currentAsOf": "2026-08-03T13:37:31.795Z"
+    },
+    {
+      "teacherId": "teacher-zju-ca28a7017bb9aefd",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/liupeng",
+      "currentAsOf": "2026-08-03T13:37:38.022Z"
+    },
+    {
+      "teacherId": "teacher-zju-ca28a7017bb9aefd",
+      "field": "emails",
+      "archivedValues": [
+        "liupeng@zju.edu.cn"
+      ],
+      "currentValues": [
+        "liupeng@zju.edu.cn",
+        "xiaohangwang@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/liupeng",
+      "currentAsOf": "2026-08-03T13:37:38.022Z"
+    },
+    {
+      "teacherId": "teacher-zju-2fb857c219ee2d4b",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副研究员",
+        "博士生导师",
+        "教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/0090123",
+      "currentAsOf": "2026-08-03T13:37:44.258Z"
+    },
+    {
+      "teacherId": "teacher-zju-564d355cf8f52a36",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentValues": [
+        "副教授",
+        "副研究员",
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/llr",
+      "currentAsOf": "2026-08-03T13:37:51.274Z"
+    },
+    {
+      "teacherId": "teacher-zju-564d355cf8f52a36",
+      "field": "emails",
+      "archivedValues": [
+        "linrong_lu@hotmail.com",
+        "lu.linrong@gmail.com",
+        "lu_linrong@zju.edu.cn"
+      ],
+      "currentValues": [
+        "linrong_lu@hotmail.com",
+        "lu.linrong@gmail.com",
+        "lu_linrong@zju.edu.cn",
+        "lu_linrong@zju.edu.cn; linrong_lu@hotmail.com; lu.linrong@gmail.com"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/llr",
+      "currentAsOf": "2026-08-03T13:37:51.274Z"
+    },
+    {
+      "teacherId": "teacher-zju-b2214635a9e6f92d",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "长聘教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/yingyinglu",
+      "currentAsOf": "2026-08-03T13:37:53.815Z"
+    },
+    {
+      "teacherId": "teacher-zju-837483fd63556473",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/ouyanghongwei",
+      "currentAsOf": "2026-08-03T13:38:04.201Z"
+    },
+    {
+      "teacherId": "teacher-zju-837483fd63556473",
+      "field": "emails",
+      "archivedValues": [
+        "hwoy@zju.edu.cn"
+      ],
+      "currentValues": [
+        "h358871800@163.com",
+        "huangqinqin@zju.edu.cn",
+        "hwoy@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/ouyanghongwei",
+      "currentAsOf": "2026-08-03T13:38:04.201Z"
+    },
+    {
+      "teacherId": "teacher-zju-96634a7abad57709",
+      "field": "emails",
+      "archivedValues": [
+        "J_X_Shen@zju.edu.cn"
+      ],
+      "currentValues": [
+        "9_J.X.Shen@ieee.org",
+        "J_X_Shen@zju.edu.cn",
+        "icems2014@zju.edu.cn",
+        "scems2021@163.comhttp",
+        "secretary@scems2018.comwww.vppc2016.org",
+        "vppc2016@zju.edu.cnwww.icems2014.com",
+        "zhur@zju.edu.cn",
+        "zhur@zju.edu.cn.Paper"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/jxs",
+      "currentAsOf": "2026-08-03T13:38:11.626Z"
+    },
+    {
+      "teacherId": "teacher-zju-b5c11b6eace9cd32",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentValues": [
+        "副研究员",
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/bfshi",
+      "currentAsOf": "2026-08-03T13:38:16.658Z"
+    },
+    {
+      "teacherId": "teacher-zju-10cc42044d5dfd49",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/wangdi",
+      "currentAsOf": "2026-08-03T13:38:22.082Z"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "教授、主任医师"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/wangjianan",
+      "currentAsOf": "2026-08-03T13:38:25.748Z"
+    },
+    {
+      "teacherId": "teacher-zju-8b78cb4ea239d74c",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/yongwang",
+      "currentAsOf": "2026-08-03T13:38:31.415Z"
+    },
+    {
+      "teacherId": "teacher-zju-8b78cb4ea239d74c",
+      "field": "emails",
+      "archivedValues": [
+        "yongwang@zju.edu.cn"
+      ],
+      "currentValues": [
+        "1044402029@qq.com",
+        "1064899471@qq.com",
+        "12226023@zju.edu.cn",
+        "12226024@zju.edu.cn",
+        "12326035@zju.edu.cn",
+        "12326058@zju.edu.cn",
+        "12426051@zju.edu.cn",
+        "12426096@zju.edu.cn",
+        "1246301974@qq.com",
+        "1329345653@qq.com",
+        "1534102028@163.com",
+        "18235706462@163.com",
+        "18829575687@163.com",
+        "19880211054@163.com",
+        "2116635254@qq.com",
+        "22026016@zju.edu.cn",
+        "22126098@zju.edu.cn",
+        "22226015@zju.edu.cn",
+        "22226025@zju.edu.cn",
+        "22226041@zju.edu.cn",
+        "22326105@zju.edu.cn",
+        "22326134@zju.edu.cn",
+        "22426039@zju.edu.cn",
+        "22426040@zju.edu.cn",
+        "22526070@zju.edu.cn",
+        "22526113@zju.edu.cn",
+        "22526118@zju.edu.cn",
+        "22526142@zju.edu.cn",
+        "454041104@qq.com",
+        "chengyeli@zju.edu.cn",
+        "chenzouzz@zju.edu.cn",
+        "chunxili1999@163.com",
+        "cstar@zju.edu.cn",
+        "hanglongwu2@163.com",
+        "hengbo_li@yeah.net",
+        "jaileneluuu@zju.edu.cn",
+        "jiang0209@zju.edu.cn",
+        "jiangchao@zju.edu.cn",
+        "jqwang0601@163.com",
+        "kefang@zju.edu.cn",
+        "lily_@zju.edu.cn",
+        "lisongda1996@163.com",
+        "lllmer08@163.com",
+        "louis.you@outlook.com",
+        "loujinze@zju.edu.cn",
+        "lzf917@zju.edu.cn",
+        "m13757164742@163.com",
+        "michaelchen@zju.edu.cn",
+        "mintang@zju.edu.cn",
+        "mse_jasonhu@zju.edu.cn",
+        "mse_liuwen@zju.edu.cn",
+        "mseliu@zju.edu.cn",
+        "oy@zju.edu.cn",
+        "tomzzz@zju.edu.cn",
+        "wf8972@sina.cn",
+        "wzm.0128@qq.com",
+        "xueshan199@163.com",
+        "xun9527@zju.edu.cn",
+        "xunzhang@zju.edu.cn",
+        "yechenqin@zju.edu.cn",
+        "yongwang@zju.edu.cn",
+        "yulinjiang@zju.edu.cn",
+        "zhangzhengfeiwh@163.com",
+        "zheng.zhi@zju.edu.cn",
+        "zhk_mse@zju.edu.cn",
+        "zkdalm@163.com",
+        "zzh_0419@163.com"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/yongwang",
+      "currentAsOf": "2026-08-03T13:38:31.415Z"
+    },
+    {
+      "teacherId": "teacher-zju-00d64af900017679",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "副研究员",
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/0004274",
+      "currentAsOf": "2026-08-03T13:38:41.863Z"
+    },
+    {
+      "teacherId": "teacher-zju-1d424479aa5cb0fd",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/yangxu",
+      "currentAsOf": "2026-08-03T13:38:51.351Z"
+    },
+    {
+      "teacherId": "teacher-zju-1d424479aa5cb0fd",
+      "field": "emails",
+      "archivedValues": [
+        "yangxu-isee@zju.edu.cn"
+      ],
+      "currentValues": [
+        "yangxu-isee@zju.edu.cn",
+        "yangxuuiuc@gmail.com"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/yangxu",
+      "currentAsOf": "2026-08-03T13:38:51.351Z"
+    },
+    {
+      "teacherId": "teacher-zju-f1df945a4293d407",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副研究员",
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/qyang",
+      "currentAsOf": "2026-08-03T13:38:56.869Z"
+    },
+    {
+      "teacherId": "teacher-zju-f1df945a4293d407",
+      "field": "emails",
+      "archivedValues": [
+        "qyang@zju.edu.cn"
+      ],
+      "currentValues": [
+        "qyang AT zju.edu.cn laoheshanlab AT 163.com",
+        "qyang@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/qyang",
+      "currentAsOf": "2026-08-03T13:38:56.869Z"
+    },
+    {
+      "teacherId": "teacher-zju-d7a4192006132208",
+      "field": "emails",
+      "archivedValues": [
+        "zhaoyangzhang@ieee.org",
+        "zhzy@zju.edu.cn"
+      ],
+      "currentValues": [
+        "zhzy@zju.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/zhaoyangzhang",
+      "currentAsOf": "2026-08-03T13:39:04.895Z"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/honggangzhang",
+      "currentAsOf": "2026-08-03T13:39:21.476Z"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "field": "emails",
+      "archivedValues": [
+        "honggangzhang@zhejianglab.com",
+        "honggangzhang@zju.edu.cn"
+      ],
+      "currentValues": [
+        "alireza.attar@ieee.orgProf",
+        "andreas.gladisch@telekom.de",
+        "dg@ohm.york.ac.uk",
+        "dg@ohm.york.ac.ukProf",
+        "hamid.aghvami@kcl.ac.uk",
+        "harada@nict.go.jpProf",
+        "honggangzhang@zhejianglab.com",
+        "honggangzhang@zju.edu.cn",
+        "honggangzhang@zju.edu.cnDr",
+        "joe.mitola@stevens.eduDr",
+        "lingyang.song@pku.edu.cn",
+        "mario.pickavet@intec.ugent.be",
+        "maziar.nekovee@bt.comChina",
+        "maziar.nekovee@bt.comPublication",
+        "oliver.holland@kcl.ac.uk",
+        "oliver.holland@kcl.ac.ukDr",
+        "pdm@ohm.york.ac.uk",
+        "tao@merl.com",
+        "tim@ohm.york.ac.uk",
+        "wangw@zju.edu.cn",
+        "wchen@tsinghua.edu.cn",
+        "werner.mohr@nsn.com",
+        "xwang8@sjtu.edu.cn"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/honggangzhang",
+      "currentAsOf": "2026-08-03T13:39:21.476Z"
+    },
+    {
+      "teacherId": "teacher-zju-d9ad2a7598b15558",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "国家杰青、求是特聘教授、博导",
+        "教授",
+        "求是特聘教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/chhzhao",
+      "currentAsOf": "2026-08-03T13:39:34.745Z"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/zhaozhou",
+      "currentAsOf": "2026-08-03T13:39:37.643Z"
+    },
+    {
+      "teacherId": "teacher-zju-32a69f5148ecfd51",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副研究员",
+        "博士生导师",
+        "教授",
+        "研究员"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/sjzheng",
+      "currentAsOf": "2026-08-03T13:39:47.584Z"
+    },
+    {
+      "teacherId": "teacher-zju-d6be75f4e47bf32d",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentValues": [
+        "中国工程院院士",
+        "博士生导师",
+        "教授",
+        "求是特聘教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/yzhuang",
+      "currentAsOf": "2026-08-03T13:39:54.789Z"
+    },
+    {
+      "teacherId": "teacher-zju-2b88c1ec089f3aed",
+      "field": "titles",
+      "archivedValues": [
+        "博士生导师",
+        "教授"
+      ],
+      "currentValues": [
+        "副教授",
+        "博士生导师",
+        "教授"
+      ],
+      "currentSourceUrl": "https://person.zju.edu.cn/sailinghe",
+      "currentAsOf": "2026-08-03T13:39:58.925Z"
+    }
+  ],
+  "achievementOnlineArchiveConflicts": [],
+  "achievementSourceCoverage": {
+    "total": 219,
+    "linked": 44,
+    "withoutSourceUrl": 175,
+    "available": 0,
+    "restricted": 44,
+    "unavailable": 0,
+    "missingSnapshots": 0,
+    "missingAchievementIds": []
+  },
+  "webCoverage": {
+    "complete": 102,
+    "missing": 0,
+    "capturedSections": 577,
+    "missingTeacherIds": []
+  },
+  "media": {
+    "totalReferences": 40,
+    "downloaded": 40,
+    "blockedByRobots": 0,
+    "failed": 0,
+    "reviewStatuses": {
+      "shared-placeholder": 5,
+      "approved": 33,
+      "not-profile-candidate": 1,
+      "not-person-photo": 1
+    },
+    "fileValidation": {
+      "valid": 40,
+      "invalid": 0,
+      "advertisedTypeMismatches": [
+        {
+          "teacherId": "teacher-fzu-d4fe2c9b09a0f550",
+          "localPath": "media/fzu/023ad8484b4d86a4ad04085539ec5a4f432610de3bd7ee32ea43b7018e1ac210.png",
+          "advertisedContentType": "image/png",
+          "detectedContentType": "image/jpeg"
+        }
+      ]
+    }
+  },
+  "unclassifiedWebSections": [
+    {
+      "teacherId": "teacher-fzu-7ea03c86e3efe11f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d867159e2d9baa76",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d867159e2d9baa76",
+      "sourceTitle": "主要论著"
+    },
+    {
+      "teacherId": "teacher-fzu-de8e3c7fe34e9589",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-de8e3c7fe34e9589",
+      "sourceTitle": "主要论文"
+    },
+    {
+      "teacherId": "teacher-fzu-de8e3c7fe34e9589",
+      "sourceTitle": "16. 陈权、陈飞*等，融合目标定位与异构局部交互学习的细粒度图像分类，自动化学报，2024."
+    },
+    {
+      "teacherId": "teacher-fzu-de8e3c7fe34e9589",
+      "sourceTitle": "20. 王炜嘉, 陈飞*等，基于双域特征融合的图像去雾网络，中国图象图形学报，2025."
+    },
+    {
+      "teacherId": "teacher-fzu-124d54e54cc55a77",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-5df63716b71bfb70",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-5df63716b71bfb70",
+      "sourceTitle": "近年来主持和参与的主要项目"
+    },
+    {
+      "teacherId": "teacher-fzu-5df63716b71bfb70",
+      "sourceTitle": "近年来发表的部分主要论著"
+    },
+    {
+      "teacherId": "teacher-fzu-eb1e8361a275ca4f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-eb548dd7b501a85e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-9722b8a9fc9a709d",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-9722b8a9fc9a709d",
+      "sourceTitle": "纵向项目"
+    },
+    {
+      "teacherId": "teacher-fzu-9722b8a9fc9a709d",
+      "sourceTitle": "横向项目"
+    },
+    {
+      "teacherId": "teacher-fzu-19d512c1fb1e621f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-aa396420792483e0",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-aa396420792483e0",
+      "sourceTitle": "教育经历"
+    },
+    {
+      "teacherId": "teacher-fzu-aa396420792483e0",
+      "sourceTitle": "工作经历"
+    },
+    {
+      "teacherId": "teacher-fzu-aa396420792483e0",
+      "sourceTitle": "近年部分代表性论著"
+    },
+    {
+      "teacherId": "teacher-fzu-3d52f950f67f4df3",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-10077c31b30fe1d6",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-aa739c35dc94610e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-79526ca799b266c6",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3ef17cd6b5988c25",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-7abf074be2892142",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-7abf074be2892142",
+      "sourceTitle": "毕业于武汉大学计算机学院，计算机应用技术专业，获得工学博士学位。"
+    },
+    {
+      "teacherId": "teacher-fzu-50c72a5de95d781c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-50c72a5de95d781c",
+      "sourceTitle": "- 致虚极，守静笃。天道酬勤，与同学们共勉。"
+    },
+    {
+      "teacherId": "teacher-fzu-50c72a5de95d781c",
+      "sourceTitle": "☆指导创新训练"
+    },
+    {
+      "teacherId": "teacher-fzu-d05375bf9d771f6c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b6eab953218b885a",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b6eab953218b885a",
+      "sourceTitle": "主要代表性论著"
+    },
+    {
+      "teacherId": "teacher-fzu-28106b4347330f4f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b7a8203282d7a028",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-6bdbc276b0016f22",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3455d69e600a7665",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d4bdce7266c6a3be",
+      "sourceTitle": "近年发表的主要论文"
+    },
+    {
+      "teacherId": "teacher-fzu-bbe005e8d59a9849",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3395a7e0f3204f88",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-46f8bc9806399288",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b0649dce893740aa",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-303f3019ce70b51e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-e6ec15691ff7603b",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-06c1a42308db5129",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-06c1a42308db5129",
+      "sourceTitle": "教育背景如下"
+    },
+    {
+      "teacherId": "teacher-fzu-e7dacf7f5180949f",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-ab21a381395e3b24",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-ab21a381395e3b24",
+      "sourceTitle": "学习经历"
+    },
+    {
+      "teacherId": "teacher-fzu-ab21a381395e3b24",
+      "sourceTitle": "工作经历"
+    },
+    {
+      "teacherId": "teacher-fzu-dc348f69b54ba44e",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-3a9326a1b8944c6c",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-29d64063a655a728",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-f5d338ab4cf3ce14",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-f5d338ab4cf3ce14",
+      "sourceTitle": "近期发表的科研论文"
+    },
+    {
+      "teacherId": "teacher-fzu-f5d338ab4cf3ce14",
+      "sourceTitle": "近期发表的教研论文"
+    },
+    {
+      "teacherId": "teacher-fzu-f5d338ab4cf3ce14",
+      "sourceTitle": "主持参与的科研、教研项目"
+    },
+    {
+      "teacherId": "teacher-fzu-83a657bf2a3ff8f9",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-83a657bf2a3ff8f9",
+      "sourceTitle": "参与项目"
+    },
+    {
+      "teacherId": "teacher-fzu-83a657bf2a3ff8f9",
+      "sourceTitle": "主要论著（第一作者）"
+    },
+    {
+      "teacherId": "teacher-fzu-517cc244b1bc1677",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-517cc244b1bc1677",
+      "sourceTitle": "按作者姓氏拼音排序"
+    },
+    {
+      "teacherId": "teacher-fzu-517cc244b1bc1677",
+      "sourceTitle": "按贡献排序"
+    },
+    {
+      "teacherId": "teacher-fzu-7c14a685d39db881",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-4f2b6dfbfb466ec9",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-4f2b6dfbfb466ec9",
+      "sourceTitle": "科研情况"
+    },
+    {
+      "teacherId": "teacher-fzu-fd0cdc5cc1d81a0a",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-297fe505afb7bca4",
+      "sourceTitle": "简介-------------------------"
+    },
+    {
+      "teacherId": "teacher-fzu-297fe505afb7bca4",
+      "sourceTitle": "项目-------------------------"
+    },
+    {
+      "teacherId": "teacher-fzu-297fe505afb7bca4",
+      "sourceTitle": "论文(selected) -------------------------"
+    },
+    {
+      "teacherId": "teacher-fzu-297fe505afb7bca4",
+      "sourceTitle": "服务-------------------------"
+    },
+    {
+      "teacherId": "teacher-fzu-297fe505afb7bca4",
+      "sourceTitle": "联系-------------------------"
+    },
+    {
+      "teacherId": "teacher-fzu-cce6c737450a4360",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-cce6c737450a4360",
+      "sourceTitle": "论文"
+    },
+    {
+      "teacherId": "teacher-fzu-cce6c737450a4360",
+      "sourceTitle": "4)张百一,王志成,向辉.一种流场重构模型的训练方法:CN117094220A[P].2023."
+    },
+    {
+      "teacherId": "teacher-fzu-2e6bc3315f7c6499",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-87b16734916778a3",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-87b16734916778a3",
+      "sourceTitle": "科研论文"
+    },
+    {
+      "teacherId": "teacher-fzu-87b16734916778a3",
+      "sourceTitle": "指导学科竞赛"
+    },
+    {
+      "teacherId": "teacher-fzu-36454a50c6623c69",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-d4fe2c9b09a0f550",
+      "sourceTitle": "2020.08-2021.05: 福州大学数学与计算机科学学院，讲师，海外旗山学者"
+    },
+    {
+      "teacherId": "teacher-fzu-d4fe2c9b09a0f550",
+      "sourceTitle": "机电系统智能控制实验室简介"
+    },
+    {
+      "teacherId": "teacher-fzu-d4fe2c9b09a0f550",
+      "sourceTitle": "对待科研与合作"
+    },
+    {
+      "teacherId": "teacher-fzu-b71d12dd2dd45c34",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b71d12dd2dd45c34",
+      "sourceTitle": "标准与论文"
+    },
+    {
+      "teacherId": "teacher-fzu-b3e64ad8457d1cdc",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b821024e19efbeb0",
+      "sourceTitle": "正文"
+    },
+    {
+      "teacherId": "teacher-fzu-b821024e19efbeb0",
+      "sourceTitle": "已毕业硕士生"
+    },
+    {
+      "teacherId": "teacher-fzu-b821024e19efbeb0",
+      "sourceTitle": "在读硕士生"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-3a352e07100bdda7",
+      "sourceTitle": "最新消息！！！"
+    },
+    {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "sourceTitle": "交流"
+    },
+    {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "sourceTitle": "兼职"
+    },
+    {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "sourceTitle": "代码"
+    },
+    {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "sourceTitle": "期刊"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2bd28e08f87f2bc5",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2bd28e08f87f2bc5",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-2bd28e08f87f2bc5",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "sourceTitle": "博客"
+    },
+    {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "sourceTitle": "常用网站"
+    },
+    {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "sourceTitle": "重要期刊"
+    },
+    {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "sourceTitle": "公共经济学前沿专题"
+    },
+    {
+      "teacherId": "teacher-zju-f0a1e7b5b17b1dcd",
+      "sourceTitle": "博客"
+    },
+    {
+      "teacherId": "teacher-zju-7cda432f6807cc98",
+      "sourceTitle": "实验室活动"
+    },
+    {
+      "teacherId": "teacher-zju-054f175291e8ad02",
+      "sourceTitle": "English"
+    },
+    {
+      "teacherId": "teacher-zju-ba75ff60a5cd8c82",
+      "sourceTitle": "研究课题"
+    },
+    {
+      "teacherId": "teacher-zju-7fa5c3972b312aff",
+      "sourceTitle": "工程系统开发"
+    },
+    {
+      "teacherId": "teacher-zju-7fa5c3972b312aff",
+      "sourceTitle": "论文开源代码"
+    },
+    {
+      "teacherId": "teacher-zju-7fa5c3972b312aff",
+      "sourceTitle": "论文引用"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-ca28a7017bb9aefd",
+      "sourceTitle": "博士生"
+    },
+    {
+      "teacherId": "teacher-zju-ca28a7017bb9aefd",
+      "sourceTitle": "硕士生"
+    },
+    {
+      "teacherId": "teacher-zju-ca28a7017bb9aefd",
+      "sourceTitle": "本科生"
+    },
+    {
+      "teacherId": "teacher-zju-564d355cf8f52a36",
+      "sourceTitle": "LIR信息小灵通"
+    },
+    {
+      "teacherId": "teacher-zju-b2214635a9e6f92d",
+      "sourceTitle": "Photo Gallery"
+    },
+    {
+      "teacherId": "teacher-zju-96634a7abad57709",
+      "sourceTitle": "高速电机专题"
+    },
+    {
+      "teacherId": "teacher-zju-5a08aec3d97fc2a1",
+      "sourceTitle": "研究工作"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-8b78cb4ea239d74c",
+      "sourceTitle": "科研生活"
+    },
+    {
+      "teacherId": "teacher-zju-8b78cb4ea239d74c",
+      "sourceTitle": "国际期刊"
+    },
+    {
+      "teacherId": "teacher-zju-93f2f4367ea8a1c2",
+      "sourceTitle": "研究课题"
+    },
+    {
+      "teacherId": "teacher-zju-00d64af900017679",
+      "sourceTitle": "睿医实验室简介"
+    },
+    {
+      "teacherId": "teacher-zju-1d424479aa5cb0fd",
+      "sourceTitle": "请来浙里找我"
+    },
+    {
+      "teacherId": "teacher-zju-1d424479aa5cb0fd",
+      "sourceTitle": "国际合作"
+    },
+    {
+      "teacherId": "teacher-zju-f1df945a4293d407",
+      "sourceTitle": "老和山居"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-d9ad2a7598b15558",
+      "sourceTitle": "算法开源"
+    },
+    {
+      "teacherId": "teacher-zju-d9ad2a7598b15558",
+      "sourceTitle": "本科生纳新通知"
+    },
+    {
+      "teacherId": "teacher-zju-d9ad2a7598b15558",
+      "sourceTitle": "科研合作关系"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "sourceTitle": "未命名栏目"
+    },
+    {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "sourceTitle": "未命名栏目"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+- generic [ref=f5e4]:
+  - generic [ref=f5e5]:
+    - generic [ref=f5e6]: 15:00
+    - generic [ref=f5e8]: 5G
+  - generic [ref=f5e19]:
+    - generic [ref=f5e21]:
+      - link "返回" [ref=f5e22] [cursor=pointer]:
+        - /url: javascript:history.back()
+      - generic [ref=f5e25]:
+        - heading "科创成果详情" [level=1] [ref=f5e26]
+        - paragraph [ref=f5e27]: 参数展示、应用匹配
+    - main [ref=f5e28]:
+      - generic [ref=f5e29]:
+        - generic [ref=f5e30]:
+          - generic:
+            - generic:
+              - heading [level=2]
+          - generic [ref=f5e31]:
+            - generic [ref=f5e32]:
+              - heading "2003-2004年全局性长期旱情对福建省农业用地结构影响的定量分析及对策研究" [level=2] [ref=f5e33]
+              - generic [ref=f5e34]: 应用技术
+            - generic [ref=f5e36]:
+              - generic [ref=f5e37]:
+                - generic [ref=f5e38]:
+                  - generic [ref=f5e39]: "2012"
+                  - generic [ref=f5e40]: 登记年份
+                - generic [ref=f5e41]:
+                  - generic [ref=f5e42]: 应用技术
+                  - generic [ref=f5e43]: 成果类型
+                - generic [ref=f5e44]:
+                  - generic [ref=f5e45]: 验收
+                  - generic [ref=f5e46]: 评价形式
+              - paragraph [ref=f5e48]: 运用空间信息集成技术，分别以地处山地丘陵地区的福建省、闽清县和建瓯市为研究区，利用TM/ETM+、CEBERS、ASTER以及SPOT5遥感数据，分别运用阈值法、分层分类以及面向对象的方法开展农用地信息提取与变化监测研究，项目所构建的耕地自动提取模型，可以较好地将小而破碎的山地丘陵地区耕地信息提取出来。分别运用经典统计与空间统计方法，从地形、气候、社会经济以及基础设施条件等方面，建立了福建省2001～2005年耕地变为园地、农用地抛荒的驱动力定量分析模型。在分析了两个重点示范县（闽清县和建瓯市）2003～2005年土地利用动态变化趋势的基础上，分别以乡和一定的栅格单元作为基本研究单元，采用统计方法与GIS技术开展农业用地变化驱动力的尺度效应研究。针对政府部门快速应对农业自然灾害的业务需求，确定了基于均值方差的获取地类的最优分割尺度的方法，建立了面向省、县市尺度基于多源遥感影像的农用地变化信息快速提取模型，构建了分别以栅格单元、乡、县为研究单元的农用地结构变化驱动力多尺度分析技术与模型方法，具有很高的实用性。
+              - generic [ref=f5e49]:
+                - generic [ref=f5e54]:
+                  - strong [ref=f5e55]: "采集归属:"
+                  - text: 福州大学
+                - generic [ref=f5e61]:
+                  - strong [ref=f5e62]: "完成单位:"
+                  - text: 福州大学
+                - generic [ref=f5e69]:
+                  - strong [ref=f5e70]: "完成人员:"
+                  - text: 邱炳文、兰樟仁、潘晓燕、潘孝荣、周小成、江洪、张东水、黄德华、朱晓铃、林闻毅
+                - generic [ref=f5e75]:
+                  - strong [ref=f5e76]: "登记单位:"
+                  - text: 福建省科学技术厅
+                - generic [ref=f5e82]:
+                  - strong [ref=f5e83]: "成果类型:"
+                  - text: 应用技术
+                - generic [ref=f5e88]:
+                  - strong [ref=f5e89]: "登记年份:"
+                  - text: "2012"
+                - generic [ref=f5e94]:
+                  - strong [ref=f5e95]: "研究时间:"
+                  - text: 2006-06至2008-12
+                - generic [ref=f5e100]:
+                  - strong [ref=f5e101]: "登记日期:"
+                  - text: 2011-06-01
+                - generic [ref=f5e106]:
+                  - strong [ref=f5e107]: "评价形式:"
+                  - text: 验收
+                - generic [ref=f5e113]:
+                  - strong [ref=f5e114]: "登记编号:"
+                  - text: 9352012Y0046
+                - generic [ref=f5e120]:
+                  - strong [ref=f5e121]: "合作单位:"
+                  - text: 福建省地质遥感与地理信息服务中心
+        - generic [ref=f5e122]:
+          - generic [ref=f5e124]:
+            - heading "技术优势与创新点" [level=2] [ref=f5e125]
+            - paragraph [ref=f5e126]: 采集关键词与保守产业标签
+          - generic [ref=f5e127]:
+            - generic [ref=f5e128]: 土地利用
+            - generic [ref=f5e131]: 动态监测
+            - generic [ref=f5e134]: 演变分析
+            - generic [ref=f5e137]: 农业食品
+            - generic [ref=f5e140]: 经济管理
+        - generic [ref=f5e143]:
+          - generic [ref=f5e145]:
+            - heading "成果多维评估雷达" [level=2] [ref=f5e146]
+            - paragraph [ref=f5e147]: 当前采集范围不包含量化评分
+          - generic [ref=f5e148]: 采集数据未提供量化评估
+        - generic [ref=f5e150]:
+          - generic [ref=f5e152]:
+            - heading "数据来源" [level=2] [ref=f5e153]
+            - paragraph [ref=f5e154]: 采集记录原始链接
+          - link "查看成果来源" [ref=f5e156] [cursor=pointer]:
+            - /url: https://www.tech110.net/achievementDetail/detail/2072644186722697216?tenantid=1
+        - generic [ref=f5e157]:
+          - generic [ref=f5e159]:
+            - heading "相似/相关成果推荐" [level=2] [ref=f5e160]
+            - paragraph [ref=f5e161]: 按真实成果类型或产业标签筛选
+          - generic [ref=f5e162]:
+            - link "薄壁钢管混凝土理论及应用关键技术研究 应用技术 / 鉴定 薄壁钢管、钢管混凝土、高层建筑 2009" [ref=f5e163] [cursor=pointer]:
+              - /url: ../pages/achievement-detail.html?id=achievement-fzu-6d947a989414bd9c
+              - generic [ref=f5e167]:
+                - generic [ref=f5e168]: 薄壁钢管混凝土理论及应用关键技术研究
+                - generic [ref=f5e170]: 应用技术 / 鉴定
+                - generic [ref=f5e171]: 薄壁钢管、钢管混凝土、高层建筑
+              - generic [ref=f5e172]: "2009"
+            - link "常微分方程线性化与Hill方程的研究 基础理论 / 评审 微分方程、线性化、稳定性 2003" [ref=f5e173] [cursor=pointer]:
+              - /url: ../pages/achievement-detail.html?id=achievement-fzu-7bbb8a91c67fe60e
+              - generic [ref=f5e177]:
+                - generic [ref=f5e178]: 常微分方程线性化与Hill方程的研究
+                - generic [ref=f5e180]: 基础理论 / 评审
+                - generic [ref=f5e181]: 微分方程、线性化、稳定性
+              - generic [ref=f5e182]: "2003"
+            - link "从荷叶中分离纯化荷叶碱和荷叶黄酮技术 应用技术 / 鉴定 荷叶黄酮、分离纯化、荷叶提取物、荷叶 2009" [ref=f5e183] [cursor=pointer]:
+              - /url: ../pages/achievement-detail.html?id=achievement-fzu-238e712816a318b6
+              - generic [ref=f5e187]:
+                - generic [ref=f5e188]: 从荷叶中分离纯化荷叶碱和荷叶黄酮技术
+                - generic [ref=f5e190]: 应用技术 / 鉴定
+                - generic [ref=f5e191]: 荷叶黄酮、分离纯化、荷叶提取物、荷叶
+              - generic [ref=f5e192]: "2009"
+        - generic [ref=f5e193]:
+          - button "加入关注清单" [ref=f5e194] [cursor=pointer]
+          - link "启动产业化匹配" [ref=f5e195] [cursor=pointer]:
+            - /url: ../pages/achievement-match.html
+  - navigation "主导航" [ref=f5e196]:
+    - link "首页" [ref=f5e197] [cursor=pointer]:
+      - /url: ../index.html
+    - link "供需市场" [ref=f5e202] [cursor=pointer]:
+      - /url: ../pages/market.html
+    - link "AI智能体" [ref=f5e208] [cursor=pointer]:
+      - /url: ../pages/agent.html
+    - link "我的" [ref=f5e214] [cursor=pointer]:
+      - /url: ../pages/mine.html

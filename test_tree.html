@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: sans-serif; background: #eee; padding: 20px; }
+  
+  .static-industry-map {
+    display: inline-flex;
+    align-items: center;
+    background: #f4f7f9;
+    padding: 10px 8px;
+    border-radius: 6px;
+  }
+  
+  .map-root {
+    background: #ff7d00;
+    color: white;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* Line from root to branches */
+  .map-root::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 1.5px;
+    background: #3b82f6;
+  }
+  
+  .map-branches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 10px; /* space for the line from root */
+    padding-left: 10px; /* space for vertical line -> branch */
+    position: relative;
+  }
+  
+  /* Main vertical line */
+  .map-branches::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 1.5px;
+    background: #3b82f6;
+  }
+  
+  .map-branch {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  
+  /* Line from main vertical line to branch label */
+  .map-branch::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 1.5px;
+    background: #3b82f6;
+  }
+  
+  .branch-label {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 9px;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  
+  .map-branch.multi-node .branch-label::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 1.5px;
+    background: #3b82f6;
+  }
+  
+  .branch-nodes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-left: 10px; /* space from label */
+    position: relative;
+  }
+  
+  /* Multi-node vertical line */
+  .map-branch.multi-node .branch-nodes {
+    padding-left: 10px;
+  }
+  
+  .map-branch.multi-node .branch-nodes::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 1.5px;
+    background: #3b82f6;
+  }
+  
+  .map-node {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 4px 12px 4px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* Line from multi-node vertical line to node */
+  .map-branch.multi-node .map-node::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 1.5px;
+    background: #3b82f6;
+  }
+
+  /* Direct connection for single nodes */
+  .map-branch:not(.multi-node) .branch-label::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 1.5px;
+    background: #3b82f6;
+  }
+</style>
+</head>
+<body>
+  <div class="static-industry-map">
+    <div class="map-root">电子信息</div>
+    <div class="map-branches">
+      <div class="map-branch">
+        <div class="branch-label">上游</div>
+        <div class="branch-nodes">
+          <div class="map-node">原材料、设计、加工</div>
+        </div>
+      </div>
+      <div class="map-branch multi-node">
+        <div class="branch-label">中游</div>
+        <div class="branch-nodes">
+          <div class="map-node">电子元件、设备零部件</div>
+          <div class="map-node">电子设备、仪器</div>
+        </div>
+      </div>
+      <div class="map-branch">
+        <div class="branch-label">下游</div>
+        <div class="branch-nodes">
+          <div class="map-node">销售渠道、应用场景</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

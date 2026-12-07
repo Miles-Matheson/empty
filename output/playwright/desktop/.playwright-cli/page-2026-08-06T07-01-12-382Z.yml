@@ -1,0 +1,22 @@
+- generic [ref=f7e4]:
+  - generic [ref=f7e5]:
+    - generic [ref=f7e6]: 15:01
+    - generic [ref=f7e8]: 5G
+  - generic [ref=f7e19]:
+    - generic [ref=f7e21]:
+      - link "返回" [ref=f7e22] [cursor=pointer]:
+        - /url: javascript:history.back()
+      - generic [ref=f7e25]:
+        - heading "科创成果详情" [level=1] [ref=f7e26]
+        - paragraph [ref=f7e27]: 参数展示、应用匹配
+    - main [ref=f7e28]:
+      - generic [ref=f7e29]: 未找到对应科技成果
+  - navigation "主导航" [ref=f7e34]:
+    - link "首页" [ref=f7e35] [cursor=pointer]:
+      - /url: ../index.html
+    - link "供需市场" [ref=f7e40] [cursor=pointer]:
+      - /url: ../pages/market.html
+    - link "AI智能体" [ref=f7e46] [cursor=pointer]:
+      - /url: ../pages/agent.html
+    - link "我的" [ref=f7e52] [cursor=pointer]:
+      - /url: ../pages/mine.html

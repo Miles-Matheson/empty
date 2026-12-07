@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>测试新首页</title>
+</head>
+<body>
+<div id="output"></div>
+<script>
+// 模拟最小环境
+window.KZ_DATA = {
+  industries: [],
+  regions: [],
+  policies: []
+};
+window.repositoryReady = () => false;
+window.repository = {};
+window.repositoryModel = {};
+window.collected = {};
+
+const data = window.KZ_DATA;
+
+// 测试 newHomePage 的数据逻辑
+try {
+  let allAchievements = data.achievements || [];
+  console.log('allAchievements initial:', allAchievements);
+  
+  if (!allAchievements.length) {
+    allAchievements = [
+      { id: "test-1", name: "测试成果", unit: "测试单位", maturity: "测试阶段", fit: 90, summary: "测试摘要", tags: ["测试"] }
+    ];
+  }
+  
+  const achievement = allAchievements[0];
+  console.log('achievement:', achievement);
+  console.log('achievement.fit:', achievement.fit);
+  console.log('achievement.name:', achievement.name);
+  
+  document.getElementById('output').innerHTML = `
+    <h1>测试成功</h1>
+    <p>成果名称: ${achievement.name}</p>
+    <p>匹配度: ${achievement.fit}%</p>
+  `;
+} catch(e) {
+  document.getElementById('output').innerHTML = `
+    <h1 style="color:red">错误: ${e.message}</h1>
+    <pre>${e.stack}</pre>
+  `;
+  console.error(e);
+}
+</script>
+</body>
+</html>

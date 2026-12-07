@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据验证页面</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #f5f5f5;
+    }
+    .section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    .stat {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #e3f2fd;
+      border-radius: 6px;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+    .stat strong {
+      color: #1976d2;
+      font-size: 24px;
+    }
+    .case-card {
+      border: 1px solid #e0e0e0;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    .case-card h3 {
+      margin: 0 0 10px 0;
+      color: #1976d2;
+    }
+    .field {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .success {
+      color: #4caf50;
+      font-weight: bold;
+    }
+    .error {
+      color: #f44336;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>成果匹配数据验证</h1>
+
+  <div class="section">
+    <h2>数据加载状态</h2>
+    <div id="loadStatus"></div>
+  </div>
+
+  <div class="section">
+    <h2>统计信息</h2>
+    <div id="stats"></div>
+  </div>
+
+  <div class="section">
+    <h2>案例详情（前3个）</h2>
+    <div id="cases"></div>
+  </div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script>
+    function verifyData() {
+      const loadStatus = document.getElementById('loadStatus');
+      const statsDiv = document.getElementById('stats');
+      const casesDiv = document.getElementById('cases');
+
+      // 检查数据是否加载
+      if (!window.KZ_DATA || !window.KZ_DATA.aiCases) {
+        loadStatus.innerHTML = '<p class="error">❌ 数据加载失败：aiCases 不存在</p>';
+        return;
+      }
+
+      const cases = window.KZ_DATA.aiCases;
+      loadStatus.innerHTML = '<p class="success">✅ 数据加载成功</p>';
+
+      // 统计信息
+      let totalAchievements = 0;
+      let totalExperts = 0;
+
+      cases.forEach(c => {
+        if (c.achievements) totalAchievements += c.achievements.length;
+        if (c.experts) totalExperts += c.experts.length;
+      });
+
+      statsDiv.innerHTML = `
+        <div class="stat">
+          <div>案例总数</div>
+          <strong>${cases.length}</strong>
+        </div>
+        <div class="stat">
+          <div>成果总数</div>
+          <strong>${totalAchievements}</strong>
+        </div>
+        <div class="stat">
+          <div>专家总数</div>
+          <strong>${totalExperts}</strong>
+        </div>
+      `;
+
+      // 显示前3个案例
+      const preview = cases.slice(0, 3);
+      casesDiv.innerHTML = preview.map((c, idx) => `
+        <div class="case-card">
+          <h3>案例 ${idx + 1}: ${c.id}</h3>
+          <div class="field"><strong>企业名称：</strong>${c.enterprise?.name || '未知'}</div>
+          <div class="field"><strong>行业：</strong>${c.enterprise?.industry || '未知'}</div>
+          <div class="field"><strong>成果数量：</strong>${c.achievements?.length || 0}</div>
+          <div class="field"><strong>专家数量：</strong>${c.experts?.length || 0}</div>
+          ${c.achievements && c.achievements[0] ? `
+            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e0e0e0;">
+              <div class="field"><strong>第一个成果：</strong>${c.achievements[0].成果名称 || c.achievements[0].name || '未知'}</div>
+              <div class="field"><strong>技术领域：</strong>${c.achievements[0].技术领域 || c.achievements[0].field || '未知'}</div>
+              <div class="field"><strong>匹配度：</strong>${c.achievements[0].fit || '未设置'}</div>
+            </div>
+          ` : ''}
+          ${c.experts && c.experts[0] ? `
+            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e0e0e0;">
+              <div class="field"><strong>第一位专家：</strong>${c.experts[0].姓名 || c.experts[0].name || '未知'}</div>
+              <div class="field"><strong>来源单位：</strong>${c.experts[0].来源单位 || c.experts[0].source || '未知'}</div>
+              <div class="field"><strong>匹配度：</strong>${c.experts[0].fit || '未设置'}</div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // 页面加载完成后执行验证
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', verifyData);
+    } else {
+      verifyData();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+- generic [ref=f1e4]:
+  - generic [ref=f1e5]:
+    - generic [ref=f1e6]: 14:57
+    - generic [ref=f1e8]: 5G
+  - generic [ref=f1e19]:
+    - generic [ref=f1e21]:
+      - link "返回" [ref=f1e22] [cursor=pointer]:
+        - /url: javascript:history.back()
+      - generic [ref=f1e25]:
+        - heading "科创人才雷达" [level=1] [ref=f1e26]
+        - paragraph [ref=f1e27]: 发现并连接全球顶尖人才
+    - main [ref=f1e28]:
+      - generic [ref=f1e30]:
+        - generic [ref=f1e31]:
+          - generic [ref=f1e33]:
+            - heading "福建产业人才雷达" [level=2] [ref=f1e34]
+            - paragraph [ref=f1e35]: 科研能力、转化能力、产业适配、合作强度、前沿程度
+          - generic [ref=f1e37]:
+            - generic [ref=f1e38]:
+              - generic [ref=f1e39]: 科研影响
+              - generic [ref=f1e42]: "86"
+            - generic [ref=f1e43]:
+              - generic [ref=f1e44]: 成果转化
+              - generic [ref=f1e47]: "94"
+            - generic [ref=f1e48]:
+              - generic [ref=f1e49]: 产业适配
+              - generic [ref=f1e52]: "88"
+            - generic [ref=f1e53]:
+              - generic [ref=f1e54]: 合作强度
+              - generic [ref=f1e57]: "79"
+            - generic [ref=f1e58]:
+              - generic [ref=f1e59]: 技术前沿
+              - generic [ref=f1e62]: "91"
+        - generic [ref=f1e63]:
+          - generic [ref=f1e65]:
+            - heading "全国人才可匹配池" [level=2] [ref=f1e66]
+            - paragraph [ref=f1e67]: 点击进入人才画像
+          - generic [ref=f1e68]:
+            - link "白清源 教授 / 硕士生导师 电子信息 画像" [ref=f1e69] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-7ea03c86e3efe11f
+              - generic [ref=f1e74]:
+                - generic [ref=f1e75]: 白清源
+                - generic [ref=f1e77]: 教授 / 硕士生导师
+                - generic [ref=f1e78]: 电子信息
+              - generic [ref=f1e79]: 画像
+            - link "陈勃 副教授 / 硕士生导师 电子信息、生物医药、环境生态 画像" [ref=f1e80] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-d867159e2d9baa76
+              - generic [ref=f1e85]:
+                - generic [ref=f1e86]: 陈勃
+                - generic [ref=f1e88]: 副教授 / 硕士生导师
+                - generic [ref=f1e89]: 电子信息、生物医药、环境生态
+              - generic [ref=f1e90]: 画像
+            - link "陈飞 教授 / 博士生导师 电子信息、化学化工 画像" [ref=f1e91] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-de8e3c7fe34e9589
+              - generic [ref=f1e96]:
+                - generic [ref=f1e97]: 陈飞
+                - generic [ref=f1e99]: 教授 / 博士生导师
+                - generic [ref=f1e100]: 电子信息、化学化工
+              - generic [ref=f1e101]: 画像
+            - link "陈光永 教授 / 研究员 机器学习、计算机视觉、系统辨识 画像" [ref=f1e102] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-124d54e54cc55a77
+              - generic [ref=f1e107]:
+                - generic [ref=f1e108]: 陈光永
+                - generic [ref=f1e110]: 教授 / 研究员
+                - generic [ref=f1e111]: 机器学习、计算机视觉、系统辨识
+              - generic [ref=f1e112]: 画像
+            - link "陈国龙 教授 / 博士生导师 电子信息、环境生态 画像" [ref=f1e113] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-5df63716b71bfb70
+              - generic [ref=f1e118]:
+                - generic [ref=f1e119]: 陈国龙
+                - generic [ref=f1e121]: 教授 / 博士生导师
+                - generic [ref=f1e122]: 电子信息、环境生态
+              - generic [ref=f1e123]: 画像
+            - link "陈明志 教授 / 博士生导师 电子信息 画像" [ref=f1e124] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-eb1e8361a275ca4f
+              - generic [ref=f1e129]:
+                - generic [ref=f1e130]: 陈明志
+                - generic [ref=f1e132]: 教授 / 博士生导师
+                - generic [ref=f1e133]: 电子信息
+              - generic [ref=f1e134]: 画像
+            - link "陈星 教授 / 博士生导师 软件工程、系统软件、云计算 画像" [ref=f1e135] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-eb548dd7b501a85e
+              - generic [ref=f1e140]:
+                - generic [ref=f1e141]: 陈星
+                - generic [ref=f1e143]: 教授 / 博士生导师
+                - generic [ref=f1e144]: 软件工程、系统软件、云计算
+              - generic [ref=f1e145]: 画像
+            - link "陈羽中 教授 / 研究员 电子信息、化学化工、环境生态 画像" [ref=f1e146] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-9722b8a9fc9a709d
+              - generic [ref=f1e151]:
+                - generic [ref=f1e152]: 陈羽中
+                - generic [ref=f1e154]: 教授 / 研究员
+                - generic [ref=f1e155]: 电子信息、化学化工、环境生态
+              - generic [ref=f1e156]: 画像
+            - link "陈昭炯 教授 / 副教授 电子信息、生物医药、化学化工、环境生态 画像" [ref=f1e157] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-19d512c1fb1e621f
+              - generic [ref=f1e162]:
+                - generic [ref=f1e163]: 陈昭炯
+                - generic [ref=f1e165]: 教授 / 副教授
+                - generic [ref=f1e166]: 电子信息、生物医药、化学化工、环境生态
+              - generic [ref=f1e167]: 画像
+            - link "陈哲毅 教授 / 研究员 电子信息、化学化工、环境生态 画像" [ref=f1e168] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-aa396420792483e0
+              - generic [ref=f1e173]:
+                - generic [ref=f1e174]: 陈哲毅
+                - generic [ref=f1e176]: 教授 / 研究员
+                - generic [ref=f1e177]: 电子信息、化学化工、环境生态
+              - generic [ref=f1e178]: 画像
+            - link "陈志华 教授 / 研究员 电子信息、经济管理 画像" [ref=f1e179] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-3d52f950f67f4df3
+              - generic [ref=f1e184]:
+                - generic [ref=f1e185]: 陈志华
+                - generic [ref=f1e187]: 教授 / 研究员
+                - generic [ref=f1e188]: 电子信息、经济管理
+              - generic [ref=f1e189]: 画像
+            - link "程红举 教授 / 博士生导师 医工交叉、边缘智能、机器学习、多智能体 画像" [ref=f1e190] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-10077c31b30fe1d6
+              - generic [ref=f1e195]:
+                - generic [ref=f1e196]: 程红举
+                - generic [ref=f1e198]: 教授 / 博士生导师
+                - generic [ref=f1e199]: 医工交叉、边缘智能、机器学习、多智能体
+              - generic [ref=f1e200]: 画像
+            - link "程日 副教授 电子信息、生物医药 画像" [ref=f1e201] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-aa739c35dc94610e
+              - generic [ref=f1e206]:
+                - generic [ref=f1e207]: 程日
+                - generic [ref=f1e209]: 副教授
+                - generic [ref=f1e210]: 电子信息、生物医药
+              - generic [ref=f1e211]: 画像
+            - link "程永利 副教授 / 硕士生导师 电子信息、生物医药、环境生态 画像" [ref=f1e212] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-79526ca799b266c6
+              - generic [ref=f1e217]:
+                - generic [ref=f1e218]: 程永利
+                - generic [ref=f1e220]: 副教授 / 硕士生导师
+                - generic [ref=f1e221]: 电子信息、生物医药、环境生态
+              - generic [ref=f1e222]: 画像
+            - link "邓新国 副教授 / 硕士生导师 电子信息、先进制造 画像" [ref=f1e223] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-3ef17cd6b5988c25
+              - generic [ref=f1e228]:
+                - generic [ref=f1e229]: 邓新国
+                - generic [ref=f1e231]: 副教授 / 硕士生导师
+                - generic [ref=f1e232]: 电子信息、先进制造
+              - generic [ref=f1e233]: 画像
+            - link "董晨 研究员 电子信息、化学化工 画像" [ref=f1e234] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-7abf074be2892142
+              - generic [ref=f1e239]:
+                - generic [ref=f1e240]: 董晨
+                - generic [ref=f1e242]: 研究员
+                - generic [ref=f1e243]: 电子信息、化学化工
+              - generic [ref=f1e244]: 画像
+            - link "傅仰耿 教授 / 博士生导师 电子信息、环境生态 画像" [ref=f1e245] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-50c72a5de95d781c
+              - generic [ref=f1e250]:
+                - generic [ref=f1e251]: 傅仰耿
+                - generic [ref=f1e253]: 教授 / 博士生导师
+                - generic [ref=f1e254]: 电子信息、环境生态
+              - generic [ref=f1e255]: 画像
+            - link "郭昆 教授 / 博士生导师 电子信息、生物医药、经济管理 画像" [ref=f1e256] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-d05375bf9d771f6c
+              - generic [ref=f1e261]:
+                - generic [ref=f1e262]: 郭昆
+                - generic [ref=f1e264]: 教授 / 博士生导师
+                - generic [ref=f1e265]: 电子信息、生物医药、经济管理
+              - generic [ref=f1e266]: 画像
+            - link "郭文忠 教授 / 副教授 电子信息、经济管理 画像" [ref=f1e267] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-b6eab953218b885a
+              - generic [ref=f1e272]:
+                - generic [ref=f1e273]: 郭文忠
+                - generic [ref=f1e275]: 教授 / 副教授
+                - generic [ref=f1e276]: 电子信息、经济管理
+              - generic [ref=f1e277]: 画像
+            - link "黄志华 教授 电子信息、生物医药、化学化工、环境生态 画像" [ref=f1e278] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-28106b4347330f4f
+              - generic [ref=f1e283]:
+                - generic [ref=f1e284]: 黄志华
+                - generic [ref=f1e286]: 教授
+                - generic [ref=f1e287]: 电子信息、生物医药、化学化工、环境生态
+              - generic [ref=f1e288]: 画像
+            - link "柯嵩宇 电子信息、经济管理 画像" [ref=f1e289] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-b7a8203282d7a028
+              - generic [ref=f1e294]:
+                - generic [ref=f1e295]: 柯嵩宇
+                - generic [ref=f1e297]: 电子信息、经济管理
+              - generic [ref=f1e298]: 画像
+            - link "柯逍 教授 / 博士生导师 电子信息、化学化工、环境生态 画像" [ref=f1e299] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-6bdbc276b0016f22
+              - generic [ref=f1e304]:
+                - generic [ref=f1e305]: 柯逍
+                - generic [ref=f1e307]: 教授 / 博士生导师
+                - generic [ref=f1e308]: 电子信息、化学化工、环境生态
+              - generic [ref=f1e309]: 画像
+            - link "李应 教授 / 副教授 电子信息、环境生态 画像" [ref=f1e310] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-3455d69e600a7665
+              - generic [ref=f1e315]:
+                - generic [ref=f1e316]: 李应
+                - generic [ref=f1e318]: 教授 / 副教授
+                - generic [ref=f1e319]: 电子信息、环境生态
+              - generic [ref=f1e320]: 画像
+            - link "廖祥文 教授 / 研究员 电子信息、生物医药、经济管理 画像" [ref=f1e321] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-d4bdce7266c6a3be
+              - generic [ref=f1e326]:
+                - generic [ref=f1e327]: 廖祥文
+                - generic [ref=f1e329]: 教授 / 研究员
+                - generic [ref=f1e330]: 电子信息、生物医药、经济管理
+              - generic [ref=f1e331]: 画像
+            - link "林德坤 副教授 电子信息 画像" [ref=f1e332] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-cd66a2d87342cbf4
+              - generic [ref=f1e337]:
+                - generic [ref=f1e338]: 林德坤
+                - generic [ref=f1e340]: 副教授
+                - generic [ref=f1e341]: 电子信息
+              - generic [ref=f1e342]: 画像
+            - link "刘耿耿 教授 / 博士生导师 电子信息、化学化工 画像" [ref=f1e343] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-bbe005e8d59a9849
+              - generic [ref=f1e348]:
+                - generic [ref=f1e349]: 刘耿耿
+                - generic [ref=f1e351]: 教授 / 博士生导师
+                - generic [ref=f1e352]: 电子信息、化学化工
+              - generic [ref=f1e353]: 画像
+            - link "刘文犀 教授 / 研究员 电子信息、先进制造、生物医药 画像" [ref=f1e354] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-3395a7e0f3204f88
+              - generic [ref=f1e359]:
+                - generic [ref=f1e360]: 刘文犀
+                - generic [ref=f1e362]: 教授 / 研究员
+                - generic [ref=f1e363]: 电子信息、先进制造、生物医药
+              - generic [ref=f1e364]: 画像
+            - link "刘延华 教授 / 博士生导师 电子信息、化学化工、环境生态 画像" [ref=f1e365] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-46f8bc9806399288
+              - generic [ref=f1e370]:
+                - generic [ref=f1e371]: 刘延华
+                - generic [ref=f1e373]: 教授 / 博士生导师
+                - generic [ref=f1e374]: 电子信息、化学化工、环境生态
+              - generic [ref=f1e375]: 画像
+            - link "刘漳辉 教授 / 硕士生导师 电子信息、化学化工、环境生态 画像" [ref=f1e376] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-b0649dce893740aa
+              - generic [ref=f1e381]:
+                - generic [ref=f1e382]: 刘漳辉
+                - generic [ref=f1e384]: 教授 / 硕士生导师
+                - generic [ref=f1e385]: 电子信息、化学化工、环境生态
+              - generic [ref=f1e386]: 画像
+            - link "牛玉贞 教授 / 博士生导师 计算机视觉、图像和视频处理、人工智能等 画像" [ref=f1e387] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-303f3019ce70b51e
+              - generic [ref=f1e392]:
+                - generic [ref=f1e393]: 牛玉贞
+                - generic [ref=f1e395]: 教授 / 博士生导师
+                - generic [ref=f1e396]: 计算机视觉、图像和视频处理、人工智能等
+              - generic [ref=f1e397]: 画像
+            - link "苏友峰 教授 / 研究员 电子信息、先进制造、化学化工 画像" [ref=f1e398] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-e6ec15691ff7603b
+              - generic [ref=f1e403]:
+                - generic [ref=f1e404]: 苏友峰
+                - generic [ref=f1e406]: 教授 / 研究员
+                - generic [ref=f1e407]: 电子信息、先进制造、化学化工
+              - generic [ref=f1e408]: 画像
+            - link "檀彦超 副教授 电子信息、经济管理 画像" [ref=f1e409] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-06c1a42308db5129
+              - generic [ref=f1e414]:
+                - generic [ref=f1e415]: 檀彦超
+                - generic [ref=f1e417]: 副教授
+                - generic [ref=f1e418]: 电子信息、经济管理
+              - generic [ref=f1e419]: 画像
+            - link "汪璟玢 教授 / 硕士生导师 电子信息 画像" [ref=f1e420] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-e7dacf7f5180949f
+              - generic [ref=f1e425]:
+                - generic [ref=f1e426]: 汪璟玢
+                - generic [ref=f1e428]: 教授 / 硕士生导师
+                - generic [ref=f1e429]: 电子信息
+              - generic [ref=f1e430]: 画像
+            - link "王石平 教授 / 副教授 机器学习、深度学习、多模态融合、图神经网络、物理信息神经网络、隐式神经网络、大模型理论。 画像" [ref=f1e431] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-ab21a381395e3b24
+              - generic [ref=f1e436]:
+                - generic [ref=f1e437]: 王石平
+                - generic [ref=f1e439]: 教授 / 副教授
+                - generic [ref=f1e440]: 机器学习、深度学习、多模态融合、图神经网络、物理信息神经网络、隐式神经网络、大模型理论。
+              - generic [ref=f1e441]: 画像
+            - link "王正鸿 副教授 电子信息 画像" [ref=f1e442] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-dc348f69b54ba44e
+              - generic [ref=f1e447]:
+                - generic [ref=f1e448]: 王正鸿
+                - generic [ref=f1e450]: 副教授
+                - generic [ref=f1e451]: 电子信息
+              - generic [ref=f1e452]: 画像
+            - link "翁谦 副教授 / 硕士生导师 遥感图像分析、机器学习、以及阵列麦克风音频算法 画像" [ref=f1e453] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-3a9326a1b8944c6c
+              - generic [ref=f1e458]:
+                - generic [ref=f1e459]: 翁谦
+                - generic [ref=f1e461]: 副教授 / 硕士生导师
+                - generic [ref=f1e462]: 遥感图像分析、机器学习、以及阵列麦克风音频算法
+              - generic [ref=f1e463]: 画像
+            - link "吴运兵 副教授 / 硕士生导师 电子信息 画像" [ref=f1e464] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-29d64063a655a728
+              - generic [ref=f1e469]:
+                - generic [ref=f1e470]: 吴运兵
+                - generic [ref=f1e472]: 副教授 / 硕士生导师
+                - generic [ref=f1e473]: 电子信息
+              - generic [ref=f1e474]: 画像
+            - link "谢伙生 副教授 / 硕士生导师 电子信息 画像" [ref=f1e475] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-f5d338ab4cf3ce14
+              - generic [ref=f1e480]:
+                - generic [ref=f1e481]: 谢伙生
+                - generic [ref=f1e483]: 副教授 / 硕士生导师
+                - generic [ref=f1e484]: 电子信息
+              - generic [ref=f1e485]: 画像
+            - link "叶菁 副教授 / 硕士生导师 电子信息、先进制造、生物医药、环境生态 画像" [ref=f1e486] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-83a657bf2a3ff8f9
+              - generic [ref=f1e491]:
+                - generic [ref=f1e492]: 叶菁
+                - generic [ref=f1e494]: 副教授 / 硕士生导师
+                - generic [ref=f1e495]: 电子信息、先进制造、生物医药、环境生态
+              - generic [ref=f1e496]: 画像
+            - link "叶泽坤 教授 / 副教授 电子信息 画像" [ref=f1e497] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-517cc244b1bc1677
+              - generic [ref=f1e502]:
+                - generic [ref=f1e503]: 叶泽坤
+                - generic [ref=f1e505]: 教授 / 副教授
+                - generic [ref=f1e506]: 电子信息
+              - generic [ref=f1e507]: 画像
+            - link "印佳丽 研究员 / 博士生导师 电子信息 画像" [ref=f1e508] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-7c14a685d39db881
+              - generic [ref=f1e513]:
+                - generic [ref=f1e514]: 印佳丽
+                - generic [ref=f1e516]: 研究员 / 博士生导师
+                - generic [ref=f1e517]: 电子信息
+              - generic [ref=f1e518]: 画像
+            - link "游天童 教授 / 研究员 电子信息、生物医药、环境生态 画像" [ref=f1e519] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-4f2b6dfbfb466ec9
+              - generic [ref=f1e524]:
+                - generic [ref=f1e525]: 游天童
+                - generic [ref=f1e527]: 教授 / 研究员
+                - generic [ref=f1e528]: 电子信息、生物医药、环境生态
+              - generic [ref=f1e529]: 画像
+            - link "于元隆 教授 / 研究员 电子信息、先进制造、环境生态 画像" [ref=f1e530] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-fd0cdc5cc1d81a0a
+              - generic [ref=f1e535]:
+                - generic [ref=f1e536]: 于元隆
+                - generic [ref=f1e538]: 教授 / 研究员
+                - generic [ref=f1e539]: 电子信息、先进制造、环境生态
+              - generic [ref=f1e540]: 画像
+            - link "於志勇 教授 / 博士生导师 电子信息、化学化工 画像" [ref=f1e541] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-297fe505afb7bca4
+              - generic [ref=f1e546]:
+                - generic [ref=f1e547]: 於志勇
+                - generic [ref=f1e549]: 教授 / 博士生导师
+                - generic [ref=f1e550]: 电子信息、化学化工
+              - generic [ref=f1e551]: 画像
+            - link "张百一 副教授 电子信息 画像" [ref=f1e552] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-cce6c737450a4360
+              - generic [ref=f1e557]:
+                - generic [ref=f1e558]: 张百一
+                - generic [ref=f1e560]: 副教授
+                - generic [ref=f1e561]: 电子信息
+              - generic [ref=f1e562]: 画像
+            - link "张春阳 教授 / 副教授 电子信息、生物医药 画像" [ref=f1e563] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-2e6bc3315f7c6499
+              - generic [ref=f1e568]:
+                - generic [ref=f1e569]: 张春阳
+                - generic [ref=f1e571]: 教授 / 副教授
+                - generic [ref=f1e572]: 电子信息、生物医药
+              - generic [ref=f1e573]: 画像
+            - link "张栋 教授 / 博士生导师 电子信息、生物医药 画像" [ref=f1e574] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-87b16734916778a3
+              - generic [ref=f1e579]:
+                - generic [ref=f1e580]: 张栋
+                - generic [ref=f1e582]: 教授 / 博士生导师
+                - generic [ref=f1e583]: 电子信息、生物医药
+              - generic [ref=f1e584]: 画像
+            - link "张浩 副教授 / 硕士生导师 电子信息、先进制造、环境生态 画像" [ref=f1e585] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-36454a50c6623c69
+              - generic [ref=f1e590]:
+                - generic [ref=f1e591]: 张浩
+                - generic [ref=f1e593]: 副教授 / 硕士生导师
+                - generic [ref=f1e594]: 电子信息、先进制造、环境生态
+              - generic [ref=f1e595]: 画像
+            - link "张和洪 教授 自抗扰控制、多系统协同控制、深度学习 画像" [ref=f1e596] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-d4fe2c9b09a0f550
+              - generic [ref=f1e601]:
+                - generic [ref=f1e602]: 张和洪
+                - generic [ref=f1e604]: 教授
+                - generic [ref=f1e605]: 自抗扰控制、多系统协同控制、深度学习
+              - generic [ref=f1e606]: 画像
+            - link "郑相涵 研究员 / 博士生导师 新能源、电子信息、先进制造、经济管理 画像" [ref=f1e607] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-b71d12dd2dd45c34
+              - generic [ref=f1e612]:
+                - generic [ref=f1e613]: 郑相涵
+                - generic [ref=f1e615]: 研究员 / 博士生导师
+                - generic [ref=f1e616]: 新能源、电子信息、先进制造、经济管理
+              - generic [ref=f1e617]: 画像
+            - link "钟尚平 教授 / 硕士生导师 电子信息、环境生态 画像" [ref=f1e618] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-b3e64ad8457d1cdc
+              - generic [ref=f1e623]:
+                - generic [ref=f1e624]: 钟尚平
+                - generic [ref=f1e626]: 教授 / 硕士生导师
+                - generic [ref=f1e627]: 电子信息、环境生态
+              - generic [ref=f1e628]: 画像
+            - link "邹剑 副教授 / 硕士生导师 电子信息 画像" [ref=f1e629] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-fzu-b821024e19efbeb0
+              - generic [ref=f1e634]:
+                - generic [ref=f1e635]: 邹剑
+                - generic [ref=f1e637]: 副教授 / 硕士生导师
+                - generic [ref=f1e638]: 电子信息
+              - generic [ref=f1e639]: 画像
+            - link "陈红胜 教授 / 博士生导师 / 信息与电子工程学院 电磁波理论及应用，新型人工电磁介质，电磁波隐身，深度学习与智能电磁调控 画像" [ref=f1e640] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-c8517d4d43982f8f
+              - generic [ref=f1e645]:
+                - generic [ref=f1e646]: 陈红胜
+                - generic [ref=f1e648]: 教授 / 博士生导师 / 信息与电子工程学院
+                - generic [ref=f1e649]: 电磁波理论及应用，新型人工电磁介质，电磁波隐身，深度学习与智能电磁调控
+              - generic [ref=f1e650]: 画像
+            - link "陈华钧 教授 / 博士生导师 / 计算机科学与技术学院 人工智能、知识图谱、自然语言处理、AI for Science 画像" [ref=f1e651] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-2be95cc912a0fea3
+              - generic [ref=f1e656]:
+                - generic [ref=f1e657]: 陈华钧
+                - generic [ref=f1e659]: 教授 / 博士生导师 / 计算机科学与技术学院
+                - generic [ref=f1e660]: 人工智能、知识图谱、自然语言处理、AI for Science
+              - generic [ref=f1e661]: 画像
+            - link "陈积明 教授 / 博士生导师 / 控制科学与工程学院 网络优化与控制、网络系统安全、工业大数据与物联网 画像" [ref=f1e662] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-3a352e07100bdda7
+              - generic [ref=f1e667]:
+                - generic [ref=f1e668]: 陈积明
+                - generic [ref=f1e670]: 教授 / 博士生导师 / 控制科学与工程学院
+                - generic [ref=f1e671]: 网络优化与控制、网络系统安全、工业大数据与物联网
+              - generic [ref=f1e672]: 画像
+            - link "陈喜群 求是特聘教授 / 博士生导师 / 建筑工程学院 智能交通系统，人工智能赋能交通，交通仿真与优化，交通大数据分析，共享出行 画像" [ref=f1e673] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-a1306d73691fbbf4
+              - generic [ref=f1e678]:
+                - generic [ref=f1e679]: 陈喜群
+                - generic [ref=f1e681]: 求是特聘教授 / 博士生导师 / 建筑工程学院
+                - generic [ref=f1e682]: 智能交通系统，人工智能赋能交通，交通仿真与优化，交通大数据分析，共享出行
+              - generic [ref=f1e683]: 画像
+            - link "陈晓 教授 / 博士生导师 / 医学院 肌腱组织工程 画像" [ref=f1e684] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-3696f1bc2482223e
+              - generic [ref=f1e689]:
+                - generic [ref=f1e690]: 陈晓
+                - generic [ref=f1e692]: 教授 / 博士生导师 / 医学院
+                - generic [ref=f1e693]: 肌腱组织工程
+              - generic [ref=f1e694]: 画像
+            - link "戴道锌 教授 / 博士生导师 / 光电科学与工程学院 面向光互联/光传感/光计算的硅基光子集成前沿及应用研究、Multimode silicon photonics, Silicon-plus photonics, Reconfigurable silicon photonics、Silicon photonics for polarization-handling and wavelength-filtering、热忱欢迎有志于相关方向研究的学生、博士后、青年教师、百人计划等优秀人才加入团队 画像" [ref=f1e695] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-d6311a72a27ae260
+              - generic [ref=f1e700]:
+                - generic [ref=f1e701]: 戴道锌
+                - generic [ref=f1e703]: 教授 / 博士生导师 / 光电科学与工程学院
+                - generic [ref=f1e704]: 面向光互联/光传感/光计算的硅基光子集成前沿及应用研究、Multimode silicon photonics, Silicon-plus photonics, Reconfigurable silicon photonics、Silicon photonics for polarization-handling and wavelength-filtering、热忱欢迎有志于相关方向研究的学生、博士后、青年教师、百人计划等优秀人才加入团队
+              - generic [ref=f1e705]: 画像
+            - link "刁常宇 副教授 / 博士生导师 / 浙江大学文化遗产研究院 文物数字化 画像" [ref=f1e706] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-d5799536ffb1ed10
+              - generic [ref=f1e711]:
+                - generic [ref=f1e712]: 刁常宇
+                - generic [ref=f1e714]: 副教授 / 博士生导师 / 浙江大学文化遗产研究院
+                - generic [ref=f1e715]: 文物数字化
+              - generic [ref=f1e716]: 画像
+            - link "丁寒锋 教授 / 博士生导师 / 化学系 有机合成化学、导向天然产物（药物）的新合成方法、天然产物合成及药物化学研究 画像" [ref=f1e717] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-2bd28e08f87f2bc5
+              - generic [ref=f1e722]:
+                - generic [ref=f1e723]: 丁寒锋
+                - generic [ref=f1e725]: 教授 / 博士生导师 / 化学系
+                - generic [ref=f1e726]: 有机合成化学、导向天然产物（药物）的新合成方法、天然产物合成及药物化学研究
+              - generic [ref=f1e727]: 画像
+            - link "方红生 教授 / 博士生导师 / 经济学院 公共经济学、宏观经济学、政治经济学、金融学 画像" [ref=f1e728] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-3b780f806f16d7c9
+              - generic [ref=f1e733]:
+                - generic [ref=f1e734]: 方红生
+                - generic [ref=f1e736]: 教授 / 博士生导师 / 经济学院
+                - generic [ref=f1e737]: 公共经济学、宏观经济学、政治经济学、金融学
+              - generic [ref=f1e738]: 画像
+            - link "高超 教授 / 博士生导师 / 高分子科学与工程学系 石墨烯化学与宏观组装、石墨烯储能 画像" [ref=f1e739] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-f0a1e7b5b17b1dcd
+              - generic [ref=f1e744]:
+                - generic [ref=f1e745]: 高超
+                - generic [ref=f1e747]: 教授 / 博士生导师 / 高分子科学与工程学系
+                - generic [ref=f1e748]: 石墨烯化学与宏观组装、石墨烯储能
+              - generic [ref=f1e749]: 画像
+            - link "高海春 教授 / 博士生导师 / 生命科学学院 细菌的分子生物学 画像" [ref=f1e750] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-7cda432f6807cc98
+              - generic [ref=f1e755]:
+                - generic [ref=f1e756]: 高海春
+                - generic [ref=f1e758]: 教授 / 博士生导师 / 生命科学学院
+                - generic [ref=f1e759]: 细菌的分子生物学
+              - generic [ref=f1e760]: 画像
+            - link "关怡新 教授 / 博士生导师 / 化学工程与生物工程学院 生物制药技术、生物催化和转化、蛋白质工程 画像" [ref=f1e761] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-799a211a974a6b5f
+              - generic [ref=f1e766]:
+                - generic [ref=f1e767]: 关怡新
+                - generic [ref=f1e769]: 教授 / 博士生导师 / 化学工程与生物工程学院
+                - generic [ref=f1e770]: 生物制药技术、生物催化和转化、蛋白质工程
+              - generic [ref=f1e771]: 画像
+            - link "何勇 教授 / 博士生导师 / 生物系统工程与食品科学学院 智慧农业、数字农业、农业物联网、农用航空、智能农业装备 画像" [ref=f1e772] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-a4993ca8626d2712
+              - generic [ref=f1e777]:
+                - generic [ref=f1e778]: 何勇
+                - generic [ref=f1e780]: 教授 / 博士生导师 / 生物系统工程与食品科学学院
+                - generic [ref=f1e781]: 智慧农业、数字农业、农业物联网、农用航空、智能农业装备
+              - generic [ref=f1e782]: 画像
+            - link "胡海岚 研究员 / 博士生导师 / 医学院 正常情绪的神经编码机制、异常情绪（如抑郁症）的神经环路及分子机理、社会竞争的神经环路机制 画像" [ref=f1e783] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-9fd72f5ae579c79b
+              - generic [ref=f1e788]:
+                - generic [ref=f1e789]: 胡海岚
+                - generic [ref=f1e791]: 研究员 / 博士生导师 / 医学院
+                - generic [ref=f1e792]: 正常情绪的神经编码机制、异常情绪（如抑郁症）的神经环路及分子机理、社会竞争的神经环路机制
+              - generic [ref=f1e793]: 画像
+            - link "黄飞鹤 求是特聘教授 / 博士生导师 / 化学系 超分子化学 画像" [ref=f1e794] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-3b87f19192c31d0c
+              - generic [ref=f1e799]:
+                - generic [ref=f1e800]: 黄飞鹤
+                - generic [ref=f1e802]: 求是特聘教授 / 博士生导师 / 化学系
+                - generic [ref=f1e803]: 超分子化学
+              - generic [ref=f1e804]: 画像
+            - link "柯越海 教授 / 博士生导师 / 医学院 分子医学、肺组织损伤与修复、跨脏器调控机制、AI赋能区域性代谢与信号修饰 画像" [ref=f1e805] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-054f175291e8ad02
+              - generic [ref=f1e810]:
+                - generic [ref=f1e811]: 柯越海
+                - generic [ref=f1e813]: 教授 / 博士生导师 / 医学院
+                - generic [ref=f1e814]: 分子医学、肺组织损伤与修复、跨脏器调控机制、AI赋能区域性代谢与信号修饰
+              - generic [ref=f1e815]: 画像
+            - link "匡翠方 教授 / 博士生导师 / 光电科学与工程学院 超分辨光学成像、超分辨光刻 画像" [ref=f1e816] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-bfb0170e80b249a2
+              - generic [ref=f1e821]:
+                - generic [ref=f1e822]: 匡翠方
+                - generic [ref=f1e824]: 教授 / 博士生导师 / 光电科学与工程学院
+                - generic [ref=f1e825]: 超分辨光学成像、超分辨光刻
+              - generic [ref=f1e826]: 画像
+            - link "李春光 教授 / 博士生导师 / 信息与电子工程学院 人工智能、具身智能、异常检测、金融大数据 画像" [ref=f1e827] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-ba75ff60a5cd8c82
+              - generic [ref=f1e832]:
+                - generic [ref=f1e833]: 李春光
+                - generic [ref=f1e835]: 教授 / 博士生导师 / 信息与电子工程学院
+                - generic [ref=f1e836]: 人工智能、具身智能、异常检测、金融大数据
+              - generic [ref=f1e837]: 画像
+            - link "李兰娟 教授、主任医师 / 博士生导师 / 医学院附属第一医院 肝衰竭与人工肝、微生态、新发突发传染病、数字卫生，医疗大数据，人工智能 画像" [ref=f1e838] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-b04e602410f9293b
+              - generic [ref=f1e843]:
+                - generic [ref=f1e844]: 李兰娟
+                - generic [ref=f1e846]: 教授、主任医师 / 博士生导师 / 医学院附属第一医院
+                - generic [ref=f1e847]: 肝衰竭与人工肝、微生态、新发突发传染病、数字卫生，医疗大数据，人工智能
+              - generic [ref=f1e848]: 画像
+            - link "李玺 教授 / 博士生导师 / 人工智能学院 人工智能、计算机视觉、机器学习、模式识别、数据挖掘 画像" [ref=f1e849] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-7fa5c3972b312aff
+              - generic [ref=f1e854]:
+                - generic [ref=f1e855]: 李玺
+                - generic [ref=f1e857]: 教授 / 博士生导师 / 人工智能学院
+                - generic [ref=f1e858]: 人工智能、计算机视觉、机器学习、模式识别、数据挖掘
+              - generic [ref=f1e859]: 画像
+            - link "刘东 教授 / 博士生导师 / 光电科学与工程学院 光学检测、激光雷达、机器视觉、深度学习 画像" [ref=f1e860] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-71ae850db0088477
+              - generic [ref=f1e865]:
+                - generic [ref=f1e866]: 刘东
+                - generic [ref=f1e868]: 教授 / 博士生导师 / 光电科学与工程学院
+                - generic [ref=f1e869]: 光学检测、激光雷达、机器视觉、深度学习
+              - generic [ref=f1e870]: 画像
+            - link "刘鹏 教授 / 博士生导师 / 信息与电子工程学院 计算机体系结构及微结构, 集成电路设计, 硬件安全 画像" [ref=f1e871] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-ca28a7017bb9aefd
+              - generic [ref=f1e876]:
+                - generic [ref=f1e877]: 刘鹏
+                - generic [ref=f1e879]: 教授 / 博士生导师 / 信息与电子工程学院
+                - generic [ref=f1e880]: 计算机体系结构及微结构, 集成电路设计, 硬件安全
+              - generic [ref=f1e881]: 画像
+            - link "刘旭 教授 / 博士生导师 / 光电科学与工程学院 光学薄膜与技术：多层光学干涉薄膜，meta器件、光电成像：光学超分辨显微，光谱成像，计算成像，光场成像、光电显示：光场三维显示，投影显示，AR、VR显示 画像" [ref=f1e882] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-2fb857c219ee2d4b
+              - generic [ref=f1e887]:
+                - generic [ref=f1e888]: 刘旭
+                - generic [ref=f1e890]: 教授 / 博士生导师 / 光电科学与工程学院
+                - generic [ref=f1e891]: 光学薄膜与技术：多层光学干涉薄膜，meta器件、光电成像：光学超分辨显微，光谱成像，计算成像，光场成像、光电显示：光场三维显示，投影显示，AR、VR显示
+              - generic [ref=f1e892]: 画像
+            - link "鲁林荣 教授 / 博士生导师 / 医学院 T细胞生物学 细胞信号传导 细胞免疫学 免疫调节 自身免疫病 肿瘤免疫 画像" [ref=f1e893] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-564d355cf8f52a36
+              - generic [ref=f1e898]:
+                - generic [ref=f1e899]: 鲁林荣
+                - generic [ref=f1e901]: 教授 / 博士生导师 / 医学院
+                - generic [ref=f1e902]: T细胞生物学 细胞信号传导 细胞免疫学 免疫调节 自身免疫病 肿瘤免疫
+              - generic [ref=f1e903]: 画像
+            - link "陆盈盈 长聘教授 / 博士生导师 / 化学工程与生物工程学院 锂电池、电化学催化转化、水系电池、AI预测电池寿命、多价金属电池 画像" [ref=f1e904] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-b2214635a9e6f92d
+              - generic [ref=f1e909]:
+                - generic [ref=f1e910]: 陆盈盈
+                - generic [ref=f1e912]: 长聘教授 / 博士生导师 / 化学工程与生物工程学院
+                - generic [ref=f1e913]: 锂电池、电化学催化转化、水系电池、AI预测电池寿命、多价金属电池
+              - generic [ref=f1e914]: 画像
+            - link "陆展 教授 / 博士生导师 / 化学系 金属有机化学、不对称催化、有机与药物合成 画像" [ref=f1e915] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-1bdb5b35b8666509
+              - generic [ref=f1e920]:
+                - generic [ref=f1e921]: 陆展
+                - generic [ref=f1e923]: 教授 / 博士生导师 / 化学系
+                - generic [ref=f1e924]: 金属有机化学、不对称催化、有机与药物合成
+              - generic [ref=f1e925]: 画像
+            - link "欧阳宏伟 教授 / 博士生导师 / 医学院 干细胞与再生医学、运动医学、组织工程学、生物医用材料 画像" [ref=f1e926] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-837483fd63556473
+              - generic [ref=f1e931]:
+                - generic [ref=f1e932]: 欧阳宏伟
+                - generic [ref=f1e934]: 教授 / 博士生导师 / 医学院
+                - generic [ref=f1e935]: 干细胞与再生医学、运动医学、组织工程学、生物医用材料
+              - generic [ref=f1e936]: 画像
+            - link "沈建新 教授 / 博士生导师 / 电气工程学院 电机与驱动控制、新能源技术 画像" [ref=f1e937] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-96634a7abad57709
+              - generic [ref=f1e942]:
+                - generic [ref=f1e943]: 沈建新
+                - generic [ref=f1e945]: 教授 / 博士生导师 / 电气工程学院
+                - generic [ref=f1e946]: 电机与驱动控制、新能源技术
+              - generic [ref=f1e947]: 画像
+            - link "史炳锋 求是特聘教授 / 博士生导师 / 化学系 碳氢键精准催化转化、不对称合成、天然产物及药物合成 画像" [ref=f1e948] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-b5c11b6eace9cd32
+              - generic [ref=f1e953]:
+                - generic [ref=f1e954]: 史炳锋
+                - generic [ref=f1e956]: 求是特聘教授 / 博士生导师 / 化学系
+                - generic [ref=f1e957]: 碳氢键精准催化转化、不对称合成、天然产物及药物合成
+              - generic [ref=f1e958]: 画像
+            - link "苏彬 教授 / 博士生导师 / 化学系 界面电化学、电化学发光和谱学电化学联用、高灵敏和快速免疫检测方法、技术、便携式装置以及生医工交叉、脑神经电化学、化学脑机接口、基于可穿戴传感器的健康连续监测和运动饮食辅助治疗 画像" [ref=f1e959] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-5a08aec3d97fc2a1
+              - generic [ref=f1e964]:
+                - generic [ref=f1e965]: 苏彬
+                - generic [ref=f1e967]: 教授 / 博士生导师 / 化学系
+                - generic [ref=f1e968]: 界面电化学、电化学发光和谱学电化学联用、高灵敏和快速免疫检测方法、技术、便携式装置以及生医工交叉、脑神经电化学、化学脑机接口、基于可穿戴传感器的健康连续监测和运动饮食辅助治疗
+              - generic [ref=f1e969]: 画像
+            - link "王迪 教授 / 博士生导师 / 医学院 免疫代谢学 画像" [ref=f1e970] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-10cc42044d5dfd49
+              - generic [ref=f1e975]:
+                - generic [ref=f1e976]: 王迪
+                - generic [ref=f1e978]: 教授 / 博士生导师 / 医学院
+                - generic [ref=f1e979]: 免疫代谢学
+              - generic [ref=f1e980]: 画像
+            - link "王建安 教授、主任医师 / 博士生导师 / 医学院附属第二医院 心脏瓣膜病介入治疗和系列器械研发、冠状动脉功能评价、心肌损伤和修复的重要机制揭示等处于国际领先地位 画像" [ref=f1e981] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-a1c0b4766f5a2ed8
+              - generic [ref=f1e986]:
+                - generic [ref=f1e987]: 王建安
+                - generic [ref=f1e989]: 教授、主任医师 / 博士生导师 / 医学院附属第二医院
+                - generic [ref=f1e990]: 心脏瓣膜病介入治疗和系列器械研发、冠状动脉功能评价、心肌损伤和修复的重要机制揭示等处于国际领先地位
+              - generic [ref=f1e991]: 画像
+            - link "王勇 教授 / 博士生导师 / 材料科学与工程学院 环境电子显微学、催化材料、表面与界面 画像" [ref=f1e992] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-8b78cb4ea239d74c
+              - generic [ref=f1e997]:
+                - generic [ref=f1e998]: 王勇
+                - generic [ref=f1e1000]: 教授 / 博士生导师 / 材料科学与工程学院
+                - generic [ref=f1e1001]: 环境电子显微学、催化材料、表面与界面
+              - generic [ref=f1e1002]: 画像
+            - link "王勇 教授 / 博士生导师 / 化学系 工业催化、纳米催化、能源催化、表界面催化机理 画像" [ref=f1e1003] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-93f2f4367ea8a1c2
+              - generic [ref=f1e1008]:
+                - generic [ref=f1e1009]: 王勇
+                - generic [ref=f1e1011]: 教授 / 博士生导师 / 化学系
+                - generic [ref=f1e1012]: 工业催化、纳米催化、能源催化、表界面催化机理
+              - generic [ref=f1e1013]: 画像
+            - link "吴飞 教授 / 博士生导师 / 人工智能学院 人工智能、多媒体分析与检索、跨媒体计算 画像" [ref=f1e1014] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-39f0c50ea5caaaf3
+              - generic [ref=f1e1019]:
+                - generic [ref=f1e1020]: 吴飞
+                - generic [ref=f1e1022]: 教授 / 博士生导师 / 人工智能学院
+                - generic [ref=f1e1023]: 人工智能、多媒体分析与检索、跨媒体计算
+              - generic [ref=f1e1024]: 画像
+            - link "吴健 教授 / 博士生导师 / 计算机科学与技术学院 医学人工智能 画像" [ref=f1e1025] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-00d64af900017679
+              - generic [ref=f1e1030]:
+                - generic [ref=f1e1031]: 吴健
+                - generic [ref=f1e1033]: 教授 / 博士生导师 / 计算机科学与技术学院
+                - generic [ref=f1e1034]: 医学人工智能
+              - generic [ref=f1e1035]: 画像
+            - link "徐杨 教授 / 博士生导师 / 集成电路学院 His current research interests are focused on emerging smart sensors and imagers for the Internet-of-Everything/Intelligence (IoE/IoI) and Ubiquitous Electronics. He has published more than 120 SCI journal papers including Nature Electronics, Nature Nanotechnology, Nature Photonics, Chem. Rev., Nature Comm, Adv. Mater.，Phys. Rep., Chem. Soc. Rev., Nano Lett., ACS Nano, Phys. Rev. Lett. and IEDM, etc. He holds 30 granted patents and gave more than 50 talks in international conferences. He is an IEEE distinguished lecturer, Fellow of the Institute of Physics (FInstP), Fellow of Royal Society of Chemistry (FRSC), Fellow of Institute of Engineering and Technology (FIET), OSA/Optica Fellow, and Associate Editor of IEEE TED and IEEE Nanotechnology Magazine, and TPC committee members of some IEEE conferences. 画像" [ref=f1e1036] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-1d424479aa5cb0fd
+              - generic [ref=f1e1041]:
+                - generic [ref=f1e1042]: 徐杨
+                - generic [ref=f1e1044]: 教授 / 博士生导师 / 集成电路学院
+                - generic [ref=f1e1045]: His current research interests are focused on emerging smart sensors and imagers for the Internet-of-Everything/Intelligence (IoE/IoI) and Ubiquitous Electronics. He has published more than 120 SCI journal papers including Nature Electronics, Nature Nanotechnology, Nature Photonics, Chem. Rev., Nature Comm, Adv. Mater.，Phys. Rep., Chem. Soc. Rev., Nano Lett., ACS Nano, Phys. Rev. Lett. and IEDM, etc. He holds 30 granted patents and gave more than 50 talks in international conferences. He is an IEEE distinguished lecturer, Fellow of the Institute of Physics (FInstP), Fellow of Royal Society of Chemistry (FRSC), Fellow of Institute of Engineering and Technology (FIET), OSA/Optica Fellow, and Associate Editor of IEEE TED and IEEE Nanotechnology Magazine, and TPC committee members of some IEEE conferences.
+              - generic [ref=f1e1046]: 画像
+            - link "杨强 教授 / 博士生导师 / 电气工程学院 复杂电力能源系统规划与运行调控、新能源电力基础设施智能化运维、电力关键基础设施网络空间安全、电力能源人工智能理论与应用 画像" [ref=f1e1047] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-f1df945a4293d407
+              - generic [ref=f1e1052]:
+                - generic [ref=f1e1053]: 杨强
+                - generic [ref=f1e1055]: 教授 / 博士生导师 / 电气工程学院
+                - generic [ref=f1e1056]: 复杂电力能源系统规划与运行调控、新能源电力基础设施智能化运维、电力关键基础设施网络空间安全、电力能源人工智能理论与应用
+              - generic [ref=f1e1057]: 画像
+            - link "虞露 教授 / 博士生导师 / 信息与电子工程学院 视觉媒体智能编码、视频与点云智能应用、视觉感知与体验质量评价 画像" [ref=f1e1058] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-e3be98d1c771c191
+              - generic [ref=f1e1063]:
+                - generic [ref=f1e1064]: 虞露
+                - generic [ref=f1e1066]: 教授 / 博士生导师 / 信息与电子工程学院
+                - generic [ref=f1e1067]: 视觉媒体智能编码、视频与点云智能应用、视觉感知与体验质量评价
+              - generic [ref=f1e1068]: 画像
+            - link "张朝阳 教授 / 博士生导师 / 信息与电子工程学院 新一代无线通信关键技术、无线人工智能与网络智能、智能感知通信计算一体化、后香农信息论与新型编码 画像" [ref=f1e1069] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-d7a4192006132208
+              - generic [ref=f1e1074]:
+                - generic [ref=f1e1075]: 张朝阳
+                - generic [ref=f1e1077]: 教授 / 博士生导师 / 信息与电子工程学院
+                - generic [ref=f1e1078]: 新一代无线通信关键技术、无线人工智能与网络智能、智能感知通信计算一体化、后香农信息论与新型编码
+              - generic [ref=f1e1079]: 画像
+            - link "张光新 教授 / 博士生导师 / 控制科学与工程学院 检测技术与自动化装置 画像" [ref=f1e1080] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-3d4967965057662f
+              - generic [ref=f1e1085]:
+                - generic [ref=f1e1086]: 张光新
+                - generic [ref=f1e1088]: 教授 / 博士生导师 / 控制科学与工程学院
+                - generic [ref=f1e1089]: 检测技术与自动化装置
+              - generic [ref=f1e1090]: 画像
+            - link "张宏纲 教授 / 博士生导师 / 信息与电子工程学院 认知通信网络、Internet of Intelligence (IoI) 智联网、人工智能、智能计算、语义通信、UWB超宽带通信 画像" [ref=f1e1091] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-682f9763b8daed82
+              - generic [ref=f1e1096]:
+                - generic [ref=f1e1097]: 张宏纲
+                - generic [ref=f1e1099]: 教授 / 博士生导师 / 信息与电子工程学院
+                - generic [ref=f1e1100]: 认知通信网络、Internet of Intelligence (IoI) 智联网、人工智能、智能计算、语义通信、UWB超宽带通信
+              - generic [ref=f1e1101]: 画像
+            - link "张绍志 教授 / 博士生导师 / 能源工程学院 制冷空调系统自动化、生物材料的低温保存和冻干保存、制冷空调系统节能、制冷用高效换交换器 画像" [ref=f1e1102] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-39bd7e96bc394d00
+              - generic [ref=f1e1107]:
+                - generic [ref=f1e1108]: 张绍志
+                - generic [ref=f1e1110]: 教授 / 博士生导师 / 能源工程学院
+                - generic [ref=f1e1111]: 制冷空调系统自动化、生物材料的低温保存和冻干保存、制冷空调系统节能、制冷用高效换交换器
+              - generic [ref=f1e1112]: 画像
+            - link "赵春晖 国家杰青、求是特聘教授、博导 / 博士生导师 / 控制科学与工程学院 机器学习、大模型等人工智能方法研究及其在不同领域的应用，包括智慧能源、智能制造与智慧医疗。 画像" [ref=f1e1113] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-d9ad2a7598b15558
+              - generic [ref=f1e1118]:
+                - generic [ref=f1e1119]: 赵春晖
+                - generic [ref=f1e1121]: 国家杰青、求是特聘教授、博导 / 博士生导师 / 控制科学与工程学院
+                - generic [ref=f1e1122]: 机器学习、大模型等人工智能方法研究及其在不同领域的应用，包括智慧能源、智能制造与智慧医疗。
+              - generic [ref=f1e1123]: 画像
+            - link "赵洲 教授 / 博士生导师 / 人工智能学院 计算机科学 画像" [ref=f1e1124] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-335f82f03cba30bd
+              - generic [ref=f1e1129]:
+                - generic [ref=f1e1130]: 赵洲
+                - generic [ref=f1e1132]: 教授 / 博士生导师 / 人工智能学院
+                - generic [ref=f1e1133]: 计算机科学
+              - generic [ref=f1e1134]: 画像
+            - link "郑强 求是特聘教授 / 博士生导师 / 高分子科学与工程学系 高分子流变学、多组分聚合物材料结构与性能、高分子复合材料 画像" [ref=f1e1135] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-ba39b0e8f1c24576
+              - generic [ref=f1e1140]:
+                - generic [ref=f1e1141]: 郑强
+                - generic [ref=f1e1143]: 求是特聘教授 / 博士生导师 / 高分子科学与工程学系
+                - generic [ref=f1e1144]: 高分子流变学、多组分聚合物材料结构与性能、高分子复合材料
+              - generic [ref=f1e1145]: 画像
+            - link "郑绍建 教授 / 博士生导师 / 生命科学学院 植物逆境生理、植物营养 画像" [ref=f1e1146] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-32a69f5148ecfd51
+              - generic [ref=f1e1151]:
+                - generic [ref=f1e1152]: 郑绍建
+                - generic [ref=f1e1154]: 教授 / 博士生导师 / 生命科学学院
+                - generic [ref=f1e1155]: 植物逆境生理、植物营养
+              - generic [ref=f1e1156]: 画像
+            - link "周昆 教授 / 博士生导师 / 计算机科学与技术学院 计算机图形学、计算机视觉、人机交互、虚拟现实 画像" [ref=f1e1157] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-13bdc80166c45b62
+              - generic [ref=f1e1162]:
+                - generic [ref=f1e1163]: 周昆
+                - generic [ref=f1e1165]: 教授 / 博士生导师 / 计算机科学与技术学院
+                - generic [ref=f1e1166]: 计算机图形学、计算机视觉、人机交互、虚拟现实
+              - generic [ref=f1e1167]: 画像
+            - link "庄越挺 教授 / 博士生导师 / 人工智能学院 人工智能理论、跨媒体智能、大数据智能、多媒体信息分析与检索、知识图谱、数字图书馆 画像" [ref=f1e1168] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-d6be75f4e47bf32d
+              - generic [ref=f1e1173]:
+                - generic [ref=f1e1174]: 庄越挺
+                - generic [ref=f1e1176]: 教授 / 博士生导师 / 人工智能学院
+                - generic [ref=f1e1177]: 人工智能理论、跨媒体智能、大数据智能、多媒体信息分析与检索、知识图谱、数字图书馆
+              - generic [ref=f1e1178]: 画像
+            - link "SAILING HE 教授 / 博士生导师 / 光电科学与工程学院 生物光子及医工信交叉、微纳光子学、光传感与通讯、应用电磁波、智能感知 画像" [ref=f1e1179] [cursor=pointer]:
+              - /url: ../pages/talent-profile.html?id=teacher-zju-2b88c1ec089f3aed
+              - generic [ref=f1e1184]:
+                - generic [ref=f1e1185]: SAILING HE
+                - generic [ref=f1e1187]: 教授 / 博士生导师 / 光电科学与工程学院
+                - generic [ref=f1e1188]: 生物光子及医工信交叉、微纳光子学、光传感与通讯、应用电磁波、智能感知
+              - generic [ref=f1e1189]: 画像
+        - link "匹配企业需求" [ref=f1e1191] [cursor=pointer]:
+          - /url: ../pages/need-match.html
+  - navigation "主导航" [ref=f1e1192]:
+    - link "首页" [ref=f1e1193] [cursor=pointer]:
+      - /url: ../index.html
+    - link "供需市场" [ref=f1e1199] [cursor=pointer]:
+      - /url: ../pages/market.html
+    - link "AI智能体" [ref=f1e1207] [cursor=pointer]:
+      - /url: ../pages/agent.html
+    - link "我的" [ref=f1e1213] [cursor=pointer]:
+      - /url: ../pages/mine.html

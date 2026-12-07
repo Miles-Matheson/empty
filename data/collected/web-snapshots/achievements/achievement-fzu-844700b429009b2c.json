@@ -1,0 +1,55 @@
+{
+  "achievementId": "achievement-fzu-844700b429009b2c",
+  "sourceUrl": "https://www.tech110.net/achievementDetail/detail/2072649196172902400?tenantid=1",
+  "externalId": "2072649196172902400",
+  "apiUrl": "https://www.tech110.net/prod-api/system/kjcg/2072649196172902400",
+  "collectedAt": "2026-08-04T00:21:21.778Z",
+  "collectionComplete": true,
+  "status": "restricted",
+  "complete": false,
+  "code": 401,
+  "message": "请求访问：/system/kjcg/2072649196172902400，认证失败，无法访问系统资源",
+  "page": {
+    "requestedUrl": "https://www.tech110.net/achievementDetail/detail/2072649196172902400?tenantid=1",
+    "finalUrl": "https://www.tech110.net/achievementDetail/detail/2072649196172902400?tenantid=1",
+    "status": 200,
+    "retrievedAt": "2026-08-04T00:21:21.232Z",
+    "headers": {
+      "access-control-allow-headers": "DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization",
+      "access-control-allow-methods": "GET, POST, OPTIONS, PUT, DELETE",
+      "access-control-allow-origin": "*",
+      "connection": "close",
+      "content-encoding": "gzip",
+      "content-type": "text/html",
+      "date": "Tue, 04 Aug 2026 00:21:11 GMT",
+      "etag": "W/\"6a6c7196-1ab2\"",
+      "last-modified": "Fri, 31 Jul 2026 09:57:42 GMT",
+      "transfer-encoding": "chunked"
+    },
+    "bytes": 6834,
+    "sha256": "bb70d9f5e00f4504d3c6411a466ccde3bc4c16805ba8fea9696894b2efc746a9",
+    "body": "<!DOCTYPE html>\r\n<html>\r\n  <head>\r\n    <meta charset=\"utf-8\" />\r\n    <title>国家科技成果网</title>\r\n    <meta\r\n      name=\"keywords\"\r\n      content=\"国家科技成果网,科技成果,成果网,科技成果网\"\r\n    />\r\n    <meta name=\"author\" content=\"国家科技成果网\">\r\n    <meta name=\"description\" content=\"国家科技成果信息服务平台\">\r\n    <meta name=\"application-name\" content=\"国家科技成果网\">\r\n    <meta name=\"msapplication-tooltip\" content=\"国家科技成果网\">\r\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" />\r\n    <meta name=\"renderer\" content=\"webkit\" />\r\n    <meta name=\"referrer\" content=\"no-referrer\" />\r\n    <!-- <meta http-equiv=\"Content-Security-Policy\" content=\"upgrade-insecure-requests\"> -->\r\n\r\n    <meta\r\n      name=\"viewport\"\r\n      content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\"\r\n    />\r\n    <link rel=\"icon\" href=\"/favicon.ico\" />\r\n \r\n    <script src=\"/load.min.js\"></script>\r\n       <!-- <script src=\"/src/utils/tac.min.js\"></script> -->\r\n\r\n     \r\n    <!--[if lt IE 11\r\n      ]><script>\r\n        window.location.href = \"/html/ie.html\";\r\n      </script><!\r\n    [endif]-->\r\n\r\n    <style>\n      .chromeframe {\n        margin: 0.2em 0;\n        background: #ccc;\n        color: #666;\n        padding: 0.2em 0;\n      }\n\n      #loader-wrapper {\n        position: fixed;\n        top: 0;\n        left: 0;\n        width: 100%;\n        height: 100%;\n        z-index: 999999;\n      }\n\n      #loader {\n        display: block;\n        position: relative;\n        left: 50%;\n        top: 50%;\n        width: 9.375rem;\n        height: 9.375rem;\n        margin: -4.6875rem 0 0 -4.6875rem;\n        border-radius: 50%;\n        border: 0.1875rem solid transparent;\n        border-top-color: #fff;\n        -webkit-animation: spin 2s linear infinite;\n        -ms-animation: spin 2s linear infinite;\n        -moz-animation: spin 2s linear infinite;\n        -o-animation: spin 2s linear infinite;\n        animation: spin 2s linear infinite;\n        z-index: 1001;\n      }\n\n      #loader:before {\n        content: \"\";\n        position: absolute;\n        top: 0.3125rem;\n        left: 0.3125rem;\n        right: 0.3125rem;\n        bottom: 0.3125rem;\n        border-radius: 50%;\n        border: 0.1875rem solid transparent;\n        border-top-color: #fff;\n        -webkit-animation: spin 3s linear infinite;\n        -moz-animation: spin 3s linear infinite;\n        -o-animation: spin 3s linear infinite;\n        -ms-animation: spin 3s linear infinite;\n        animation: spin 3s linear infinite;\n      }\n\n      #loader:after {\n        content: \"\";\n        position: absolute;\n        top: 0.9375rem;\n        left: 0.9375rem;\n        right: 0.9375rem;\n        bottom: 0.9375rem;\n        border-radius: 50%;\n        border: 0.1875rem solid transparent;\n        border-top-color: #fff;\n        -moz-animation: spin 1.5s linear infinite;\n        -o-animation: spin 1.5s linear infinite;\n        -ms-animation: spin 1.5s linear infinite;\n        -webkit-animation: spin 1.5s linear infinite;\n        animation: spin 1.5s linear infinite;\n      }\n\n      @-webkit-keyframes spin {\n        0% {\n          -webkit-transform: rotate(0deg);\n          -ms-transform: rotate(0deg);\n          transform: rotate(0deg);\n        }\n\n        100% {\n          -webkit-transform: rotate(360deg);\n          -ms-transform: rotate(360deg);\n          transform: rotate(360deg);\n        }\n      }\n\n      @keyframes spin {\n        0% {\n          -webkit-transform: rotate(0deg);\n          -ms-transform: rotate(0deg);\n          transform: rotate(0deg);\n        }\n\n        100% {\n          -webkit-transform: rotate(360deg);\n          -ms-transform: rotate(360deg);\n          transform: rotate(360deg);\n        }\n      }\n\n      #loader-wrapper .loader-section {\n        position: fixed;\n        top: 0;\n        width: 51%;\n        height: 100%;\n        /* background: #7171C6; */\n        /* background: #1576d5; */\n        /* background: #1775d7; */\n        background: #0764e9;\n        /* background: #3477ce; */\n        z-index: 1000;\n        -webkit-transform: translateX(0);\n        -ms-transform: translateX(0);\n        transform: translateX(0);\n      }\n\n      #loader-wrapper .loader-section.section-left {\n        left: 0;\n      }\n\n      #loader-wrapper .loader-section.section-right {\n        right: 0;\n      }\n\n      .loaded #loader-wrapper .loader-section.section-left {\n        -webkit-transform: translateX(-100%);\n        -ms-transform: translateX(-100%);\n        transform: translateX(-100%);\n        -webkit-transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);\n        transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);\n      }\n\n      .loaded #loader-wrapper .loader-section.section-right {\n        -webkit-transform: translateX(100%);\n        -ms-transform: translateX(100%);\n        transform: translateX(100%);\n        -webkit-transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);\n        transition: all 0.7s 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);\n      }\n\n      .loaded #loader {\n        opacity: 0;\n        -webkit-transition: all 0.3s ease-out;\n        transition: all 0.3s ease-out;\n      }\n\n      .loaded #loader-wrapper {\n        visibility: hidden;\n        -webkit-transform: translateY(-100%);\n        -ms-transform: translateY(-100%);\n        transform: translateY(-100%);\n        -webkit-transition: all 0.3s 1s ease-out;\n        transition: all 0.3s 1s ease-out;\n      }\n\n      .no-js #loader-wrapper {\n        display: none;\n      }\n\n      .no-js h1 {\n        color: #222222;\n      }\n\n      #loader-wrapper .load_title {\n        font-family: \"Open Sans\";\n        color: #fff;\n        font-size: 1.1875rem;\n        width: 100%;\n        text-align: center;\n        z-index: 9999999999999;\n        position: absolute;\n        top: 60%;\n        opacity: 1;\n        line-height: 1.875rem;\n      }\n\n      #loader-wrapper .load_title span {\n        font-weight: normal;\n        font-style: italic;\n        font-size: 0.8125rem;\n        color: #fff;\n        opacity: 0.5;\n      }\n      .paddinglr {\n        padding-left: 2.5rem !important;\n        padding-right: 2.5rem !important;\n      }\n    </style>\r\n   \r\n    <script type=\"module\" crossorigin src=\"/assets/index.9055ef30.js\"></script>\n    <link rel=\"stylesheet\" href=\"/assets/index.cedbc840.css\">\n  </head>\r\n\r\n  <body>\r\n    <div id=\"app\">\r\n      <div id=\"loader-wrapper\">\r\n        <div id=\"loader\"></div>\r\n        <div class=\"loader-section section-left\"></div>\r\n        <div class=\"loader-section section-right\"></div>\r\n        <div class=\"load_title\">正在加载系统资源，请耐心等待</div>\r\n      </div>\r\n    </div>\r\n    \r\n    \r\n     <script src=\"https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxopensdk.js\"></script>\r\n  </body>\r\n  \r\n \r\n</html>\r\n"
+  },
+  "api": {
+    "requestedUrl": "https://www.tech110.net/prod-api/system/kjcg/2072649196172902400",
+    "finalUrl": "https://www.tech110.net/prod-api/system/kjcg/2072649196172902400",
+    "status": 200,
+    "retrievedAt": "2026-08-04T00:21:21.778Z",
+    "headers": {
+      "access-control-allow-headers": "X-Requested-With, DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization",
+      "access-control-allow-methods": "GET,POST,OPTIONS, GET, POST, OPTIONS, PUT, DELETE",
+      "access-control-allow-origin": "*, *",
+      "connection": "close",
+      "content-length": "110",
+      "content-type": "application/json;charset=utf-8",
+      "date": "Tue, 04 Aug 2026 00:21:12 GMT",
+      "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+      "x-content-type-options": "nosniff",
+      "x-xss-protection": "1; mode=block"
+    },
+    "bytes": 110,
+    "sha256": "d17234f4446b97e6b5ed9dd17ce9e56389e97a55125767e1f20ce6af86bccc1c",
+    "body": "{\"msg\":\"请求访问：/system/kjcg/2072649196172902400，认证失败，无法访问系统资源\",\"code\":401}"
+  },
+  "officialDetail": null
+}

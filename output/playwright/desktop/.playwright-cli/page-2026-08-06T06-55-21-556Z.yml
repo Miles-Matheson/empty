@@ -1,0 +1,1232 @@
+- generic [ref=e4]:
+  - generic "系统状态" [ref=e5]:
+    - generic [ref=e6]: 14:55
+    - generic [ref=e8]:
+      - generic [ref=e9]: ▮▮▮
+      - generic [ref=e10]: 5G
+  - generic [ref=e12]:
+    - generic [ref=e14]:
+      - link "返回" [ref=e15] [cursor=pointer]:
+        - /url: javascript:history.back()
+        - text: ‹
+      - generic [ref=e16]:
+        - heading "人才库" [level=1] [ref=e17]
+        - paragraph [ref=e18]: 福州大学与浙江大学教师官方资料
+      - generic [ref=e19]: 真实采集
+    - main [ref=e21]:
+      - generic [ref=e23]:
+        - region "人才筛选" [ref=e24]:
+          - generic "学校" [ref=e25]:
+            - button "全部" [pressed] [ref=e26] [cursor=pointer]
+            - button "福州大学" [ref=e27] [cursor=pointer]
+            - button "浙江大学" [ref=e28] [cursor=pointer]
+          - generic [ref=e29]:
+            - searchbox "搜索教师" [ref=e30]
+            - combobox "职称" [ref=e31]:
+              - option "全部职称" [selected]
+              - option "博士生导师"
+              - option "副教授"
+              - option "教授"
+              - option "教授级高工"
+              - option "求是特聘教授"
+              - option "硕士生导师"
+              - option "研究员"
+              - option "正高级实验师"
+              - option "中国工程院院士"
+            - button "搜索" [ref=e32] [cursor=pointer]
+        - generic [ref=e34]:
+          - text: 共
+          - strong [ref=e35]: "102"
+          - text: 位教师
+        - list [ref=e36]:
+          - listitem [ref=e37]:
+            - link "白清源 福州大学 教授 硕士生导师 已公开联系方式" [ref=e38] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-7ea03c86e3efe11f
+              - heading "白清源" [level=2] [ref=e39]
+              - generic [ref=e40]:
+                - generic [ref=e41]: 福州大学
+                - generic [ref=e42]: 教授
+                - generic [ref=e43]: 硕士生导师
+              - paragraph [ref=e44]: 已公开联系方式
+          - listitem [ref=e45]:
+            - link "陈勃 福州大学 教授 副教授 硕士生导师" [ref=e46] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-d867159e2d9baa76
+              - heading "陈勃" [level=2] [ref=e47]
+              - generic [ref=e48]:
+                - generic [ref=e49]: 福州大学
+                - generic [ref=e50]: 教授
+                - generic [ref=e51]: 副教授
+                - generic [ref=e52]: 硕士生导师
+          - listitem [ref=e53]:
+            - link "陈飞 福州大学 教授 博士生导师 已公开联系方式" [ref=e54] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-de8e3c7fe34e9589
+              - heading "陈飞" [level=2] [ref=e55]
+              - generic [ref=e56]:
+                - generic [ref=e57]: 福州大学
+                - generic [ref=e58]: 教授
+                - generic [ref=e59]: 博士生导师
+              - paragraph [ref=e60]: 已公开联系方式
+          - listitem [ref=e61]:
+            - link "陈光永 福州大学 教授 研究员 博士生导师 机器学习 计算机视觉 系统辨识 已公开联系方式" [ref=e62] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-124d54e54cc55a77
+              - heading "陈光永" [level=2] [ref=e63]
+              - generic [ref=e64]:
+                - generic [ref=e65]: 福州大学
+                - generic [ref=e66]: 教授
+                - generic [ref=e67]: 研究员
+                - generic [ref=e68]: 博士生导师
+              - generic [ref=e69]:
+                - generic [ref=e70]: 机器学习
+                - generic [ref=e71]: 计算机视觉
+                - generic [ref=e72]: 系统辨识
+              - paragraph [ref=e73]: 已公开联系方式
+          - listitem [ref=e74]:
+            - link "陈国龙 福州大学 教授 博士生导师" [ref=e75] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-5df63716b71bfb70
+              - heading "陈国龙" [level=2] [ref=e76]
+              - generic [ref=e77]:
+                - generic [ref=e78]: 福州大学
+                - generic [ref=e79]: 教授
+                - generic [ref=e80]: 博士生导师
+          - listitem [ref=e81]:
+            - link "陈明志 福州大学 教授级高工 教授 博士生导师 已公开联系方式" [ref=e82] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-eb1e8361a275ca4f
+              - heading "陈明志" [level=2] [ref=e83]
+              - generic [ref=e84]:
+                - generic [ref=e85]: 福州大学
+                - generic [ref=e86]: 教授级高工
+                - generic [ref=e87]: 教授
+                - generic [ref=e88]: 博士生导师
+              - paragraph [ref=e89]: 已公开联系方式
+          - listitem [ref=e90]:
+            - link "陈星 福州大学 教授 博士生导师 软件工程 系统软件 云计算 已公开联系方式" [ref=e91] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-eb548dd7b501a85e
+              - heading "陈星" [level=2] [ref=e92]
+              - generic [ref=e93]:
+                - generic [ref=e94]: 福州大学
+                - generic [ref=e95]: 教授
+                - generic [ref=e96]: 博士生导师
+              - generic [ref=e97]:
+                - generic [ref=e98]: 软件工程
+                - generic [ref=e99]: 系统软件
+                - generic [ref=e100]: 云计算
+              - paragraph [ref=e101]: 已公开联系方式
+          - listitem [ref=e102]:
+            - link "陈羽中 福州大学 教授 研究员 博士生导师" [ref=e103] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-9722b8a9fc9a709d
+              - heading "陈羽中" [level=2] [ref=e104]
+              - generic [ref=e105]:
+                - generic [ref=e106]: 福州大学
+                - generic [ref=e107]: 教授
+                - generic [ref=e108]: 研究员
+                - generic [ref=e109]: 博士生导师
+          - listitem [ref=e110]:
+            - link "陈昭炯 福州大学 教授 副教授 已公开联系方式" [ref=e111] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-19d512c1fb1e621f
+              - heading "陈昭炯" [level=2] [ref=e112]
+              - generic [ref=e113]:
+                - generic [ref=e114]: 福州大学
+                - generic [ref=e115]: 教授
+                - generic [ref=e116]: 副教授
+              - paragraph [ref=e117]: 已公开联系方式
+          - listitem [ref=e118]:
+            - link "陈哲毅 福州大学 已公开联系方式" [ref=e119] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-aa396420792483e0
+              - heading "陈哲毅" [level=2] [ref=e120]
+              - generic [ref=e121]: 福州大学
+              - paragraph [ref=e123]: 已公开联系方式
+          - listitem [ref=e124]:
+            - link "陈志华 福州大学 教授 研究员 博士生导师 硕士生导师 已公开联系方式" [ref=e125] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-3d52f950f67f4df3
+              - heading "陈志华" [level=2] [ref=e126]
+              - generic [ref=e127]:
+                - generic [ref=e128]: 福州大学
+                - generic [ref=e129]: 教授
+                - generic [ref=e130]: 研究员
+                - generic [ref=e131]: 博士生导师
+                - generic [ref=e132]: 硕士生导师
+              - paragraph [ref=e133]: 已公开联系方式
+          - listitem [ref=e134]:
+            - link "程红举 福州大学 教授 博士生导师 硕士生导师 医工交叉 边缘智能 机器学习 多智能体 已公开联系方式" [ref=e135] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-10077c31b30fe1d6
+              - heading "程红举" [level=2] [ref=e136]
+              - generic [ref=e137]:
+                - generic [ref=e138]: 福州大学
+                - generic [ref=e139]: 教授
+                - generic [ref=e140]: 博士生导师
+                - generic [ref=e141]: 硕士生导师
+              - generic [ref=e142]:
+                - generic [ref=e143]: 医工交叉
+                - generic [ref=e144]: 边缘智能
+                - generic [ref=e145]: 机器学习
+                - generic [ref=e146]: 多智能体
+              - paragraph [ref=e147]: 已公开联系方式
+          - listitem [ref=e148]:
+            - link "程日 福州大学 教授 副教授 已公开联系方式" [ref=e149] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-aa739c35dc94610e
+              - heading "程日" [level=2] [ref=e150]
+              - generic [ref=e151]:
+                - generic [ref=e152]: 福州大学
+                - generic [ref=e153]: 教授
+                - generic [ref=e154]: 副教授
+              - paragraph [ref=e155]: 已公开联系方式
+          - listitem [ref=e156]:
+            - link "程永利 福州大学 教授 副教授 硕士生导师 已公开联系方式" [ref=e157] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-79526ca799b266c6
+              - heading "程永利" [level=2] [ref=e158]
+              - generic [ref=e159]:
+                - generic [ref=e160]: 福州大学
+                - generic [ref=e161]: 教授
+                - generic [ref=e162]: 副教授
+                - generic [ref=e163]: 硕士生导师
+              - paragraph [ref=e164]: 已公开联系方式
+          - listitem [ref=e165]:
+            - link "邓新国 福州大学 教授 副教授 硕士生导师 已公开联系方式" [ref=e166] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-3ef17cd6b5988c25
+              - heading "邓新国" [level=2] [ref=e167]
+              - generic [ref=e168]:
+                - generic [ref=e169]: 福州大学
+                - generic [ref=e170]: 教授
+                - generic [ref=e171]: 副教授
+                - generic [ref=e172]: 硕士生导师
+              - paragraph [ref=e173]: 已公开联系方式
+          - listitem [ref=e174]:
+            - link "董晨 福州大学 研究员 已公开联系方式" [ref=e175] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-7abf074be2892142
+              - heading "董晨" [level=2] [ref=e176]
+              - generic [ref=e177]:
+                - generic [ref=e178]: 福州大学
+                - generic [ref=e179]: 研究员
+              - paragraph [ref=e180]: 已公开联系方式
+          - listitem [ref=e181]:
+            - link "傅仰耿 福州大学 教授 博士生导师" [ref=e182] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-50c72a5de95d781c
+              - heading "傅仰耿" [level=2] [ref=e183]
+              - generic [ref=e184]:
+                - generic [ref=e185]: 福州大学
+                - generic [ref=e186]: 教授
+                - generic [ref=e187]: 博士生导师
+          - listitem [ref=e188]:
+            - link "郭昆 福州大学 教授 博士生导师 硕士生导师" [ref=e189] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-d05375bf9d771f6c
+              - heading "郭昆" [level=2] [ref=e190]
+              - generic [ref=e191]:
+                - generic [ref=e192]: 福州大学
+                - generic [ref=e193]: 教授
+                - generic [ref=e194]: 博士生导师
+                - generic [ref=e195]: 硕士生导师
+          - listitem [ref=e196]:
+            - link "郭文忠 福州大学 教授 副教授 博士生导师 硕士生导师" [ref=e197] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-b6eab953218b885a
+              - heading "郭文忠" [level=2] [ref=e198]
+              - generic [ref=e199]:
+                - generic [ref=e200]: 福州大学
+                - generic [ref=e201]: 教授
+                - generic [ref=e202]: 副教授
+                - generic [ref=e203]: 博士生导师
+                - generic [ref=e204]: 硕士生导师
+          - listitem [ref=e205]:
+            - link "黄志华 福州大学 教授 已公开联系方式" [ref=e206] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-28106b4347330f4f
+              - heading "黄志华" [level=2] [ref=e207]
+              - generic [ref=e208]:
+                - generic [ref=e209]: 福州大学
+                - generic [ref=e210]: 教授
+              - paragraph [ref=e211]: 已公开联系方式
+          - listitem [ref=e212]:
+            - link "柯嵩宇 福州大学 已公开联系方式" [ref=e213] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-b7a8203282d7a028
+              - heading "柯嵩宇" [level=2] [ref=e214]
+              - generic [ref=e215]: 福州大学
+              - paragraph [ref=e217]: 已公开联系方式
+          - listitem [ref=e218]:
+            - link "柯逍 福州大学 教授 博士生导师" [ref=e219] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-6bdbc276b0016f22
+              - heading "柯逍" [level=2] [ref=e220]
+              - generic [ref=e221]:
+                - generic [ref=e222]: 福州大学
+                - generic [ref=e223]: 教授
+                - generic [ref=e224]: 博士生导师
+          - listitem [ref=e225]:
+            - link "李应 福州大学 教授 副教授 已公开联系方式" [ref=e226] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-3455d69e600a7665
+              - heading "李应" [level=2] [ref=e227]
+              - generic [ref=e228]:
+                - generic [ref=e229]: 福州大学
+                - generic [ref=e230]: 教授
+                - generic [ref=e231]: 副教授
+              - paragraph [ref=e232]: 已公开联系方式
+          - listitem [ref=e233]:
+            - link "廖祥文 福州大学 教授 研究员 博士生导师 已公开联系方式" [ref=e234] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-d4bdce7266c6a3be
+              - heading "廖祥文" [level=2] [ref=e235]
+              - generic [ref=e236]:
+                - generic [ref=e237]: 福州大学
+                - generic [ref=e238]: 教授
+                - generic [ref=e239]: 研究员
+                - generic [ref=e240]: 博士生导师
+              - paragraph [ref=e241]: 已公开联系方式
+          - listitem [ref=e242]:
+            - link "林德坤 福州大学 教授 副教授 已公开联系方式" [ref=e243] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-cd66a2d87342cbf4
+              - heading "林德坤" [level=2] [ref=e244]
+              - generic [ref=e245]:
+                - generic [ref=e246]: 福州大学
+                - generic [ref=e247]: 教授
+                - generic [ref=e248]: 副教授
+              - paragraph [ref=e249]: 已公开联系方式
+          - listitem [ref=e250]:
+            - link "刘耿耿 福州大学 教授 博士生导师 已公开联系方式" [ref=e251] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-bbe005e8d59a9849
+              - heading "刘耿耿" [level=2] [ref=e252]
+              - generic [ref=e253]:
+                - generic [ref=e254]: 福州大学
+                - generic [ref=e255]: 教授
+                - generic [ref=e256]: 博士生导师
+              - paragraph [ref=e257]: 已公开联系方式
+          - listitem [ref=e258]:
+            - link "刘文犀 福州大学 教授 研究员 博士生导师" [ref=e259] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-3395a7e0f3204f88
+              - heading "刘文犀" [level=2] [ref=e260]
+              - generic [ref=e261]:
+                - generic [ref=e262]: 福州大学
+                - generic [ref=e263]: 教授
+                - generic [ref=e264]: 研究员
+                - generic [ref=e265]: 博士生导师
+          - listitem [ref=e266]:
+            - link "刘延华 福州大学 教授 博士生导师 已公开联系方式" [ref=e267] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-46f8bc9806399288
+              - heading "刘延华" [level=2] [ref=e268]
+              - generic [ref=e269]:
+                - generic [ref=e270]: 福州大学
+                - generic [ref=e271]: 教授
+                - generic [ref=e272]: 博士生导师
+              - paragraph [ref=e273]: 已公开联系方式
+          - listitem [ref=e274]:
+            - link "刘漳辉 福州大学 教授 硕士生导师 已公开联系方式" [ref=e275] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-b0649dce893740aa
+              - heading "刘漳辉" [level=2] [ref=e276]
+              - generic [ref=e277]:
+                - generic [ref=e278]: 福州大学
+                - generic [ref=e279]: 教授
+                - generic [ref=e280]: 硕士生导师
+              - paragraph [ref=e281]: 已公开联系方式
+          - listitem [ref=e282]:
+            - link "牛玉贞 福州大学 教授 博士生导师 计算机视觉 图像和视频处理 人工智能等 已公开联系方式" [ref=e283] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-303f3019ce70b51e
+              - heading "牛玉贞" [level=2] [ref=e284]
+              - generic [ref=e285]:
+                - generic [ref=e286]: 福州大学
+                - generic [ref=e287]: 教授
+                - generic [ref=e288]: 博士生导师
+              - generic [ref=e289]:
+                - generic [ref=e290]: 计算机视觉
+                - generic [ref=e291]: 图像和视频处理
+                - generic [ref=e292]: 人工智能等
+              - paragraph [ref=e293]: 已公开联系方式
+          - listitem [ref=e294]:
+            - link "苏友峰 福州大学 教授 研究员 博士生导师 已公开联系方式" [ref=e295] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-e6ec15691ff7603b
+              - heading "苏友峰" [level=2] [ref=e296]
+              - generic [ref=e297]:
+                - generic [ref=e298]: 福州大学
+                - generic [ref=e299]: 教授
+                - generic [ref=e300]: 研究员
+                - generic [ref=e301]: 博士生导师
+              - paragraph [ref=e302]: 已公开联系方式
+          - listitem [ref=e303]:
+            - link "檀彦超 福州大学 教授 副教授 已公开联系方式" [ref=e304] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-06c1a42308db5129
+              - heading "檀彦超" [level=2] [ref=e305]
+              - generic [ref=e306]:
+                - generic [ref=e307]: 福州大学
+                - generic [ref=e308]: 教授
+                - generic [ref=e309]: 副教授
+              - paragraph [ref=e310]: 已公开联系方式
+          - listitem [ref=e311]:
+            - link "汪璟玢 福州大学 教授 硕士生导师 已公开联系方式" [ref=e312] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-e7dacf7f5180949f
+              - heading "汪璟玢" [level=2] [ref=e313]
+              - generic [ref=e314]:
+                - generic [ref=e315]: 福州大学
+                - generic [ref=e316]: 教授
+                - generic [ref=e317]: 硕士生导师
+              - paragraph [ref=e318]: 已公开联系方式
+          - listitem [ref=e319]:
+            - link "王石平 福州大学 教授 副教授 博士生导师 机器学习 深度学习 多模态融合 图神经网络 物理信息神经网络 已公开联系方式" [ref=e320] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-ab21a381395e3b24
+              - heading "王石平" [level=2] [ref=e321]
+              - generic [ref=e322]:
+                - generic [ref=e323]: 福州大学
+                - generic [ref=e324]: 教授
+                - generic [ref=e325]: 副教授
+                - generic [ref=e326]: 博士生导师
+              - generic [ref=e327]:
+                - generic [ref=e328]: 机器学习
+                - generic [ref=e329]: 深度学习
+                - generic [ref=e330]: 多模态融合
+                - generic [ref=e331]: 图神经网络
+                - generic [ref=e332]: 物理信息神经网络
+              - paragraph [ref=e333]: 已公开联系方式
+          - listitem [ref=e334]:
+            - link "王正鸿 福州大学 教授 副教授 已公开联系方式" [ref=e335] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-dc348f69b54ba44e
+              - heading "王正鸿" [level=2] [ref=e336]
+              - generic [ref=e337]:
+                - generic [ref=e338]: 福州大学
+                - generic [ref=e339]: 教授
+                - generic [ref=e340]: 副教授
+              - paragraph [ref=e341]: 已公开联系方式
+          - listitem [ref=e342]:
+            - link "翁谦 福州大学 教授 副教授 硕士生导师 遥感图像分析 机器学习 以及阵列麦克风音频算法 已公开联系方式" [ref=e343] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-3a9326a1b8944c6c
+              - heading "翁谦" [level=2] [ref=e344]
+              - generic [ref=e345]:
+                - generic [ref=e346]: 福州大学
+                - generic [ref=e347]: 教授
+                - generic [ref=e348]: 副教授
+                - generic [ref=e349]: 硕士生导师
+              - generic [ref=e350]:
+                - generic [ref=e351]: 遥感图像分析
+                - generic [ref=e352]: 机器学习
+                - generic [ref=e353]: 以及阵列麦克风音频算法
+              - paragraph [ref=e354]: 已公开联系方式
+          - listitem [ref=e355]:
+            - link "吴运兵 福州大学 教授 副教授 硕士生导师 已公开联系方式" [ref=e356] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-29d64063a655a728
+              - heading "吴运兵" [level=2] [ref=e357]
+              - generic [ref=e358]:
+                - generic [ref=e359]: 福州大学
+                - generic [ref=e360]: 教授
+                - generic [ref=e361]: 副教授
+                - generic [ref=e362]: 硕士生导师
+              - paragraph [ref=e363]: 已公开联系方式
+          - listitem [ref=e364]:
+            - link "谢伙生 福州大学 正高级实验师 教授 副教授 硕士生导师" [ref=e365] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-f5d338ab4cf3ce14
+              - heading "谢伙生" [level=2] [ref=e366]
+              - generic [ref=e367]:
+                - generic [ref=e368]: 福州大学
+                - generic [ref=e369]: 正高级实验师
+                - generic [ref=e370]: 教授
+                - generic [ref=e371]: 副教授
+                - generic [ref=e372]: 硕士生导师
+          - listitem [ref=e373]:
+            - link "叶菁 福州大学 教授 副教授 硕士生导师" [ref=e374] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-83a657bf2a3ff8f9
+              - heading "叶菁" [level=2] [ref=e375]
+              - generic [ref=e376]:
+                - generic [ref=e377]: 福州大学
+                - generic [ref=e378]: 教授
+                - generic [ref=e379]: 副教授
+                - generic [ref=e380]: 硕士生导师
+          - listitem [ref=e381]:
+            - link "叶泽坤 福州大学 教授 副教授 已公开联系方式" [ref=e382] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-517cc244b1bc1677
+              - heading "叶泽坤" [level=2] [ref=e383]
+              - generic [ref=e384]:
+                - generic [ref=e385]: 福州大学
+                - generic [ref=e386]: 教授
+                - generic [ref=e387]: 副教授
+              - paragraph [ref=e388]: 已公开联系方式
+          - listitem [ref=e389]:
+            - link "印佳丽 福州大学 研究员 博士生导师" [ref=e390] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-7c14a685d39db881
+              - heading "印佳丽" [level=2] [ref=e391]
+              - generic [ref=e392]:
+                - generic [ref=e393]: 福州大学
+                - generic [ref=e394]: 研究员
+                - generic [ref=e395]: 博士生导师
+          - listitem [ref=e396]:
+            - link "游天童 福州大学 教授 研究员" [ref=e397] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-4f2b6dfbfb466ec9
+              - heading "游天童" [level=2] [ref=e398]
+              - generic [ref=e399]:
+                - generic [ref=e400]: 福州大学
+                - generic [ref=e401]: 教授
+                - generic [ref=e402]: 研究员
+          - listitem [ref=e403]:
+            - link "于元隆 福州大学 教授 研究员 博士生导师 已公开联系方式" [ref=e404] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-fd0cdc5cc1d81a0a
+              - heading "于元隆" [level=2] [ref=e405]
+              - generic [ref=e406]:
+                - generic [ref=e407]: 福州大学
+                - generic [ref=e408]: 教授
+                - generic [ref=e409]: 研究员
+                - generic [ref=e410]: 博士生导师
+              - paragraph [ref=e411]: 已公开联系方式
+          - listitem [ref=e412]:
+            - link "於志勇 福州大学 教授 博士生导师 已公开联系方式" [ref=e413] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-297fe505afb7bca4
+              - heading "於志勇" [level=2] [ref=e414]
+              - generic [ref=e415]:
+                - generic [ref=e416]: 福州大学
+                - generic [ref=e417]: 教授
+                - generic [ref=e418]: 博士生导师
+              - paragraph [ref=e419]: 已公开联系方式
+          - listitem [ref=e420]:
+            - link "张百一 福州大学 教授 副教授 已公开联系方式" [ref=e421] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-cce6c737450a4360
+              - heading "张百一" [level=2] [ref=e422]
+              - generic [ref=e423]:
+                - generic [ref=e424]: 福州大学
+                - generic [ref=e425]: 教授
+                - generic [ref=e426]: 副教授
+              - paragraph [ref=e427]: 已公开联系方式
+          - listitem [ref=e428]:
+            - link "张春阳 福州大学 教授 副教授 博士生导师 已公开联系方式" [ref=e429] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-2e6bc3315f7c6499
+              - heading "张春阳" [level=2] [ref=e430]
+              - generic [ref=e431]:
+                - generic [ref=e432]: 福州大学
+                - generic [ref=e433]: 教授
+                - generic [ref=e434]: 副教授
+                - generic [ref=e435]: 博士生导师
+              - paragraph [ref=e436]: 已公开联系方式
+          - listitem [ref=e437]:
+            - link "张栋 福州大学 教授 博士生导师" [ref=e438] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-87b16734916778a3
+              - heading "张栋" [level=2] [ref=e439]
+              - generic [ref=e440]:
+                - generic [ref=e441]: 福州大学
+                - generic [ref=e442]: 教授
+                - generic [ref=e443]: 博士生导师
+          - listitem [ref=e444]:
+            - link "张浩 福州大学 教授 副教授 硕士生导师 已公开联系方式" [ref=e445] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-36454a50c6623c69
+              - heading "张浩" [level=2] [ref=e446]
+              - generic [ref=e447]:
+                - generic [ref=e448]: 福州大学
+                - generic [ref=e449]: 教授
+                - generic [ref=e450]: 副教授
+                - generic [ref=e451]: 硕士生导师
+              - paragraph [ref=e452]: 已公开联系方式
+          - listitem [ref=e453]:
+            - link "张和洪 福州大学 教授 副教授 自抗扰控制 多系统协同控制 深度学习 已公开联系方式" [ref=e454] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-d4fe2c9b09a0f550
+              - heading "张和洪" [level=2] [ref=e455]
+              - generic [ref=e456]:
+                - generic [ref=e457]: 福州大学
+                - generic [ref=e458]: 教授
+                - generic [ref=e459]: 副教授
+              - generic [ref=e460]:
+                - generic [ref=e461]: 自抗扰控制
+                - generic [ref=e462]: 多系统协同控制
+                - generic [ref=e463]: 深度学习
+              - paragraph [ref=e464]: 已公开联系方式
+          - listitem [ref=e465]:
+            - link "郑相涵 福州大学 研究员 博士生导师" [ref=e466] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-b71d12dd2dd45c34
+              - heading "郑相涵" [level=2] [ref=e467]
+              - generic [ref=e468]:
+                - generic [ref=e469]: 福州大学
+                - generic [ref=e470]: 研究员
+                - generic [ref=e471]: 博士生导师
+          - listitem [ref=e472]:
+            - link "钟尚平 福州大学 教授 硕士生导师 已公开联系方式" [ref=e473] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-b3e64ad8457d1cdc
+              - heading "钟尚平" [level=2] [ref=e474]
+              - generic [ref=e475]:
+                - generic [ref=e476]: 福州大学
+                - generic [ref=e477]: 教授
+                - generic [ref=e478]: 硕士生导师
+              - paragraph [ref=e479]: 已公开联系方式
+          - listitem [ref=e480]:
+            - link "邹剑 福州大学 教授 副教授 硕士生导师 已公开联系方式" [ref=e481] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-fzu-b821024e19efbeb0
+              - heading "邹剑" [level=2] [ref=e482]
+              - generic [ref=e483]:
+                - generic [ref=e484]: 福州大学
+                - generic [ref=e485]: 教授
+                - generic [ref=e486]: 副教授
+                - generic [ref=e487]: 硕士生导师
+              - paragraph [ref=e488]: 已公开联系方式
+          - listitem [ref=e489]:
+            - link "陈红胜 浙江大学 求是特聘教授 教授 博士生导师 信息与电子工程学院 电磁波理论及应用，新型人工电磁介质，电磁波隐身，深度学习与智能电磁调控 已公开联系方式" [ref=e490] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-c8517d4d43982f8f
+              - heading "陈红胜" [level=2] [ref=e491]
+              - generic [ref=e492]:
+                - generic [ref=e493]: 浙江大学
+                - generic [ref=e494]: 求是特聘教授
+                - generic [ref=e495]: 教授
+                - generic [ref=e496]: 博士生导师
+                - generic [ref=e497]: 信息与电子工程学院
+              - generic [ref=e498]: 电磁波理论及应用，新型人工电磁介质，电磁波隐身，深度学习与智能电磁调控
+              - paragraph [ref=e500]: 已公开联系方式
+          - listitem [ref=e501]:
+            - link "陈华钧 浙江大学 求是特聘教授 教授 研究员 博士生导师 计算机科学与技术学院 人工智能、知识图谱、自然语言处理、AI for Science" [ref=e502] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-2be95cc912a0fea3
+              - heading "陈华钧" [level=2] [ref=e503]
+              - generic [ref=e504]:
+                - generic [ref=e505]: 浙江大学
+                - generic [ref=e506]: 求是特聘教授
+                - generic [ref=e507]: 教授
+                - generic [ref=e508]: 研究员
+                - generic [ref=e509]: 博士生导师
+                - generic [ref=e510]: 计算机科学与技术学院
+              - generic [ref=e511]: 人工智能、知识图谱、自然语言处理、AI for Science
+          - listitem [ref=e513]:
+            - link "陈积明 浙江大学 教授 博士生导师 控制科学与工程学院 网络优化与控制 网络系统安全 工业大数据与物联网 已公开联系方式" [ref=e514] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-3a352e07100bdda7
+              - heading "陈积明" [level=2] [ref=e515]
+              - generic [ref=e516]:
+                - generic [ref=e517]: 浙江大学
+                - generic [ref=e518]: 教授
+                - generic [ref=e519]: 博士生导师
+                - generic [ref=e520]: 控制科学与工程学院
+              - generic [ref=e521]:
+                - generic [ref=e522]: 网络优化与控制
+                - generic [ref=e523]: 网络系统安全
+                - generic [ref=e524]: 工业大数据与物联网
+              - paragraph [ref=e525]: 已公开联系方式
+          - listitem [ref=e526]:
+            - link "陈喜群 浙江大学 求是特聘教授 教授 博士生导师 建筑工程学院 智能交通系统，人工智能赋能交通，交通仿真与优化，交通大数据分析，共享出行 已公开联系方式" [ref=e527] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-a1306d73691fbbf4
+              - heading "陈喜群" [level=2] [ref=e528]
+              - generic [ref=e529]:
+                - generic [ref=e530]: 浙江大学
+                - generic [ref=e531]: 求是特聘教授
+                - generic [ref=e532]: 教授
+                - generic [ref=e533]: 博士生导师
+                - generic [ref=e534]: 建筑工程学院
+              - generic [ref=e535]: 智能交通系统，人工智能赋能交通，交通仿真与优化，交通大数据分析，共享出行
+              - paragraph [ref=e537]: 已公开联系方式
+          - listitem [ref=e538]:
+            - link "陈晓 浙江大学 教授 博士生导师 医学院 发表论文 招生招聘 奖励荣誉 科研 教学与课程 已公开联系方式" [ref=e539] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-3696f1bc2482223e
+              - heading "陈晓" [level=2] [ref=e540]
+              - generic [ref=e541]:
+                - generic [ref=e542]: 浙江大学
+                - generic [ref=e543]: 教授
+                - generic [ref=e544]: 博士生导师
+                - generic [ref=e545]: 医学院
+              - generic [ref=e546]:
+                - generic [ref=e547]: 发表论文
+                - generic [ref=e548]: 招生招聘
+                - generic [ref=e549]: 奖励荣誉
+                - generic [ref=e550]: 科研
+                - generic [ref=e551]: 教学与课程
+              - paragraph [ref=e552]: 已公开联系方式
+          - listitem [ref=e553]:
+            - link "戴道锌 浙江大学 教授 博士生导师 光电科学与工程学院 面向光互联/光传感/光计算的硅基光子集成前沿及应用研究 Multimode silicon photonics, Silicon-plus photonics, Reconfigurable silicon photonics Silicon photonics for polarization-handling and wavelength-filtering 热忱欢迎有志于相关方向研究的学生、博士后、青年教师、百人计划等优秀人才加入团队 Group Members 已公开联系方式" [ref=e554] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-d6311a72a27ae260
+              - heading "戴道锌" [level=2] [ref=e555]
+              - generic [ref=e556]:
+                - generic [ref=e557]: 浙江大学
+                - generic [ref=e558]: 教授
+                - generic [ref=e559]: 博士生导师
+                - generic [ref=e560]: 光电科学与工程学院
+              - generic [ref=e561]:
+                - generic [ref=e562]: 面向光互联/光传感/光计算的硅基光子集成前沿及应用研究
+                - generic [ref=e563]: Multimode silicon photonics, Silicon-plus photonics, Reconfigurable silicon photonics
+                - generic [ref=e564]: Silicon photonics for polarization-handling and wavelength-filtering
+                - generic [ref=e565]: 热忱欢迎有志于相关方向研究的学生、博士后、青年教师、百人计划等优秀人才加入团队
+                - generic [ref=e566]: Group Members
+              - paragraph [ref=e567]: 已公开联系方式
+          - listitem [ref=e568]:
+            - link "刁常宇 浙江大学 教授 副教授 博士生导师 浙江大学文化遗产研究院 文物数字化 已公开联系方式" [ref=e569] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-d5799536ffb1ed10
+              - heading "刁常宇" [level=2] [ref=e570]
+              - generic [ref=e571]:
+                - generic [ref=e572]: 浙江大学
+                - generic [ref=e573]: 教授
+                - generic [ref=e574]: 副教授
+                - generic [ref=e575]: 博士生导师
+                - generic [ref=e576]: 浙江大学文化遗产研究院
+              - generic [ref=e577]: 文物数字化
+              - paragraph [ref=e579]: 已公开联系方式
+          - listitem [ref=e580]:
+            - link "丁寒锋 浙江大学 求是特聘教授 教授 博士生导师 化学系 有机合成化学 导向天然产物（药物）的新合成方法 天然产物合成及药物化学研究 奖励荣誉 已公开联系方式" [ref=e581] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-2bd28e08f87f2bc5
+              - heading "丁寒锋" [level=2] [ref=e582]
+              - generic [ref=e583]:
+                - generic [ref=e584]: 浙江大学
+                - generic [ref=e585]: 求是特聘教授
+                - generic [ref=e586]: 教授
+                - generic [ref=e587]: 博士生导师
+                - generic [ref=e588]: 化学系
+              - generic [ref=e589]:
+                - generic [ref=e590]: 有机合成化学
+                - generic [ref=e591]: 导向天然产物（药物）的新合成方法
+                - generic [ref=e592]: 天然产物合成及药物化学研究
+                - generic [ref=e593]: 奖励荣誉
+              - paragraph [ref=e594]: 已公开联系方式
+          - listitem [ref=e595]:
+            - link "方红生 浙江大学 教授 博士生导师 经济学院 公共经济学 宏观经济学 政治经济学 金融学 已公开联系方式" [ref=e596] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-3b780f806f16d7c9
+              - heading "方红生" [level=2] [ref=e597]
+              - generic [ref=e598]:
+                - generic [ref=e599]: 浙江大学
+                - generic [ref=e600]: 教授
+                - generic [ref=e601]: 博士生导师
+                - generic [ref=e602]: 经济学院
+              - generic [ref=e603]:
+                - generic [ref=e604]: 公共经济学
+                - generic [ref=e605]: 宏观经济学
+                - generic [ref=e606]: 政治经济学
+                - generic [ref=e607]: 金融学
+              - paragraph [ref=e608]: 已公开联系方式
+          - listitem [ref=e609]:
+            - link "高超 浙江大学 教授 博士生导师 高分子科学与工程学系 石墨烯化学与宏观组装 石墨烯储能 已公开联系方式" [ref=e610] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-f0a1e7b5b17b1dcd
+              - heading "高超" [level=2] [ref=e611]
+              - generic [ref=e612]:
+                - generic [ref=e613]: 浙江大学
+                - generic [ref=e614]: 教授
+                - generic [ref=e615]: 博士生导师
+                - generic [ref=e616]: 高分子科学与工程学系
+              - generic [ref=e617]:
+                - generic [ref=e618]: 石墨烯化学与宏观组装
+                - generic [ref=e619]: 石墨烯储能
+              - paragraph [ref=e620]: 已公开联系方式
+          - listitem [ref=e621]:
+            - link "高海春 浙江大学 教授 博士生导师 生命科学学院 细菌的分子生物学 已公开联系方式" [ref=e622] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-7cda432f6807cc98
+              - heading "高海春" [level=2] [ref=e623]
+              - generic [ref=e624]:
+                - generic [ref=e625]: 浙江大学
+                - generic [ref=e626]: 教授
+                - generic [ref=e627]: 博士生导师
+                - generic [ref=e628]: 生命科学学院
+              - generic [ref=e629]: 细菌的分子生物学
+              - paragraph [ref=e631]: 已公开联系方式
+          - listitem [ref=e632]:
+            - link "关怡新 浙江大学 教授 博士生导师 化学工程与生物工程学院 生物制药技术 生物催化和转化 蛋白质工程 已公开联系方式" [ref=e633] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-799a211a974a6b5f
+              - heading "关怡新" [level=2] [ref=e634]
+              - generic [ref=e635]:
+                - generic [ref=e636]: 浙江大学
+                - generic [ref=e637]: 教授
+                - generic [ref=e638]: 博士生导师
+                - generic [ref=e639]: 化学工程与生物工程学院
+              - generic [ref=e640]:
+                - generic [ref=e641]: 生物制药技术
+                - generic [ref=e642]: 生物催化和转化
+                - generic [ref=e643]: 蛋白质工程
+              - paragraph [ref=e644]: 已公开联系方式
+          - listitem [ref=e645]:
+            - link "何勇 浙江大学 求是特聘教授 教授 博士生导师 生物系统工程与食品科学学院 智慧农业 数字农业 农业物联网 农用航空 智能农业装备 已公开联系方式" [ref=e646] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-a4993ca8626d2712
+              - heading "何勇" [level=2] [ref=e647]
+              - generic [ref=e648]:
+                - generic [ref=e649]: 浙江大学
+                - generic [ref=e650]: 求是特聘教授
+                - generic [ref=e651]: 教授
+                - generic [ref=e652]: 博士生导师
+                - generic [ref=e653]: 生物系统工程与食品科学学院
+              - generic [ref=e654]:
+                - generic [ref=e655]: 智慧农业
+                - generic [ref=e656]: 数字农业
+                - generic [ref=e657]: 农业物联网
+                - generic [ref=e658]: 农用航空
+                - generic [ref=e659]: 智能农业装备
+              - paragraph [ref=e660]: 已公开联系方式
+          - listitem [ref=e661]:
+            - link "胡海岚 浙江大学 教授 研究员 博士生导师 医学院 正常情绪的神经编码机制 异常情绪（如抑郁症）的神经环路及分子机理 社会竞争的神经环路机制 已公开联系方式" [ref=e662] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-9fd72f5ae579c79b
+              - heading "胡海岚" [level=2] [ref=e663]
+              - generic [ref=e664]:
+                - generic [ref=e665]: 浙江大学
+                - generic [ref=e666]: 教授
+                - generic [ref=e667]: 研究员
+                - generic [ref=e668]: 博士生导师
+                - generic [ref=e669]: 医学院
+              - generic [ref=e670]:
+                - generic [ref=e671]: 正常情绪的神经编码机制
+                - generic [ref=e672]: 异常情绪（如抑郁症）的神经环路及分子机理
+                - generic [ref=e673]: 社会竞争的神经环路机制
+              - paragraph [ref=e674]: 已公开联系方式
+          - listitem [ref=e675]:
+            - link "黄飞鹤 浙江大学 求是特聘教授 教授 博士生导师 化学系 超分子化学 已公开联系方式" [ref=e676] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-3b87f19192c31d0c
+              - heading "黄飞鹤" [level=2] [ref=e677]
+              - generic [ref=e678]:
+                - generic [ref=e679]: 浙江大学
+                - generic [ref=e680]: 求是特聘教授
+                - generic [ref=e681]: 教授
+                - generic [ref=e682]: 博士生导师
+                - generic [ref=e683]: 化学系
+              - generic [ref=e684]: 超分子化学
+              - paragraph [ref=e686]: 已公开联系方式
+          - listitem [ref=e687]:
+            - link "柯越海 浙江大学 教授 博士生导师 医学院 分子医学 肺组织损伤与修复、跨脏器调控机制、AI赋能区域性代谢与信号修饰 已公开联系方式" [ref=e688] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-054f175291e8ad02
+              - heading "柯越海" [level=2] [ref=e689]
+              - generic [ref=e690]:
+                - generic [ref=e691]: 浙江大学
+                - generic [ref=e692]: 教授
+                - generic [ref=e693]: 博士生导师
+                - generic [ref=e694]: 医学院
+              - generic [ref=e695]:
+                - generic [ref=e696]: 分子医学
+                - generic [ref=e697]: 肺组织损伤与修复、跨脏器调控机制、AI赋能区域性代谢与信号修饰
+              - paragraph [ref=e698]: 已公开联系方式
+          - listitem [ref=e699]:
+            - link "匡翠方 浙江大学 教授 博士生导师 光电科学与工程学院 超分辨光学成像、超分辨光刻 已公开联系方式" [ref=e700] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-bfb0170e80b249a2
+              - heading "匡翠方" [level=2] [ref=e701]
+              - generic [ref=e702]:
+                - generic [ref=e703]: 浙江大学
+                - generic [ref=e704]: 教授
+                - generic [ref=e705]: 博士生导师
+                - generic [ref=e706]: 光电科学与工程学院
+              - generic [ref=e707]: 超分辨光学成像、超分辨光刻
+              - paragraph [ref=e709]: 已公开联系方式
+          - listitem [ref=e710]:
+            - link "李春光 浙江大学 教授 副教授 博士生导师 信息与电子工程学院 人工智能 具身智能 异常检测 金融大数据 已公开联系方式" [ref=e711] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-ba75ff60a5cd8c82
+              - heading "李春光" [level=2] [ref=e712]
+              - generic [ref=e713]:
+                - generic [ref=e714]: 浙江大学
+                - generic [ref=e715]: 教授
+                - generic [ref=e716]: 副教授
+                - generic [ref=e717]: 博士生导师
+                - generic [ref=e718]: 信息与电子工程学院
+              - generic [ref=e719]:
+                - generic [ref=e720]: 人工智能
+                - generic [ref=e721]: 具身智能
+                - generic [ref=e722]: 异常检测
+                - generic [ref=e723]: 金融大数据
+              - paragraph [ref=e724]: 已公开联系方式
+          - listitem [ref=e725]:
+            - link "李兰娟 浙江大学 中国工程院院士 教授 博士生导师 医学院附属第一医院 肝衰竭与人工肝 微生态 新发突发传染病 数字卫生，医疗大数据，人工智能 已公开联系方式" [ref=e726] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-b04e602410f9293b
+              - heading "李兰娟" [level=2] [ref=e727]
+              - generic [ref=e728]:
+                - generic [ref=e729]: 浙江大学
+                - generic [ref=e730]: 中国工程院院士
+                - generic [ref=e731]: 教授
+                - generic [ref=e732]: 博士生导师
+                - generic [ref=e733]: 医学院附属第一医院
+              - generic [ref=e734]:
+                - generic [ref=e735]: 肝衰竭与人工肝
+                - generic [ref=e736]: 微生态
+                - generic [ref=e737]: 新发突发传染病
+                - generic [ref=e738]: 数字卫生，医疗大数据，人工智能
+              - paragraph [ref=e739]: 已公开联系方式
+          - listitem [ref=e740]:
+            - link "李玺 浙江大学 求是特聘教授 教授 博士生导师 人工智能学院 人工智能、计算机视觉、机器学习、模式识别、数据挖掘 已公开联系方式" [ref=e741] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-7fa5c3972b312aff
+              - heading "李玺" [level=2] [ref=e742]
+              - generic [ref=e743]:
+                - generic [ref=e744]: 浙江大学
+                - generic [ref=e745]: 求是特聘教授
+                - generic [ref=e746]: 教授
+                - generic [ref=e747]: 博士生导师
+                - generic [ref=e748]: 人工智能学院
+              - generic [ref=e749]: 人工智能、计算机视觉、机器学习、模式识别、数据挖掘
+              - paragraph [ref=e751]: 已公开联系方式
+          - listitem [ref=e752]:
+            - link "刘东 浙江大学 教授 博士生导师 光电科学与工程学院 光学检测、激光雷达、机器视觉、深度学习 发表论文 邀请报告 研究生相关 本科生科研 已公开联系方式" [ref=e753] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-71ae850db0088477
+              - heading "刘东" [level=2] [ref=e754]
+              - generic [ref=e755]:
+                - generic [ref=e756]: 浙江大学
+                - generic [ref=e757]: 教授
+                - generic [ref=e758]: 博士生导师
+                - generic [ref=e759]: 光电科学与工程学院
+              - generic [ref=e760]:
+                - generic [ref=e761]: 光学检测、激光雷达、机器视觉、深度学习
+                - generic [ref=e762]: 发表论文
+                - generic [ref=e763]: 邀请报告
+                - generic [ref=e764]: 研究生相关
+                - generic [ref=e765]: 本科生科研
+              - paragraph [ref=e766]: 已公开联系方式
+          - listitem [ref=e767]:
+            - link "刘鹏 浙江大学 教授 博士生导师 信息与电子工程学院 计算机体系结构及微结构, 集成电路设计, 硬件安全 已公开联系方式" [ref=e768] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-ca28a7017bb9aefd
+              - heading "刘鹏" [level=2] [ref=e769]
+              - generic [ref=e770]:
+                - generic [ref=e771]: 浙江大学
+                - generic [ref=e772]: 教授
+                - generic [ref=e773]: 博士生导师
+                - generic [ref=e774]: 信息与电子工程学院
+              - generic [ref=e775]: 计算机体系结构及微结构, 集成电路设计, 硬件安全
+              - paragraph [ref=e777]: 已公开联系方式
+          - listitem [ref=e778]:
+            - link "刘旭 浙江大学 教授 博士生导师 光电科学与工程学院 光学薄膜与技术：多层光学干涉薄膜，meta器件 光电成像：光学超分辨显微，光谱成像，计算成像，光场成像 光电显示：光场三维显示，投影显示，AR、VR显示 已公开联系方式" [ref=e779] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-2fb857c219ee2d4b
+              - heading "刘旭" [level=2] [ref=e780]
+              - generic [ref=e781]:
+                - generic [ref=e782]: 浙江大学
+                - generic [ref=e783]: 教授
+                - generic [ref=e784]: 博士生导师
+                - generic [ref=e785]: 光电科学与工程学院
+              - generic [ref=e786]:
+                - generic [ref=e787]: 光学薄膜与技术：多层光学干涉薄膜，meta器件
+                - generic [ref=e788]: 光电成像：光学超分辨显微，光谱成像，计算成像，光场成像
+                - generic [ref=e789]: 光电显示：光场三维显示，投影显示，AR、VR显示
+              - paragraph [ref=e790]: 已公开联系方式
+          - listitem [ref=e791]:
+            - link "鲁林荣 浙江大学 求是特聘教授 教授 研究员 博士生导师 医学院 T细胞生物学 细胞信号传导 细胞免疫学 免疫调节 自身免疫病 肿瘤免疫 已公开联系方式" [ref=e792] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-564d355cf8f52a36
+              - heading "鲁林荣" [level=2] [ref=e793]
+              - generic [ref=e794]:
+                - generic [ref=e795]: 浙江大学
+                - generic [ref=e796]: 求是特聘教授
+                - generic [ref=e797]: 教授
+                - generic [ref=e798]: 研究员
+                - generic [ref=e799]: 博士生导师
+                - generic [ref=e800]: 医学院
+              - generic [ref=e801]: T细胞生物学 细胞信号传导 细胞免疫学 免疫调节 自身免疫病 肿瘤免疫
+              - paragraph [ref=e803]: 已公开联系方式
+          - listitem [ref=e804]:
+            - link "陆盈盈 浙江大学 教授 博士生导师 化学工程与生物工程学院 锂电池 电化学催化转化 水系电池 AI预测电池寿命 多价金属电池 已公开联系方式" [ref=e805] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-b2214635a9e6f92d
+              - heading "陆盈盈" [level=2] [ref=e806]
+              - generic [ref=e807]:
+                - generic [ref=e808]: 浙江大学
+                - generic [ref=e809]: 教授
+                - generic [ref=e810]: 博士生导师
+                - generic [ref=e811]: 化学工程与生物工程学院
+              - generic [ref=e812]:
+                - generic [ref=e813]: 锂电池
+                - generic [ref=e814]: 电化学催化转化
+                - generic [ref=e815]: 水系电池
+                - generic [ref=e816]: AI预测电池寿命
+                - generic [ref=e817]: 多价金属电池
+              - paragraph [ref=e818]: 已公开联系方式
+          - listitem [ref=e819]:
+            - link "陆展 浙江大学 求是特聘教授 教授 研究员 博士生导师 化学系 金属有机化学 不对称催化 有机与药物合成 已公开联系方式" [ref=e820] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-1bdb5b35b8666509
+              - heading "陆展" [level=2] [ref=e821]
+              - generic [ref=e822]:
+                - generic [ref=e823]: 浙江大学
+                - generic [ref=e824]: 求是特聘教授
+                - generic [ref=e825]: 教授
+                - generic [ref=e826]: 研究员
+                - generic [ref=e827]: 博士生导师
+                - generic [ref=e828]: 化学系
+              - generic [ref=e829]:
+                - generic [ref=e830]: 金属有机化学
+                - generic [ref=e831]: 不对称催化
+                - generic [ref=e832]: 有机与药物合成
+              - paragraph [ref=e833]: 已公开联系方式
+          - listitem [ref=e834]:
+            - link "欧阳宏伟 浙江大学 求是特聘教授 教授 博士生导师 医学院 干细胞与再生医学 运动医学 组织工程学 生物医用材料 已公开联系方式" [ref=e835] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-837483fd63556473
+              - heading "欧阳宏伟" [level=2] [ref=e836]
+              - generic [ref=e837]:
+                - generic [ref=e838]: 浙江大学
+                - generic [ref=e839]: 求是特聘教授
+                - generic [ref=e840]: 教授
+                - generic [ref=e841]: 博士生导师
+                - generic [ref=e842]: 医学院
+              - generic [ref=e843]:
+                - generic [ref=e844]: 干细胞与再生医学
+                - generic [ref=e845]: 运动医学
+                - generic [ref=e846]: 组织工程学
+                - generic [ref=e847]: 生物医用材料
+              - paragraph [ref=e848]: 已公开联系方式
+          - listitem [ref=e849]:
+            - link "沈建新 浙江大学 教授 博士生导师 电气工程学院 电机与驱动控制 新能源技术 已公开联系方式" [ref=e850] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-96634a7abad57709
+              - heading "沈建新" [level=2] [ref=e851]
+              - generic [ref=e852]:
+                - generic [ref=e853]: 浙江大学
+                - generic [ref=e854]: 教授
+                - generic [ref=e855]: 博士生导师
+                - generic [ref=e856]: 电气工程学院
+              - generic [ref=e857]:
+                - generic [ref=e858]: 电机与驱动控制
+                - generic [ref=e859]: 新能源技术
+              - paragraph [ref=e860]: 已公开联系方式
+          - listitem [ref=e861]:
+            - link "史炳锋 浙江大学 求是特聘教授 教授 研究员 博士生导师 化学系 碳氢键精准催化转化、不对称合成、天然产物及药物合成 已公开联系方式" [ref=e862] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-b5c11b6eace9cd32
+              - heading "史炳锋" [level=2] [ref=e863]
+              - generic [ref=e864]:
+                - generic [ref=e865]: 浙江大学
+                - generic [ref=e866]: 求是特聘教授
+                - generic [ref=e867]: 教授
+                - generic [ref=e868]: 研究员
+                - generic [ref=e869]: 博士生导师
+                - generic [ref=e870]: 化学系
+              - generic [ref=e871]: 碳氢键精准催化转化、不对称合成、天然产物及药物合成
+              - paragraph [ref=e873]: 已公开联系方式
+          - listitem [ref=e874]:
+            - link "苏彬 浙江大学 教授 研究员 博士生导师 化学系 界面电化学、电化学发光和谱学电化学联用 高灵敏和快速免疫检测方法、技术、便携式装置以及生医工交叉 脑神经电化学、化学脑机接口、基于可穿戴传感器的健康连续监测和运动饮食辅助治疗 已公开联系方式" [ref=e875] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-5a08aec3d97fc2a1
+              - heading "苏彬" [level=2] [ref=e876]
+              - generic [ref=e877]:
+                - generic [ref=e878]: 浙江大学
+                - generic [ref=e879]: 教授
+                - generic [ref=e880]: 研究员
+                - generic [ref=e881]: 博士生导师
+                - generic [ref=e882]: 化学系
+              - generic [ref=e883]:
+                - generic [ref=e884]: 界面电化学、电化学发光和谱学电化学联用
+                - generic [ref=e885]: 高灵敏和快速免疫检测方法、技术、便携式装置以及生医工交叉
+                - generic [ref=e886]: 脑神经电化学、化学脑机接口、基于可穿戴传感器的健康连续监测和运动饮食辅助治疗
+              - paragraph [ref=e887]: 已公开联系方式
+          - listitem [ref=e888]:
+            - link "王迪 浙江大学 求是特聘教授 教授 博士生导师 医学院 免疫代谢学 已公开联系方式" [ref=e889] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-10cc42044d5dfd49
+              - heading "王迪" [level=2] [ref=e890]
+              - generic [ref=e891]:
+                - generic [ref=e892]: 浙江大学
+                - generic [ref=e893]: 求是特聘教授
+                - generic [ref=e894]: 教授
+                - generic [ref=e895]: 博士生导师
+                - generic [ref=e896]: 医学院
+              - generic [ref=e897]: 免疫代谢学
+              - paragraph [ref=e899]: 已公开联系方式
+          - listitem [ref=e900]:
+            - link "王建安 浙江大学 教授 博士生导师 医学院附属第二医院 心脏瓣膜病介入治疗和系列器械研发、冠状动脉功能评价、心肌损伤和修复的重要机制揭示等处于国际领先地位 已公开联系方式" [ref=e901] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-a1c0b4766f5a2ed8
+              - heading "王建安" [level=2] [ref=e902]
+              - generic [ref=e903]:
+                - generic [ref=e904]: 浙江大学
+                - generic [ref=e905]: 教授
+                - generic [ref=e906]: 博士生导师
+                - generic [ref=e907]: 医学院附属第二医院
+              - generic [ref=e908]: 心脏瓣膜病介入治疗和系列器械研发、冠状动脉功能评价、心肌损伤和修复的重要机制揭示等处于国际领先地位
+              - paragraph [ref=e910]: 已公开联系方式
+          - listitem [ref=e911]:
+            - link "王勇 浙江大学 教授 博士生导师 材料科学与工程学院 环境电子显微学 催化材料 表面与界面 已公开联系方式" [ref=e912] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-8b78cb4ea239d74c
+              - heading "王勇" [level=2] [ref=e913]
+              - generic [ref=e914]:
+                - generic [ref=e915]: 浙江大学
+                - generic [ref=e916]: 教授
+                - generic [ref=e917]: 博士生导师
+                - generic [ref=e918]: 材料科学与工程学院
+              - generic [ref=e919]:
+                - generic [ref=e920]: 环境电子显微学
+                - generic [ref=e921]: 催化材料
+                - generic [ref=e922]: 表面与界面
+              - paragraph [ref=e923]: 已公开联系方式
+          - listitem [ref=e924]:
+            - link "王勇 浙江大学 求是特聘教授 教授 博士生导师 化学系 工业催化、纳米催化、能源催化、表界面催化机理 已公开联系方式" [ref=e925] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-93f2f4367ea8a1c2
+              - heading "王勇" [level=2] [ref=e926]
+              - generic [ref=e927]:
+                - generic [ref=e928]: 浙江大学
+                - generic [ref=e929]: 求是特聘教授
+                - generic [ref=e930]: 教授
+                - generic [ref=e931]: 博士生导师
+                - generic [ref=e932]: 化学系
+              - generic [ref=e933]: 工业催化、纳米催化、能源催化、表界面催化机理
+              - paragraph [ref=e935]: 已公开联系方式
+          - listitem [ref=e936]:
+            - link "吴飞 浙江大学 求是特聘教授 教授 博士生导师 人工智能学院 人工智能 多媒体分析与检索 跨媒体计算 已公开联系方式" [ref=e937] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-39f0c50ea5caaaf3
+              - heading "吴飞" [level=2] [ref=e938]
+              - generic [ref=e939]:
+                - generic [ref=e940]: 浙江大学
+                - generic [ref=e941]: 求是特聘教授
+                - generic [ref=e942]: 教授
+                - generic [ref=e943]: 博士生导师
+                - generic [ref=e944]: 人工智能学院
+              - generic [ref=e945]:
+                - generic [ref=e946]: 人工智能
+                - generic [ref=e947]: 多媒体分析与检索
+                - generic [ref=e948]: 跨媒体计算
+              - paragraph [ref=e949]: 已公开联系方式
+          - listitem [ref=e950]:
+            - link "吴健 浙江大学 求是特聘教授 教授 博士生导师 计算机科学与技术学院 医学人工智能 已公开联系方式" [ref=e951] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-00d64af900017679
+              - heading "吴健" [level=2] [ref=e952]
+              - generic [ref=e953]:
+                - generic [ref=e954]: 浙江大学
+                - generic [ref=e955]: 求是特聘教授
+                - generic [ref=e956]: 教授
+                - generic [ref=e957]: 博士生导师
+                - generic [ref=e958]: 计算机科学与技术学院
+              - generic [ref=e959]: 医学人工智能
+              - paragraph [ref=e961]: 已公开联系方式
+          - listitem [ref=e962]:
+            - link "徐杨 浙江大学 求是特聘教授 教授 博士生导师 集成电路学院 His current research interests are focused on emerging smart sensors and imagers for the Internet-of-Everything/Intelligence (IoE/IoI) and Ubiquitous Electronics. He has published more than 120 SCI journal papers including Nature Electronics, Nature Nanotechnology, Nature Photonics, Chem. Rev., Nature Comm, Adv. Mater.，Phys. Rep., Chem. Soc. Rev., Nano Lett., ACS Nano, Phys. Rev. Lett. and IEDM, etc. He holds 30 granted patents and gave more than 50 talks in international conferences. He is an IEEE distinguished lecturer, Fellow of the Institute of Physics (FInstP), Fellow of Royal Society of Chemistry (FRSC), Fellow of Institute of Engineering and Technology (FIET), OSA/Optica Fellow, and Associate Editor of IEEE TED and IEEE Nanotechnology Magazine, and TPC committee members of some IEEE conferences. 已公开联系方式" [ref=e963] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-1d424479aa5cb0fd
+              - heading "徐杨" [level=2] [ref=e964]
+              - generic [ref=e965]:
+                - generic [ref=e966]: 浙江大学
+                - generic [ref=e967]: 求是特聘教授
+                - generic [ref=e968]: 教授
+                - generic [ref=e969]: 博士生导师
+                - generic [ref=e970]: 集成电路学院
+              - generic [ref=e971]: His current research interests are focused on emerging smart sensors and imagers for the Internet-of-Everything/Intelligence (IoE/IoI) and Ubiquitous Electronics. He has published more than 120 SCI journal papers including Nature Electronics, Nature Nanotechnology, Nature Photonics, Chem. Rev., Nature Comm, Adv. Mater.，Phys. Rep., Chem. Soc. Rev., Nano Lett., ACS Nano, Phys. Rev. Lett. and IEDM, etc. He holds 30 granted patents and gave more than 50 talks in international conferences. He is an IEEE distinguished lecturer, Fellow of the Institute of Physics (FInstP), Fellow of Royal Society of Chemistry (FRSC), Fellow of Institute of Engineering and Technology (FIET), OSA/Optica Fellow, and Associate Editor of IEEE TED and IEEE Nanotechnology Magazine, and TPC committee members of some IEEE conferences.
+              - paragraph [ref=e973]: 已公开联系方式
+          - listitem [ref=e974]:
+            - link "杨强 浙江大学 教授 博士生导师 电气工程学院 复杂电力能源系统规划与运行调控 新能源电力基础设施智能化运维 电力关键基础设施网络空间安全 电力能源人工智能理论与应用 已公开联系方式" [ref=e975] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-f1df945a4293d407
+              - heading "杨强" [level=2] [ref=e976]
+              - generic [ref=e977]:
+                - generic [ref=e978]: 浙江大学
+                - generic [ref=e979]: 教授
+                - generic [ref=e980]: 博士生导师
+                - generic [ref=e981]: 电气工程学院
+              - generic [ref=e982]:
+                - generic [ref=e983]: 复杂电力能源系统规划与运行调控
+                - generic [ref=e984]: 新能源电力基础设施智能化运维
+                - generic [ref=e985]: 电力关键基础设施网络空间安全
+                - generic [ref=e986]: 电力能源人工智能理论与应用
+              - paragraph [ref=e987]: 已公开联系方式
+          - listitem [ref=e988]:
+            - link "虞露 浙江大学 求是特聘教授 教授 博士生导师 信息与电子工程学院 视觉媒体智能编码 视频与点云智能应用 视觉感知与体验质量评价 已公开联系方式" [ref=e989] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-e3be98d1c771c191
+              - heading "虞露" [level=2] [ref=e990]
+              - generic [ref=e991]:
+                - generic [ref=e992]: 浙江大学
+                - generic [ref=e993]: 求是特聘教授
+                - generic [ref=e994]: 教授
+                - generic [ref=e995]: 博士生导师
+                - generic [ref=e996]: 信息与电子工程学院
+              - generic [ref=e997]:
+                - generic [ref=e998]: 视觉媒体智能编码
+                - generic [ref=e999]: 视频与点云智能应用
+                - generic [ref=e1000]: 视觉感知与体验质量评价
+              - paragraph [ref=e1001]: 已公开联系方式
+          - listitem [ref=e1002]:
+            - link "张朝阳 浙江大学 求是特聘教授 教授 博士生导师 信息与电子工程学院 新一代无线通信关键技术 无线人工智能与网络智能 智能感知通信计算一体化 后香农信息论与新型编码 已公开联系方式" [ref=e1003] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-d7a4192006132208
+              - heading "张朝阳" [level=2] [ref=e1004]
+              - generic [ref=e1005]:
+                - generic [ref=e1006]: 浙江大学
+                - generic [ref=e1007]: 求是特聘教授
+                - generic [ref=e1008]: 教授
+                - generic [ref=e1009]: 博士生导师
+                - generic [ref=e1010]: 信息与电子工程学院
+              - generic [ref=e1011]:
+                - generic [ref=e1012]: 新一代无线通信关键技术
+                - generic [ref=e1013]: 无线人工智能与网络智能
+                - generic [ref=e1014]: 智能感知通信计算一体化
+                - generic [ref=e1015]: 后香农信息论与新型编码
+              - paragraph [ref=e1016]: 已公开联系方式
+          - listitem [ref=e1017]:
+            - link "张光新 浙江大学 教授 副教授 博士生导师 控制科学与工程学院 检测技术与自动化装置 已公开联系方式" [ref=e1018] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-3d4967965057662f
+              - heading "张光新" [level=2] [ref=e1019]
+              - generic [ref=e1020]:
+                - generic [ref=e1021]: 浙江大学
+                - generic [ref=e1022]: 教授
+                - generic [ref=e1023]: 副教授
+                - generic [ref=e1024]: 博士生导师
+                - generic [ref=e1025]: 控制科学与工程学院
+              - generic [ref=e1026]: 检测技术与自动化装置
+              - paragraph [ref=e1028]: 已公开联系方式
+          - listitem [ref=e1029]:
+            - link "张宏纲 浙江大学 教授 博士生导师 信息与电子工程学院 认知通信网络、Internet of Intelligence (IoI) 智联网、人工智能、智能计算、语义通信、UWB超宽带通信 已公开联系方式" [ref=e1030] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-682f9763b8daed82
+              - heading "张宏纲" [level=2] [ref=e1031]
+              - generic [ref=e1032]:
+                - generic [ref=e1033]: 浙江大学
+                - generic [ref=e1034]: 教授
+                - generic [ref=e1035]: 博士生导师
+                - generic [ref=e1036]: 信息与电子工程学院
+              - generic [ref=e1037]: 认知通信网络、Internet of Intelligence (IoI) 智联网、人工智能、智能计算、语义通信、UWB超宽带通信
+              - paragraph [ref=e1039]: 已公开联系方式
+          - listitem [ref=e1040]:
+            - link "张绍志 浙江大学 教授 博士生导师 能源工程学院 制冷空调系统自动化 生物材料的低温保存和冻干保存 制冷空调系统节能 制冷用高效换交换器 已公开联系方式" [ref=e1041] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-39bd7e96bc394d00
+              - heading "张绍志" [level=2] [ref=e1042]
+              - generic [ref=e1043]:
+                - generic [ref=e1044]: 浙江大学
+                - generic [ref=e1045]: 教授
+                - generic [ref=e1046]: 博士生导师
+                - generic [ref=e1047]: 能源工程学院
+              - generic [ref=e1048]:
+                - generic [ref=e1049]: 制冷空调系统自动化
+                - generic [ref=e1050]: 生物材料的低温保存和冻干保存
+                - generic [ref=e1051]: 制冷空调系统节能
+                - generic [ref=e1052]: 制冷用高效换交换器
+              - paragraph [ref=e1053]: 已公开联系方式
+          - listitem [ref=e1054]:
+            - link "赵春晖 浙江大学 求是特聘教授 教授 博士生导师 控制科学与工程学院 机器学习、大模型等人工智能方法研究及其在不同领域的应用，包括智慧能源、智能制造与智慧医疗。 已公开联系方式" [ref=e1055] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-d9ad2a7598b15558
+              - heading "赵春晖" [level=2] [ref=e1056]
+              - generic [ref=e1057]:
+                - generic [ref=e1058]: 浙江大学
+                - generic [ref=e1059]: 求是特聘教授
+                - generic [ref=e1060]: 教授
+                - generic [ref=e1061]: 博士生导师
+                - generic [ref=e1062]: 控制科学与工程学院
+              - generic [ref=e1063]: 机器学习、大模型等人工智能方法研究及其在不同领域的应用，包括智慧能源、智能制造与智慧医疗。
+              - paragraph [ref=e1065]: 已公开联系方式
+          - listitem [ref=e1066]:
+            - link "赵洲 浙江大学 教授 博士生导师 人工智能学院 计算机科学 已公开联系方式" [ref=e1067] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-335f82f03cba30bd
+              - heading "赵洲" [level=2] [ref=e1068]
+              - generic [ref=e1069]:
+                - generic [ref=e1070]: 浙江大学
+                - generic [ref=e1071]: 教授
+                - generic [ref=e1072]: 博士生导师
+                - generic [ref=e1073]: 人工智能学院
+              - generic [ref=e1074]: 计算机科学
+              - paragraph [ref=e1076]: 已公开联系方式
+          - listitem [ref=e1077]:
+            - link "郑强 浙江大学 求是特聘教授 教授 博士生导师 高分子科学与工程学系 高分子流变学 多组分聚合物材料结构与性能 高分子复合材料 已公开联系方式" [ref=e1078] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-ba39b0e8f1c24576
+              - heading "郑强" [level=2] [ref=e1079]
+              - generic [ref=e1080]:
+                - generic [ref=e1081]: 浙江大学
+                - generic [ref=e1082]: 求是特聘教授
+                - generic [ref=e1083]: 教授
+                - generic [ref=e1084]: 博士生导师
+                - generic [ref=e1085]: 高分子科学与工程学系
+              - generic [ref=e1086]:
+                - generic [ref=e1087]: 高分子流变学
+                - generic [ref=e1088]: 多组分聚合物材料结构与性能
+                - generic [ref=e1089]: 高分子复合材料
+              - paragraph [ref=e1090]: 已公开联系方式
+          - listitem [ref=e1091]:
+            - link "郑绍建 浙江大学 教授 博士生导师 生命科学学院 植物逆境生理 植物营养 已公开联系方式" [ref=e1092] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-32a69f5148ecfd51
+              - heading "郑绍建" [level=2] [ref=e1093]
+              - generic [ref=e1094]:
+                - generic [ref=e1095]: 浙江大学
+                - generic [ref=e1096]: 教授
+                - generic [ref=e1097]: 博士生导师
+                - generic [ref=e1098]: 生命科学学院
+              - generic [ref=e1099]:
+                - generic [ref=e1100]: 植物逆境生理
+                - generic [ref=e1101]: 植物营养
+              - paragraph [ref=e1102]: 已公开联系方式
+          - listitem [ref=e1103]:
+            - link "周昆 浙江大学 教授 博士生导师 计算机科学与技术学院 计算机图形学、计算机视觉、人机交互、虚拟现实 已公开联系方式" [ref=e1104] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-13bdc80166c45b62
+              - heading "周昆" [level=2] [ref=e1105]
+              - generic [ref=e1106]:
+                - generic [ref=e1107]: 浙江大学
+                - generic [ref=e1108]: 教授
+                - generic [ref=e1109]: 博士生导师
+                - generic [ref=e1110]: 计算机科学与技术学院
+              - generic [ref=e1111]: 计算机图形学、计算机视觉、人机交互、虚拟现实
+              - paragraph [ref=e1113]: 已公开联系方式
+          - listitem [ref=e1114]:
+            - link "庄越挺 浙江大学 求是特聘教授 教授 博士生导师 人工智能学院 人工智能理论、跨媒体智能、大数据智能、多媒体信息分析与检索、知识图谱、数字图书馆 已公开联系方式" [ref=e1115] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-d6be75f4e47bf32d
+              - heading "庄越挺" [level=2] [ref=e1116]
+              - generic [ref=e1117]:
+                - generic [ref=e1118]: 浙江大学
+                - generic [ref=e1119]: 求是特聘教授
+                - generic [ref=e1120]: 教授
+                - generic [ref=e1121]: 博士生导师
+                - generic [ref=e1122]: 人工智能学院
+              - generic [ref=e1123]: 人工智能理论、跨媒体智能、大数据智能、多媒体信息分析与检索、知识图谱、数字图书馆
+              - paragraph [ref=e1125]: 已公开联系方式
+          - listitem [ref=e1126]:
+            - link "SAILING HE 浙江大学 教授 博士生导师 光电科学与工程学院 生物光子及医工信交叉 微纳光子学 光传感与通讯 应用电磁波 智能感知 已公开联系方式" [ref=e1127] [cursor=pointer]:
+              - /url: talent-profile.html?id=teacher-zju-2b88c1ec089f3aed
+              - heading "SAILING HE" [level=2] [ref=e1128]
+              - generic [ref=e1129]:
+                - generic [ref=e1130]: 浙江大学
+                - generic [ref=e1131]: 教授
+                - generic [ref=e1132]: 博士生导师
+                - generic [ref=e1133]: 光电科学与工程学院
+              - generic [ref=e1134]:
+                - generic [ref=e1135]: 生物光子及医工信交叉
+                - generic [ref=e1136]: 微纳光子学
+                - generic [ref=e1137]: 光传感与通讯
+                - generic [ref=e1138]: 应用电磁波
+                - generic [ref=e1139]: 智能感知
+              - paragraph [ref=e1140]: 已公开联系方式
+  - navigation "主导航" [ref=e1141]:
+    - link "首页" [ref=e1142] [cursor=pointer]:
+      - /url: ../index.html
+    - link "供需市场" [ref=e1147] [cursor=pointer]:
+      - /url: ../pages/market.html
+    - link "AI智能体" [ref=e1154] [cursor=pointer]:
+      - /url: ../pages/agent.html
+    - link "我的" [ref=e1160] [cursor=pointer]:
+      - /url: ../pages/mine.html

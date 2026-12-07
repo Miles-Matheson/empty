@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>供需广场测试 - 科创智链</title>
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script>
+    // 测试需求数据
+    console.log('=== 需求数据测试 ===');
+    console.log('总需求数:', window.KZ_DATA.demands.length);
+
+    // 按类型统计
+    const typeCount = {};
+    window.KZ_DATA.demands.forEach(d => {
+      const type = d.demandType || '未分类';
+      typeCount[type] = (typeCount[type] || 0) + 1;
+    });
+
+    console.log('需求类型统计:');
+    Object.keys(typeCount).sort().forEach(type => {
+      console.log(`  ${type}: ${typeCount[type]}条`);
+    });
+
+    // 检查新增需求的完整性
+    console.log('\n=== 新增需求完整性检查 ===');
+    const newDemands = window.KZ_DATA.demands.filter(d =>
+      ['招聘', '产学研', '政策咨询'].includes(d.demandType)
+    );
+
+    newDemands.forEach(d => {
+      console.log(`\n${d.title}`);
+      console.log(`  类型: ${d.demandType}`);
+      console.log(`  公司: ${d.company}`);
+      console.log(`  预算: ${d.budget}`);
+      console.log(`  是否有requirements: ${!!d.requirements}`);
+      console.log(`  是否有benefits: ${!!d.benefits}`);
+    });
+
+    // 渲染页面
+    if (window.KZUI) {
+      window.KZUI.render();
+    }
+  </script>
+</body>
+</html>

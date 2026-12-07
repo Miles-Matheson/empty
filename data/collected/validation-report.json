@@ -1,0 +1,22 @@
+{
+  "validatedAt": "2026-08-06T14:17:36.808Z",
+  "valid": true,
+  "checks": {
+    "sourceHashRoundTrips": 321,
+    "uniqueEntityIds": 321,
+    "completeWebProfiles": 102,
+    "capturedWebSections": 550,
+    "browserTeachers": 102,
+    "browserAchievements": 219,
+    "validatedMediaFiles": 40,
+    "linkedAchievements": 44,
+    "achievementsWithoutSourceUrl": 175,
+    "validatedAchievementSnapshots": 44,
+    "availableAchievementSnapshots": 0,
+    "restrictedAchievementSnapshots": 44,
+    "unavailableAchievementSnapshots": 0,
+    "browserLinkedAchievements": 44
+  },
+  "errors": [],
+  "warnings": []
+}

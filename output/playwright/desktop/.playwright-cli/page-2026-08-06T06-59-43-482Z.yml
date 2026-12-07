@@ -1,0 +1,113 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - generic "科创智链AI" [ref=f3e4]:
+      - link "返回人才雷达" [ref=f3e5] [cursor=pointer]:
+        - /url: ./talent-radar.html
+        - text: ←
+      - generic [ref=f3e6]: KZ
+    - generic [ref=f3e8]:
+      - generic [ref=f3e9]: 教师研究档案
+      - generic [ref=f3e10]: 真实采集数据
+  - main [ref=f3e12]:
+    - region [ref=f3e13]:
+      - generic [ref=f3e14]: 陈
+      - generic [ref=f3e16]:
+        - paragraph [ref=f3e17]: RESEARCH PROFILE / 982F8F
+        - heading "陈红胜" [level=1] [ref=f3e18]
+        - paragraph [ref=f3e19]:
+          - generic [ref=f3e20]: 浙江大学
+          - generic [ref=f3e21]: 信息与电子工程学院
+          - generic [ref=f3e22]: 教授
+          - generic [ref=f3e23]: 博士生导师
+        - paragraph [ref=f3e24]: 主页职务院长 · 浙江大学信息与电子工程学院院长
+        - generic [ref=f3e25]: 博士
+      - generic "当前档案重点" [ref=f3e27]:
+        - generic [ref=f3e29]: 代表论文
+        - generic [ref=f3e30]: 3 TYPES / VERIFIED
+    - generic [ref=f3e31]:
+      - complementary [ref=f3e32]:
+        - generic [ref=f3e33]:
+          - heading "成果索引" [level=2] [ref=f3e34]
+          - tablist "成果栏目" [ref=f3e35]:
+            - tab "代表论文 PUB" [ref=f3e36] [cursor=pointer]:
+              - generic [ref=f3e37]: 代表论文
+              - generic [ref=f3e38]: PUB
+            - tab "奖励荣誉 AWD" [active] [selected] [ref=f3e39] [cursor=pointer]:
+              - generic [ref=f3e40]: 奖励荣誉
+              - generic [ref=f3e41]: AWD
+            - tab "教学课程 TEA" [ref=f3e42] [cursor=pointer]:
+              - generic [ref=f3e43]: 教学课程
+              - generic [ref=f3e44]: TEA
+        - generic [ref=f3e45]:
+          - heading "任职信息" [level=2] [ref=f3e46]
+          - list [ref=f3e47]:
+            - listitem [ref=f3e48]: 院长
+            - listitem [ref=f3e49]: 浙江大学信息与电子工程学院院长
+            - listitem [ref=f3e50]: 中国超材料学会副理事长
+        - generic [ref=f3e51]:
+          - heading "研究方向" [level=2] [ref=f3e52]
+          - generic [ref=f3e53]: 电磁波理论及应用，新型人工电磁介质，电磁波隐身，深度学习与智能电磁调控
+        - generic [ref=f3e55]:
+          - heading "来源与联系" [level=2] [ref=f3e56]
+          - generic [ref=f3e57]:
+            - generic [ref=f3e58]:
+              - term [ref=f3e59]: 邮箱
+              - definition [ref=f3e60]: hansomchen@zju.edu.cn
+            - generic [ref=f3e61]:
+              - term [ref=f3e62]: 地址
+              - definition [ref=f3e63]: 玉泉校区行政楼
+          - link "查看官方主页" [ref=f3e64] [cursor=pointer]:
+            - /url: https://person.zju.edu.cn/chenhongsheng
+            - text: 查看官方主页
+            - generic [ref=f3e65]: ↗
+      - generic [ref=f3e66]:
+        - region [ref=f3e67]:
+          - generic [ref=f3e69]:
+            - heading "人物概览" [level=2] [ref=f3e70]
+            - paragraph [ref=f3e71]: 来源栏目 · 个人简介
+          - generic [ref=f3e72]:
+            - paragraph [ref=f3e73]: 陈红胜，浙江大学求是特聘教授，国家杰出青年基金获得者，教育部长江特聘教授，IEEE Fellow，AAIA Fellow，国际电磁科学院EMA Fellow, 中国光学工程学会会士。现任浙江大学信息与电子工程学院院长，中国超材料学会副理事长，中国光学工程学会常务理事。获教育部自然科学一等奖、浙江省自然科学一等奖、中国光学工程学会一等奖、中国发明协会创新奖一等奖、浙江省教学成果一等奖、浙江省研究生教育学会一等奖、教育部霍英东青年教师奖等奖项。长期从事新型人工电磁结构、电磁波隐身、拓扑电磁学、电子辐射机理、深度学习与智能电磁波调控等研究。发表Nature、Nature Physics、Nature Photonics、Nature Materials、Nature Nanotechnology、Physical Review Letters等学术论文400余篇，引用25000余次，提出的三维拓扑人工电磁结构、异向介质逆契伦科夫辐射、新型电磁波隐身调控的论文被Nature、Science、Nature Photonics、Physics、MIT Technology Review、Physorg、Scientific American、Photonics Spectra、New Scientist等一百余家科技媒体广泛报道。研究工作入选中国《科学发展报告》具有代表性15项研究成果、中国光学领域十大社会影响力事件、中国光学十大新闻等。担任SCI期刊Progress in Electromagnetics Research执行主编、Journal of Optics专题主编、Nanomaterials、Scientific Reports、Electromagnetic Science、PhtoniX等期刊编委。担任国际电磁学研究进展会议等多个会议的大会主席。在国内外学术会议上做大会/主旨/特邀报告100余次。
+            - button "展开概览" [ref=f3e74] [cursor=pointer]
+        - region [ref=f3e75]:
+          - generic [ref=f3e77]:
+            - generic [ref=f3e78]:
+              - heading "研究与教学成果" [level=2] [ref=f3e79]
+              - paragraph [ref=f3e80]: 浙江大学官方教师主页栏目
+            - generic [ref=f3e81]: 3 个有效类别
+          - tabpanel "奖励荣誉 AWD" [ref=f3e97]:
+            - generic [ref=f3e98]:
+              - generic [ref=f3e99]: AWD
+              - generic [ref=f3e100]:
+                - heading "奖励荣誉" [level=2] [ref=f3e101]
+                - paragraph [ref=f3e102]: 原始栏目 · 奖励荣誉
+            - generic [ref=f3e103]:
+              - heading "奖励荣誉" [level=3] [ref=f3e104]
+              - generic [ref=f3e105]:
+                - paragraph [ref=f3e106]: 2022 浙江省自然科学一等奖
+                - paragraph [ref=f3e107]: 2022 浙江省研究生教育学会一等奖
+                - paragraph [ref=f3e108]: 2021 IEEE Fellow
+                - paragraph [ref=f3e109]: 2020 教育部自然科学一等奖
+                - paragraph [ref=f3e110]: 2019 中国光学十大进展
+                - paragraph [ref=f3e111]: 2016 国家自然科学杰出青年基金
+                - paragraph [ref=f3e112]:
+                  - generic [ref=f3e113]: 2016 霍英东青年教师奖
+                - paragraph [ref=f3e114]:
+                  - generic [ref=f3e115]: 2014 教育部长江特聘教授
+                - paragraph [ref=f3e116]:
+                  - generic [ref=f3e117]: 2014 第三届菠萝科学奖物理奖
+                - paragraph [ref=f3e118]: 2013 国家自然科学优秀青年基金
+                - paragraph [ref=f3e119]:
+                  - generic [ref=f3e120]: 2013 浙江省青年科技奖
+                - paragraph [ref=f3e121]: 2012 国家首批万人计划青年拔尖人才
+                - paragraph [ref=f3e122]: 2012 教育部新世纪优秀人才
+                - paragraph [ref=f3e123]: 2012 浙江大学研究生五好导学团队提名奖
+                - paragraph [ref=f3e124]: 2012 浙江大学年度十大学术进展
+                - paragraph [ref=f3e125]: 2011 浙江大学十一五科技创新十佳新秀
+                - paragraph [ref=f3e126]: 2011 浙江大学信息学部青年教师一等奖
+                - paragraph [ref=f3e127]: 2009 浙江省优秀教学成果一等奖
+                - paragraph [ref=f3e128]: 2009 浙江大学优秀教学成果一等奖
+                - paragraph [ref=f3e129]: 2009 浙江大学十佳青年岗位能手
+                - paragraph [ref=f3e130]: 2008 浙江省杰出青年基金
+                - paragraph [ref=f3e131]: 2008 全国百篇优秀博士学位论文
+                - paragraph [ref=f3e132]
+                - paragraph [ref=f3e133]

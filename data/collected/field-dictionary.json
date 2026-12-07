@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-08-07T05:49:13.637Z",
+  "missingValuePolicy": "Missing source fields are null; arrays are empty only when the source explicitly yields no values.",
+  "identityPolicy": "Stable IDs derive from entity type, collection university, and source path; natural IDs never trigger merges.",
+  "entities": {
+    "TeacherRecord": {
+      "description": "A teacher assembled from lossless Markdown history and the latest official profile snapshot.",
+      "fields": {
+        "id": {
+          "type": "string",
+          "nullable": false,
+          "description": "Stable unique teacher ID."
+        },
+        "entityType": {
+          "type": "literal:teacher",
+          "nullable": false,
+          "description": "Entity discriminator."
+        },
+        "collectionUniversity": {
+          "type": "enum",
+          "nullable": false,
+          "description": "University owning the collection source, not an inferred affiliation."
+        },
+        "name": {
+          "type": "string",
+          "nullable": false,
+          "description": "Teacher name from the source filename."
+        },
+        "aliases": {
+          "type": "string[]",
+          "nullable": false,
+          "description": "Distinct source aliases.",
+          "items": "string"
+        },
+        "degrees": {
+          "type": "string[]",
+          "nullable": false,
+          "description": "Degrees explicitly present in source text.",
+          "items": "string"
+        },
+        "titles": {
+          "type": "string[]",
+          "nullable": false,
+          "description": "Professional and supervisor titles explicitly present in source text.",
+          "items": "string"
+        },
+        "roles": {
+          "type": "string[]",
+          "nullable": false,
+          "description": "Explicit administrative or academic roles.",
+          "items": "string"
+        },
+        "affiliations": {
+          "type": "string[]",
+          "nullable": false,
+          "description": "Explicit colleges, departments, institutes, or units.",
+          "items": "string"
+        },
+        "contacts": {
+          "type": "object",
+          "nullable": false,
+          "description": "Public emails, phones, addresses, and website links."
+        },
+        "researchDirections": {
+          "type": "string[]",
+          "nullable": false,
+          "description": "Research directions explicitly present in source text.",
+          "items": "string"
+        },
+        "legacySections": {
+          "type": "LegacyTeacherSection[]",
+          "nullable": false,
+          "description": "Sections preserved from the original Markdown."
+        },
+        "homepageOverview": {
+          "type": "HomepageOverview",
+          "nullable": true,
+          "description": "Current identity, contact, affiliation, research, link, update, and visit facts shown outside profile sections."
+        },
+        "sections": {
+          "type": "TeacherSection[]",
+          "nullable": false,
+          "description": "All current official profile sections."
+        },
+        "sourceUrls": {
+          "type": "string[]",
+          "nullable": false,
+          "description": "Links found in the historical source; external links are not crawled.",
+          "items": "URL"
+        },
+        "media": {
+          "type": "MediaReference[]",
+          "nullable": false,
+          "description": "Fuzhou University media only; Zhejiang University is always empty."
+        },
+        "attachments": {
+          "type": "MediaReference[]",
+          "nullable": false,
+          "description": "Allowed Fuzhou University attachments."
+        },
+        "currentFacts": {
+          "type": "object",
+          "nullable": true,
+          "description": "Facts deterministically extracted from the current official snapshot."
+        },
+        "derived": {
+          "type": "DerivedTag[]",
+          "nullable": false,
+          "description": "Deterministic tags with ruleId and source evidence; no subjective scores."
+        },
+        "provenance": {
+          "type": "object",
+          "nullable": false,
+          "description": "Historical source path and SHA-256."
+        },
+        "webSnapshot": {
+          "type": "object",
+          "nullable": true,
+          "description": "Official snapshot status, counts, timestamp, and relative path."
+        },
+        "sourceRecordId": {
+          "type": "string",
+          "nullable": false,
+          "description": "Foreign key to the lossless raw source record."
+        }
+      }
+    },
+    "TeacherSection": {
+      "description": "One official profile column or static section with audit and browser-safe representations.",
+      "fields": {
+        "id": {
+          "type": "string",
+          "nullable": false,
+          "description": "Original column ID or deterministic static/article ID."
+        },
+        "sourceTitle": {
+          "type": "string",
+          "nullable": false,
+          "description": "Original section title."
+        },
+        "category": {
+          "type": "enum",
+          "nullable": false,
+          "description": "Deterministic normalized category; unknown titles map to other."
+        },
+        "rawHtml": {
+          "type": "string",
+          "nullable": false,
+          "description": "Unmodified section HTML kept only in canonical audit JSON."
+        },
+        "rawHtmlSha256": {
+          "type": "sha256",
+          "nullable": false,
+          "description": "SHA-256 of rawHtml UTF-8 bytes."
+        },
+        "snapshotRef": {
+          "type": "object",
+          "nullable": false,
+          "description": "Relative snapshot path, JSON pointer, and section hash."
+        },
+        "safeHtml": {
+          "type": "string",
+          "nullable": false,
+          "description": "Sanitized HTML allowed in the browser bundle."
+        },
+        "contentText": {
+          "type": "string",
+          "nullable": false,
+          "description": "Complete plain-text projection."
+        },
+        "links": {
+          "type": "URL[]",
+          "nullable": false,
+          "description": "Resolved links found in the section; not recursively crawled."
+        },
+        "sourceUrl": {
+          "type": "URL",
+          "nullable": false,
+          "description": "Official page or API URL."
+        },
+        "fetchedAt": {
+          "type": "ISO-8601",
+          "nullable": false,
+          "description": "Time the containing homepage or API response was fetched."
+        },
+        "modifiedAt": {
+          "type": "string",
+          "nullable": true,
+          "description": "Official API modification time when supplied."
+        },
+        "apiMetadata": {
+          "type": "object",
+          "nullable": true,
+          "description": "Official API record metadata when supplied."
+        }
+      }
+    },
+    "HomepageOverview": {
+      "description": "The non-section summary shown on a Zhejiang University teacher homepage.",
+      "fields": {
+        "rawHtml": {
+          "type": "string",
+          "nullable": false,
+          "description": "Selected overview HTML after navigation, QR codes, scripts, and decorative noise are removed; kept only in canonical audit JSON."
+        },
+        "rawHtmlSha256": {
+          "type": "sha256",
+          "nullable": false,
+          "description": "SHA-256 of rawHtml UTF-8 bytes."
+        },
+        "snapshotRef": {
+          "type": "object",
+          "nullable": false,
+          "description": "Relative snapshot path, JSON pointer, and overview hash."
+        },
+        "safeHtml": {
+          "type": "string",
+          "nullable": false,
+          "description": "Sanitized overview HTML allowed in the browser bundle."
+        },
+        "contentText": {
+          "type": "string",
+          "nullable": false,
+          "description": "Complete plain-text projection of the overview."
+        },
+        "fields": {
+          "type": "object",
+          "nullable": false,
+          "description": "Stable name, degrees, titles, affiliations, roles, phones, emails, addresses, researchDirections, updatedAt, and visitCount fields."
+        },
+        "links": {
+          "type": "URL[]",
+          "nullable": false,
+          "description": "Resolved related links shown in the overview; not recursively crawled."
+        },
+        "sourceUrl": {
+          "type": "URL",
+          "nullable": false,
+          "description": "Official teacher homepage URL."
+        },
+        "fetchedAt": {
+          "type": "ISO-8601",
+          "nullable": false,
+          "description": "Time the containing homepage was fetched."
+        }
+      }
+    },
+    "AchievementRecord": {
+      "description": "A technology achievement parsed from one lossless source Markdown without natural-key merging.",
+      "fields": {
+        "id": {
+          "type": "string",
+          "nullable": false,
+          "description": "Stable unique achievement ID."
+        },
+        "entityType": {
+          "type": "literal:achievement",
+          "nullable": false,
+          "description": "Entity discriminator."
+        },
+        "collectionUniversity": {
+          "type": "enum",
+          "nullable": false,
+          "description": "Collection ownership, separate from completion and collaboration units."
+        },
+        "title": {
+          "type": "string",
+          "nullable": false,
+          "description": "Achievement title."
+        },
+        "sourceUrls": {
+          "type": "URL[]",
+          "nullable": false,
+          "description": "Exact official Tech110 detail URL only when it is the first non-empty Markdown line; otherwise empty.",
+          "items": "URL"
+        },
+        "fields": {
+          "type": "object",
+          "nullable": false,
+          "description": "Completion units, achievers, authority, type, year, dates, evaluation, registration ID, level, collaborators, and keywords. Each value keeps rawValue and deterministic splits; missing entries are null."
+        },
+        "summary": {
+          "type": "object",
+          "nullable": true,
+          "description": "Complete raw achievement introduction."
+        },
+        "sourceDetail": {
+          "type": "AchievementSourceDetail",
+          "nullable": false,
+          "description": "Official source access status and canonical snapshot audit reference."
+        },
+        "officialDetail": {
+          "type": "OfficialAchievementDetail",
+          "nullable": true,
+          "description": "Browser-safe normalized official detail; null unless API code 200 supplies data."
+        },
+        "derived": {
+          "type": "DerivedTag[]",
+          "nullable": false,
+          "description": "Deterministic tags with ruleId and evidence."
+        },
+        "provenance": {
+          "type": "object",
+          "nullable": false,
+          "description": "Historical source path and SHA-256."
+        },
+        "sourceRecordId": {
+          "type": "string",
+          "nullable": false,
+          "description": "Foreign key to the lossless raw source record."
+        }
+      }
+    },
+    "AchievementSourceDetail": {
+      "description": "Access and audit metadata for an achievement's official page and API response.",
+      "fields": {
+        "sourceUrl": {
+          "type": "URL",
+          "nullable": true,
+          "description": "Official detail page URL; null when the Markdown has no source URL."
+        },
+        "status": {
+          "type": "enum",
+          "nullable": false,
+          "description": "One of without-source-url, missing-snapshot, available, restricted, or unavailable."
+        },
+        "code": {
+          "type": "integer|string",
+          "nullable": true,
+          "description": "Official API code or HTTP status."
+        },
+        "contentAvailable": {
+          "type": "boolean",
+          "nullable": false,
+          "description": "True only for API code 200 with a data object."
+        },
+        "collectedAt": {
+          "type": "ISO-8601",
+          "nullable": true,
+          "description": "Time the source page and API were collected."
+        },
+        "snapshotPath": {
+          "type": "string",
+          "nullable": true,
+          "description": "Canonical audit snapshot path; excluded from the browser bundle."
+        },
+        "pageResponse": {
+          "type": "object",
+          "nullable": true,
+          "description": "Page response URL, status, byte count, timestamp, and SHA-256; excluded from the browser bundle."
+        },
+        "apiResponse": {
+          "type": "object",
+          "nullable": true,
+          "description": "API response URL, status, byte count, timestamp, and SHA-256; excluded from the browser bundle."
+        }
+      }
+    },
+    "OfficialAchievementDetail": {
+      "description": "Safe complete-text projection of every field returned by a successful official Tech110 API response.",
+      "fields": {
+        "sourceUrl": {
+          "type": "URL",
+          "nullable": false,
+          "description": "Official achievement page URL."
+        },
+        "apiUrl": {
+          "type": "URL",
+          "nullable": false,
+          "description": "Same-origin API URL; excluded from the browser bundle."
+        },
+        "title": {
+          "type": "string",
+          "nullable": true,
+          "description": "Official online title, kept separately from the archived title."
+        },
+        "fields": {
+          "type": "object",
+          "nullable": false,
+          "description": "All returned keys, including known scalar fields, unit/completer/evaluation structures, and unrecognized fields; rich text is represented by safeHtml, contentText, and safe links."
+        },
+        "safeHtml": {
+          "type": "string",
+          "nullable": false,
+          "description": "Sanitized concatenation of all rich-text fields."
+        },
+        "contentText": {
+          "type": "string",
+          "nullable": false,
+          "description": "Complete plain-text projection of all returned fields."
+        },
+        "links": {
+          "type": "URL[]",
+          "nullable": false,
+          "description": "Official links using only http, https, mailto, or tel; media and attachments are not downloaded.",
+          "items": "URL"
+        }
+      }
+    },
+    "RawSourceRecord": {
+      "description": "Lossless UTF-8 archive record for one Markdown file.",
+      "fields": {
+        "id": {
+          "type": "string",
+          "nullable": false,
+          "description": "Stable source/entity ID."
+        },
+        "sourcePath": {
+          "type": "string",
+          "nullable": false,
+          "description": "Workspace-relative original path."
+        },
+        "sourceBytes": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Original byte length."
+        },
+        "sha256": {
+          "type": "sha256",
+          "nullable": false,
+          "description": "Original file SHA-256."
+        },
+        "rawMarkdown": {
+          "type": "string",
+          "nullable": false,
+          "description": "Byte-identical UTF-8 Markdown, including original CRLF and whitespace."
+        }
+      }
+    }
+  }
+}

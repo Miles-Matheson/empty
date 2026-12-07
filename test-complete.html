@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>完整功能测试 - 科创智链</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 24px;
+      margin: 0;
+    }
+    .test-section {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .test-section h2 {
+      margin: 0 0 16px 0;
+      color: #38BDF8;
+      font-size: 18px;
+    }
+    .test-item {
+      padding: 12px;
+      background: #0F172A;
+      border-left: 3px solid #64748B;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+    .test-item.success {
+      border-left-color: #10B981;
+    }
+    .test-item.error {
+      border-left-color: #EF4444;
+    }
+    .test-item.warning {
+      border-left-color: #F59E0B;
+    }
+    .count {
+      color: #38BDF8;
+      font-weight: 600;
+    }
+    pre {
+      background: #0B0E14;
+      padding: 12px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-right: 8px;
+    }
+    .badge.success { background: #10B98133; color: #10B981; }
+    .badge.error { background: #EF444433; color: #EF4444; }
+    .badge.info { background: #38BDF833; color: #38BDF8; }
+  </style>
+</head>
+<body>
+  <h1 style="margin-bottom: 24px; color: #F8FAFC;">科创智链 - 完整功能测试</h1>
+
+  <div id="test-results"></div>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script>
+    const results = document.getElementById('test-results');
+    const tests = [];
+
+    function addTest(category, name, status, details) {
+      tests.push({ category, name, status, details });
+    }
+
+    function renderResults() {
+      const grouped = tests.reduce((acc, test) => {
+        if (!acc[test.category]) acc[test.category] = [];
+        acc[test.category].push(test);
+        return acc;
+      }, {});
+
+      let html = '';
+      Object.keys(grouped).forEach(category => {
+        const categoryTests = grouped[category];
+        const successCount = categoryTests.filter(t => t.status === 'success').length;
+        const totalCount = categoryTests.length;
+
+        html += `
+          <div class="test-section">
+            <h2>${category} <span class="badge ${successCount === totalCount ? 'success' : 'error'}">${successCount}/${totalCount}</span></h2>
+        `;
+
+        categoryTests.forEach(test => {
+          html += `
+            <div class="test-item ${test.status}">
+              <strong>${test.name}</strong>
+              ${test.details ? `<pre>${test.details}</pre>` : ''}
+            </div>
+          `;
+        });
+
+        html += '</div>';
+      });
+
+      results.innerHTML = html;
+    }
+
+    // 测试1: 数据加载
+    try {
+      if (window.KZ_DATA) {
+        addTest('数据加载', 'KZ_DATA 全局对象', 'success',
+          `已加载 ${Object.keys(window.KZ_DATA).length} 个数据模块`);
+      } else {
+        addTest('数据加载', 'KZ_DATA 全局对象', 'error', '未找到 KZ_DATA');
+      }
+    } catch(e) {
+      addTest('数据加载', 'KZ_DATA 全局对象', 'error', e.message);
+    }
+
+    // 测试2: 需求数据
+    try {
+      const demands = window.KZ_DATA.demands;
+      addTest('需求数据', '总数量', 'success', `共 ${demands.length} 条需求`);
+
+      const types = {};
+      demands.forEach(d => {
+        const type = d.demandType || '未分类';
+        types[type] = (types[type] || 0) + 1;
+      });
+
+      const typeDetails = Object.keys(types).sort().map(t => `  ${t}: ${types[t]}条`).join('\n');
+      addTest('需求数据', '类型分布', 'success', typeDetails);
+
+      // 检查新增需求
+      const newTypes = ['招聘', '产学研', '政策咨询'];
+      const newDemands = demands.filter(d => newTypes.includes(d.demandType));
+      addTest('需求数据', '新增需求类型', newDemands.length > 0 ? 'success' : 'error',
+        `找到 ${newDemands.length} 条新类型需求`);
+
+      // 检查字段完整性
+      const incomplete = demands.filter(d => !d.title || !d.company || !d.demandType);
+      addTest('需求数据', '字段完整性', incomplete.length === 0 ? 'success' : 'warning',
+        incomplete.length === 0 ? '所有需求字段完整' : `${incomplete.length} 条需求字段不完整`);
+
+    } catch(e) {
+      addTest('需求数据', '检查失败', 'error', e.message);
+    }
+
+    // 测试3: 企业案例
+    try {
+      const cases = window.KZ_DATA.aiCases;
+      addTest('企业案例', '总数量', 'success', `共 ${cases.length} 个案例`);
+
+      // 检查字段
+      const hasEnterprise = cases.filter(c => c.enterprise && c.enterprise.name).length;
+      addTest('企业案例', '企业信息', hasEnterprise === cases.length ? 'success' : 'warning',
+        `${hasEnterprise}/${cases.length} 个案例包含企业信息`);
+
+      const hasAchievements = cases.filter(c => c.achievements && c.achievements.length > 0).length;
+      addTest('企业案例', '成果匹配', hasAchievements > 0 ? 'success' : 'error',
+        `${hasAchievements} 个案例包含成果匹配`);
+
+      const hasExperts = cases.filter(c => c.experts && c.experts.length > 0).length;
+      addTest('企业案例', '专家匹配', hasExperts > 0 ? 'success' : 'error',
+        `${hasExperts} 个案例包含专家匹配`);
+
+    } catch(e) {
+      addTest('企业案例', '检查失败', 'error', e.message);
+    }
+
+    // 测试4: 状态管理
+    try {
+      if (window.KZState) {
+        const state = window.KZState.read();
+        addTest('状态管理', 'KZState 初始化', 'success',
+          `当前产业: ${state.currentIndustry}\n选中地区: ${state.filters.region}`);
+      } else {
+        addTest('状态管理', 'KZState 初始化', 'error', '未找到 KZState');
+      }
+    } catch(e) {
+      addTest('状态管理', 'KZState 初始化', 'error', e.message);
+    }
+
+    // 测试5: UI 组件
+    try {
+      if (window.KZUI) {
+        addTest('UI组件', 'KZUI 模块', 'success', '组件系统已加载');
+
+        // 测试搜索功能
+        if (typeof window.KZUI.renderExpertListHtml === 'function') {
+          addTest('UI组件', '专家列表渲染', 'success', '渲染函数可用');
+        } else {
+          addTest('UI组件', '专家列表渲染', 'warning', '渲染函数未找到');
+        }
+      } else {
+        addTest('UI组件', 'KZUI 模块', 'error', '未找到 KZUI');
+      }
+    } catch(e) {
+      addTest('UI组件', 'KZUI 模块', 'error', e.message);
+    }
+
+    // 测试6: 数据完整性抽查
+    try {
+      // 检查成果数据
+      const achievements = window.KZ_DATA.achievements;
+      const withTags = achievements.filter(a => a.tags && a.tags.length > 0).length;
+      addTest('数据完整性', '成果标签', withTags > 0 ? 'success' : 'warning',
+        `${withTags}/${achievements.length} 个成果包含标签`);
+
+      // 检查人才数据
+      const talents = window.KZ_DATA.talents;
+      const withRadar = talents.filter(t => t.radar && t.radar.length === 5).length;
+      addTest('数据完整性', '人才雷达图', withRadar === talents.length ? 'success' : 'warning',
+        `${withRadar}/${talents.length} 个人才包含完整雷达数据`);
+
+    } catch(e) {
+      addTest('数据完整性', '检查失败', 'error', e.message);
+    }
+
+    // 渲染结果
+    renderResults();
+
+    // 输出到控制台
+    console.log('=== 测试完成 ===');
+    console.log('总测试数:', tests.length);
+    console.log('成功:', tests.filter(t => t.status === 'success').length);
+    console.log('警告:', tests.filter(t => t.status === 'warning').length);
+    console.log('失败:', tests.filter(t => t.status === 'error').length);
+  </script>
+</body>
+</html>

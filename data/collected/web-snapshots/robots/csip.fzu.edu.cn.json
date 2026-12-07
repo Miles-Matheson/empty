@@ -1,0 +1,7 @@
+{
+  "url": "https://csip.fzu.edu.cn/robots.txt",
+  "status": 404,
+  "retrievedAt": "2026-08-03T13:35:21.220Z",
+  "sha256": "f68bdff183e7e0c64a1a3b6db3811a6d22e3d057d1660adf56094ef68691b4cb",
+  "body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>\n<hr>\n<address>Apache/2.4.54 (Debian) Server at csip.fzu.edu.cn Port 80</address>\n</body></html>\n"
+}
