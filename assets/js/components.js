@@ -51,9 +51,11 @@
     orgDetail: "pages/org-detail.html",
     demandDetail: "pages/demand-detail.html",
     policyDetail: "pages/policy-detail.html",
+    policyInterpret: "pages/policy-interpret.html",
     financeDetail: "pages/finance-detail.html",
     messageDetail: "pages/message-detail.html",
     agent: "pages/agent.html",
+    recentAnalysis: "pages/recent-analysis.html",
     needMatch: "pages/need-match.html",
     needMatchDetail: "pages/need-match-detail.html",
     achievementMatch: "pages/achievement-match.html",
@@ -219,6 +221,7 @@
     "edit-3": `<path d="M12 20h8.5M16.5 4.5a2.1 2.1 0 0 1 3 3L8.2 18.8 4 20l1.2-4.2L16.5 4.5Z"/>`,
     send: `<path d="M20.5 3.8 10.5 13.8M20.5 3.8 14 20.5l-3.5-6.7-6.7-3.5 16.7-6.5Z"/>`,
     calculator: `<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 7.5h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.8h.01M12 15.8h.01M15.5 15.8h.01"/>`,
+    download: `<path d="M12 4.2v10.6M7.8 10.8 12 15l4.2-4.2"/><path d="M4.8 16.5v2.3a1.2 1.2 0 0 0 1.2 1.2h12a1.2 1.2 0 0 0 1.2-1.2v-2.3"/>`,
     circle: `<circle cx="12" cy="12" r="7.5"/>`
   };
 
@@ -746,13 +749,13 @@
       return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--brand-primary)" stroke="#fff" stroke-width="2"/>`;
     }).join("");
     const labels = dimensions.map((d, i) => {
-      const [x, y] = pt(i, 1.28);
-      const anchor = Math.abs(x - cx) < 8 ? "middle" : x < cx ? "end" : "start";
-      const dy = y < cy - r * 0.5 ? -6 : y > cy + r * 0.5 ? 14 : 4;
+      const [x, y] = pt(i, 1.26);
+      const anchor = Math.abs(x - cx) < 10 ? "middle" : x < cx ? "end" : "start";
+      const dy = y < cy - r * 0.5 ? -8 : y > cy + r * 0.5 ? 14 : 2;
       return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" class="spider-label">${d.name}</text>
               <text x="${x.toFixed(1)}" y="${(y + dy + 15).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" class="spider-value">${d.value}</text>`;
     }).join("");
-    return `<div class="spider-chart-wrap"><svg viewBox="0 0 ${size} ${size + 20}" class="spider-chart">${grid}${axes}<polygon points="${dataPts}" class="spider-data"/>${dots}${labels}</svg></div>`;
+    return `<div class="spider-chart-wrap"><svg viewBox="-40 -6 ${size + 80} ${size + 32}" class="spider-chart">${grid}${axes}<polygon points="${dataPts}" class="spider-data"/>${dots}${labels}</svg></div>`;
   }
 
   // 采集流水线为教师和成果生成了同一套 industry 标签（derived[].taxonomy === "industry"）。
@@ -930,7 +933,7 @@
   }
 
   function needMatchModeLabel(mode) {
-    return mode === "requester" ? "需求找企业" : "机构找需求";
+    return mode === "requester" ? "需求找企业" : "企业找需求";
   }
 
   function needMatchControls(currentCase) {
@@ -951,13 +954,55 @@
     `);
   }
 
-  function needMatchResultCard(caseItem, item) {
+  function computeNeedMatchMetrics(caseItem, item, index = 0) {
+    const seedStr = `${caseItem && caseItem.id || ""}-${item && item.id || ""}-${item && item.name || ""}`;
+    let hash = 0;
+    for (let i = 0; i < seedStr.length; i += 1) {
+      hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) >>> 0;
+    }
+    const baseDrop = Math.min(index * 2, 8);
+    const tech = Number.isFinite(item && item.techScore)
+      ? item.techScore
+      : Math.max(82, Math.min(98, 96 - baseDrop - (hash % 3)));
+    const coop = Number.isFinite(item && item.coopScore)
+      ? item.coopScore
+      : Math.max(80, Math.min(96, 93 - baseDrop - ((hash >> 3) % 4)));
+    const sameProvince = /福建|福州|厦门|宁德|泉州|莆田|漳州|龙岩|三明|南平/.test(
+      `${caseItem && caseItem.input && caseItem.input.region || ""} ${item && item.requester || ""} ${item && item.provider || ""}`
+    );
+    const region = Number.isFinite(item && item.regionScore)
+      ? item.regionScore
+      : Math.max(78, Math.min(97, (sameProvince ? 94 : 86) - Math.min(index, 4) - ((hash >> 6) % 3)));
+    const score = Number.isFinite(item && item.fit)
+      ? item.fit
+      : Math.round(tech * 0.45 + coop * 0.35 + region * 0.2);
+    return { score, tech, coop, region };
+  }
+
+  function sortedNeedMatchEntries(caseItem) {
+    if (!caseItem || !Array.isArray(caseItem.results)) return [];
+    return caseItem.results
+      .map((item, origIndex) => ({
+        item,
+        origIndex,
+        metrics: computeNeedMatchMetrics(caseItem, item, origIndex)
+      }))
+      .sort((a, b) => {
+        if (b.metrics.score !== a.metrics.score) return b.metrics.score - a.metrics.score;
+        if (b.metrics.tech !== a.metrics.tech) return b.metrics.tech - a.metrics.tech;
+        return a.origIndex - b.origIndex;
+      });
+  }
+
+  function needMatchResultCard(caseItem, item, index = 0, rank = 0, precomputedMetrics = null) {
     const relationLabel = caseItem.mode === "requester" ? "承接方企业" : "需求方企业";
     const relationValue = caseItem.mode === "requester" ? item.provider : item.requester;
-    const summaryLabel = caseItem.mode === "requester" ? "承接关系" : "匹配原因";
+    const summaryLabel = caseItem.mode === "requester" ? "承接关系" : "匹配依据";
     const summary = caseItem.mode === "requester"
       ? `${item.provider}可承接该项需求。`
       : item.reason;
+    const metrics = precomputedMetrics || computeNeedMatchMetrics(caseItem, item, index);
+    const priorityTag = rank === 0 ? "TOP 1 · 优先推荐" : `优先级 #${rank + 1}`;
     // 整卡是 <a>，HTML 不允许嵌套锚点，故此处电话为纯文本；详情页提供可点击的 tel: 链接。
     const relationPhone = caseItem.mode === "requester"
       ? (item.providerPhone || "")
@@ -968,17 +1013,34 @@
         case: caseItem.id,
         result: item.id
       })}" aria-label="查看${escapeHtml(item.name)}详情">
-        <div class="result-top">
-          <div class="need-match-result-heading">
+        <div class="result-top" style="align-items:flex-start; gap:10px;">
+          <div class="need-match-result-heading" style="flex:1; min-width:0;">
             <span class="need-match-result-icon">${icon("clipboard-list", 18)}</span>
-            <div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                <span style="padding:1px 6px; border-radius:4px; font-size:10.5px; font-weight:700; background:${rank === 0 ? "#165dff" : "#eff6ff"}; color:${rank === 0 ? "#ffffff" : "#1d4ed8"};">${priorityTag}</span>
+                <span style="font-size:11px; color:var(--text-tertiary);">${escapeHtml(item.field)}</span>
+              </div>
               <h3>${escapeHtml(item.name)}</h3>
-              <span>${escapeHtml(item.field)}</span>
             </div>
           </div>
-          <span class="need-match-view-link">查看详情${icon("chevron-right", 16)}</span>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
+            <div class="score" style="display:flex; flex-direction:column; align-items:flex-end; gap:1px;">
+              <span style="font-size:11px; color:var(--text-secondary);">匹配度</span>
+              <div style="display:flex; align-items:baseline; gap:2px;"><b style="font-size:24px; line-height:1; color:var(--brand-primary);">${metrics.score}</b><span style="font-size:11px; font-weight:700; color:var(--brand-primary);">分</span></div>
+            </div>
+            <span class="need-match-view-link">查看详情${icon("chevron-right", 14)}</span>
+          </div>
         </div>
         <div class="result-body need-match-result-body">
+          <div class="dim-section" style="margin-bottom:4px;">
+            <div class="section-sub">匹配度评估维度</div>
+            <div class="match-bars">${bars([
+              { name: "技术适配性", value: metrics.tech },
+              { name: "合作可行性", value: metrics.coop },
+              { name: "地域匹配度", value: metrics.region }
+            ])}</div>
+          </div>
           <div>
             <div class="section-sub">${summaryLabel}</div>
             <p>${escapeHtml(summary)}</p>
@@ -994,10 +1056,11 @@
   }
 
   function needMatchResultList(caseItem) {
-    if (!caseItem || !Array.isArray(caseItem.results) || !caseItem.results.length) {
+    const entries = sortedNeedMatchEntries(caseItem);
+    if (!entries.length) {
       return `<div class="empty-state">${icon("info", 24)}<b>暂无匹配结果</b></div>`;
     }
-    return `<div class="need-match-result-list">${caseItem.results.map((item) => needMatchResultCard(caseItem, item)).join("")}</div>`;
+    return `<div class="need-match-result-list">${entries.map((entry, rank) => needMatchResultCard(caseItem, entry.item, entry.origIndex, rank, entry.metrics)).join("")}</div>`;
   }
 
   function splitListText(value, limit = 5) {
@@ -1008,10 +1071,228 @@
       .slice(0, limit);
   }
 
+  function policyAnnotationMeta(policyId) {
+    const map = {
+      "fujian-transfer": {
+        policyType: "成果转化 / 资金扶持",
+        deadlineStatus: "当前申报中 · 截止 07-15",
+        deadlineTone: "blue",
+        urgent: false,
+        materialsBrief: "合同登记表 · 资金到账凭证 · 绩效评价报告",
+        currentNodeTip: "当前处于「线上申报与地市初审」窗口，建议尽快完成技术合同认定登记并提交资金到账凭证。",
+        interpretBrief: "按实际到账技术交易额的 10% 给予后补助（单家年度最高 200 万）；重大中试熟化平台最高补助 1000 万元，要求在闽实现落地转化。",
+        nodes: [
+          {
+            step: "01",
+            name: "合同备案",
+            date: "已开放",
+            status: "done",
+            window: "申报前 30 天内完成",
+            owner: "全国技术合同认定登记系统",
+            materials: ["技术转让/许可合同原件", "双方盖章备案申请表"],
+            note: "须先完成技术合同认定登记，未经备案的技术交易额不计入后补助基数。"
+          },
+          {
+            step: "02",
+            name: "线上申报",
+            date: "07-15止",
+            status: "active",
+            window: "截止 2026-07-15 17:30",
+            owner: "福建省科技厅 / 设区市科技局初审",
+            materials: ["科技成果转化合同登记表", "资金到账凭证及税务发票", "2年期绩效评价目标书"],
+            note: "当前申报窗口开放中，由所在设区市科技局线上核验主体属地性与资金流水一致性。"
+          },
+          {
+            step: "03",
+            name: "专家评审",
+            date: "08月上旬",
+            status: "upcoming",
+            window: "预计 2026-08 上旬",
+            owner: "省科技厅组织专家现场核查",
+            materials: ["中试场地与设备清单", "产业化应用佐证材料"],
+            note: "重点核查技术转化真实性、中试条件完备度及新增营收测算合理性。"
+          },
+          {
+            step: "04",
+            name: "公示拨付",
+            date: "09月中旬",
+            status: "upcoming",
+            window: "预计 2026-09 中旬",
+            owner: "福建省科技厅 / 省财政厅直达拨付",
+            materials: ["企业对公收款账户确认函", "立项任务书签章件"],
+            note: "公示 5 个工作日无异议后，由省财政厅按核定金额直接拨付至企业对公账户。"
+          }
+        ]
+      },
+      "national-rd": {
+        policyType: "重点研发 / 专项资助",
+        deadlineStatus: "预申报窗口 · 截止 08-20",
+        deadlineTone: "orange",
+        urgent: false,
+        materialsBrief: "预申报书 · 联合申报协议 · 自筹资金承诺函",
+        currentNodeTip: "当前处于「国家科管平台预申报」节点，需提前完成 1-2 家高校联合申报协议盖章与负责人限项查重。",
+        interpretBrief: "中央财政重点专项资助（1500万-5000万元），要求行业骨干企业牵头联合高校组建创新联合体，自筹资金配套 ≥ 2:1。",
+        nodes: [
+          {
+            step: "01",
+            name: "联合组队",
+            date: "已就绪",
+            status: "done",
+            window: "2026-07 中旬前完成",
+            owner: "牵头企业与合作高校院所",
+            materials: ["联合申报协议（含知产归属）", "项目负责人限项自查表"],
+            note: "须联合 1-2 家优势高校院所组建创新联合体，确认负责人同期在研不超 2 项。"
+          },
+          {
+            step: "02",
+            name: "预申报书",
+            date: "08-20止",
+            status: "active",
+            window: "截止 2026-08-20 16:00",
+            owner: "国家科管信息系统 / 省科技厅推荐",
+            materials: ["国家重点研发计划预申报书", "自筹资金承诺函（≥2:1）", "近三年审计报告"],
+            note: "当前处于预申报提报期，经福建省科技厅形式推荐后报送科技部专业机构。"
+          },
+          {
+            step: "03",
+            name: "答辩评审",
+            date: "09-10月",
+            status: "upcoming",
+            window: "预计 2026-09 至 10 月",
+            owner: "科技部专业机构网评与视频答辩",
+            materials: ["正式申报书与预算明细表", "技术指标对标汇报 PPT"],
+            note: "重点质询技术路线先进性（TRL 4-7）、第三方检测指标及预算合规性。"
+          },
+          {
+            step: "04",
+            name: "立项拨付",
+            date: "11月",
+            status: "upcoming",
+            window: "预计 2026-11 月",
+            owner: "科技部批复 / 财政部下达专项经费",
+            materials: ["项目任务书签章件", "专项经费独立核算账户备案"],
+            note: "完成预算评估并签订正式任务书后，按年度节点分批拨付中央财政专项资金。"
+          }
+        ]
+      },
+      "xiamen-semi": {
+        policyType: "产业扶持 / 设备补助",
+        deadlineStatus: "临近截止 · 06-30 止",
+        deadlineTone: "red",
+        urgent: true,
+        materialsBrief: "固投专项审计报告 · 设备合同与报关单 · 入库核准",
+        currentNodeTip: "当前「i厦门惠企平台申报」即将截止，须抓紧出具设备固定资产投资专项审计报告并核验在厦纳统主体资格。",
+        interpretBrief: "按关键设备不含税购置款的 20% 补助（单家年度最高 500 万元），国产化首台套验证可上浮至 25%，要求设备全新且在厦监管满 3 年。",
+        nodes: [
+          {
+            step: "01",
+            name: "培育审计",
+            date: "已完成",
+            status: "done",
+            window: "2026-06 上旬前",
+            owner: "厦门市工信局培育库 / 第三方会所",
+            materials: ["第三代半导体培育库入库证明", "固定资产投资专项审计报告"],
+            note: "须提前纳入厦门市重点企业培育库，并由资质会计师事务所完成设备投资审计。"
+          },
+          {
+            step: "02",
+            name: "线上申报",
+            date: "06-30止",
+            status: "active",
+            window: "截止 2026-06-30 18:00（临近截止）",
+            owner: "“i厦门”惠企平台 / 市工信局",
+            materials: ["设备采购合同与增值税发票", "付款水单与海关报关单", "固投备案回执"],
+            note: "申报即将截止！须确保设备已完成到厂安装调试，且不含税实际支付额 ≥ 500 万元。"
+          },
+          {
+            step: "03",
+            name: "现场盘点",
+            date: "07月中旬",
+            status: "upcoming",
+            window: "预计 2026-07 中旬",
+            owner: "厦门市工信局联合专家现场核查",
+            materials: ["固定资产台账原件", "设备铭牌与开机运行记录"],
+            note: "现场逐台核对设备序列号、全新购置属性及国产化替代工艺验证情况。"
+          },
+          {
+            step: "04",
+            name: "联审拨付",
+            date: "08月下旬",
+            status: "upcoming",
+            window: "预计 2026-08 下旬",
+            owner: "厦门市工信局 / 市财政局",
+            materials: ["设备 3 年不迁离承诺书", "企业对公拨款确认单"],
+            note: "联审公示无异议后一次性拨付补助资金，受补助设备须接受 3 年属地监管。"
+          }
+        ]
+      }
+    };
+    return map[policyId] || map["fujian-transfer"];
+  }
+
+  function renderPolicyNodeStepper(policyId, interactive = false) {
+    const meta = policyAnnotationMeta(policyId);
+    const activeIndex = Math.max(0, meta.nodes.findIndex((n) => n.status === "active"));
+    const statusLabel = (s) => (s === "done" ? "已完成" : s === "active" ? "当前申报节点" : "后续环节");
+    return `
+      <div class="policy-node-box" data-policy-stepper="${escapeHtml(policyId)}">
+        <div class="policy-node-head">
+          <span class="policy-node-title">${icon("clock-3", 13)} 申报节点标注${interactive ? `<span style="font-weight:400; color:#94a3b8; font-size:10.5px;">（点击切换各环节要素）</span>` : ""}</span>
+          <span class="policy-node-status tone-${meta.deadlineTone}">${escapeHtml(meta.deadlineStatus)}</span>
+        </div>
+        <div class="policy-node-track">
+          ${meta.nodes.map((n, idx) => `
+            <div class="policy-node-item is-${n.status}${n.status === "active" && meta.urgent ? " is-urgent" : ""}${interactive ? " is-clickable" : ""}${interactive && idx === activeIndex ? " is-selected" : ""}" ${interactive ? `role="button" tabindex="0" data-action="select-policy-node" data-node-index="${idx}"` : ""}>
+              <span class="policy-node-dot">${n.status === "done" ? "✓" : n.status === "active" ? "●" : n.step.replace(/^0/, "")}</span>
+              <span class="policy-node-name">${escapeHtml(n.name)}</span>
+              <span class="policy-node-date">${escapeHtml(n.date)}</span>
+            </div>
+          `).join("")}
+        </div>
+        ${interactive ? meta.nodes.map((n, idx) => `
+          <div class="policy-node-detail-panel${idx === activeIndex ? "" : " hidden"}" data-node-panel="${idx}">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong style="font-size:12.5px; color:var(--text-primary);">环节 ${escapeHtml(n.step)} · ${escapeHtml(n.name)}</strong>
+              <span style="padding:1px 7px; border-radius:4px; font-size:10.5px; font-weight:600; background:${n.status === "done" ? "#dcfce7" : n.status === "active" ? "#dbeafe" : "#f1f5f9"}; color:${n.status === "done" ? "#15803d" : n.status === "active" ? "#1d4ed8" : "#64748b"};">${statusLabel(n.status)}</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11.5px; color:#475569;">
+              <div><span style="color:#94a3b8;">时间节点：</span><strong style="color:${n.status === "active" ? "#1d4ed8" : "#334155"}; font-weight:600;">${escapeHtml(n.window)}</strong></div>
+              <div><span style="color:#94a3b8;">受理/主体：</span><span>${escapeHtml(n.owner)}</span></div>
+            </div>
+            <div>
+              <div style="font-size:11px; font-weight:600; color:#64748b; margin-bottom:4px;">本环节核心材料要求</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                ${(n.materials || []).map((mat) => `<span style="padding:2px 7px; border-radius:5px; background:#eff6ff; border:1px solid #dbeafe; color:#1e40af; font-size:11px;">${escapeHtml(mat)}</span>`).join("")}
+              </div>
+            </div>
+            <p style="margin:0; font-size:11.5px; color:#64748b; line-height:1.5;">${escapeHtml(n.note)}</p>
+          </div>
+        `).join("") : ""}
+      </div>
+    `;
+  }
+
   function resultPreviewList(kind, items) {
     const list = Array.isArray(items) ? items : [];
     if (!list.length) {
       return `<div class="empty-state">${icon("info", 24)}<b>暂无匹配结果</b></div>`;
+    }
+    if (kind === "policy") {
+      const levelCounts = list.reduce((acc, item) => {
+        const lvl = item.level || item.category || "省级";
+        acc[lvl] = (acc[lvl] || 0) + 1;
+        return acc;
+      }, {});
+      const levelSummaryHtml = Object.entries(levelCounts)
+        .map(([lvl, cnt]) => `<span class="policy-level-pill">${escapeHtml(lvl)} ${cnt} 项</span>`)
+        .join("");
+      return `
+        <div class="policy-list-summary">
+          <div class="policy-list-summary-levels">${levelSummaryHtml}</div>
+          <span style="font-size:11px; color:#dc2626; font-weight:600; white-space:nowrap;">1 项临近截止</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">${list.map((item, index) => resultPreview(kind, item, index)).join("")}</div>
+      `;
     }
     // 如果是专家类型，将已转化专家排在前面
     if (kind === "expert") {
@@ -1130,8 +1411,13 @@
       objTitle = "专家字段";
       iconName = "user-round";
     } else {
-      tags = ["政策支持", "资金扶持", "条件吻合"];
-      objects = [item && item.source ? item.source : "政策库", "福建发改委"];
+      tags = Array.isArray(item && item.tags) && item.tags.length ? item.tags.slice(0, 3) : ["政策支持", "资金扶持", "条件吻合"];
+      objTitle = "发文层级";
+      objects = [
+        item && (item.level || item.category) ? `${item.level || item.category}政策` : "省级政策",
+        item && item.department ? item.department : "福建省科学技术厅",
+        ...(item && item.subsidy ? [item.subsidy] : [])
+      ];
       iconName = "file-check-2";
     }
     const detailId = aiResultDetailId(kind, item, index);
@@ -1147,13 +1433,75 @@
       ? `<a class="achievement-title-link" href="${href("achievementDetail", { id: item.id })}">${icon(iconName, 18)} <span>${escapeHtml(title)}</span></a>`
       : isExpert && item && item.id
         ? `<a class="talent-title-link" href="${expertDetailHref}">${icon(iconName, 18)} <span>${escapeHtml(title)}</span>${icon("chevron-right", 15)}</a>`
-        : aiResultTitle(kind, item, iconName, title, detailId);
+        : isPolicy && item && item.id
+          ? `<a class="achievement-title-link" href="${href("policyDetail", { id: item.id })}">${icon(iconName, 18)} <span>${escapeHtml(title)}</span></a>`
+          : aiResultTitle(kind, item, iconName, title, detailId);
+    const policyMeta = isPolicy && item ? policyAnnotationMeta(item.id) : null;
+
+    if (isPolicy && item) {
+      const activeNode = (policyMeta.nodes || []).find((n) => n.status === "active") || { name: "线上申报", date: item.deadline || "" };
+      const levelText = item.level || item.category || "省级";
+      const policyTypeText = policyMeta.policyType || (Array.isArray(item.tags) && item.tags.length ? item.tags.slice(0, 2).join(" / ") : "专项扶持");
+      const deptText = item.department || "福建省科学技术厅";
+      const subsidyText = item.subsidy || "";
+      const dotColor = policyMeta.urgent ? "#dc2626" : policyMeta.deadlineTone === "orange" ? "#ea580c" : "#165dff";
+      const stripBg = policyMeta.urgent ? "#fef2f2" : policyMeta.deadlineTone === "orange" ? "#fff7ed" : "#f8fafc";
+      const stripBorder = policyMeta.urgent ? "#fecaca" : policyMeta.deadlineTone === "orange" ? "#fed7aa" : "#e2e8f0";
+      return `
+        <div class="result-preview" style="padding:0; overflow:hidden;">
+          <div style="padding:12px 14px 10px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:5px;">
+                <span style="padding:1px 6px; border-radius:4px; background:#165dff; color:#fff; font-size:10.5px; font-weight:600; line-height:1.4;">${escapeHtml(levelText)}</span>
+                <span style="padding:1px 6px; border-radius:4px; background:#eff6ff; color:#1d4ed8; border:1px solid #dbeafe; font-size:10.5px; font-weight:500; line-height:1.4;">${escapeHtml(policyTypeText)}</span>
+              </div>
+              <a href="${href("policyDetail", { id: item.id })}" style="text-decoration:none; color:var(--text-primary); display:block;">
+                <strong style="font-size:14.5px; line-height:1.4; color:var(--text-primary); font-weight:700;">${escapeHtml(title)}</strong>
+              </a>
+              <div style="margin-top:5px; display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--text-tertiary);">
+                <span style="display:inline-flex; align-items:center; gap:3px;">${icon("landmark", 12)} ${escapeHtml(deptText)}</span>
+                ${subsidyText ? `<span style="color:#cbd5e1;">·</span><span style="color:#1d4ed8; font-weight:600;">${escapeHtml(subsidyText)}</span>` : ""}
+              </div>
+            </div>
+            <div style="flex-shrink:0; text-align:right;">
+              <span style="display:block; font-size:10px; color:var(--text-tertiary);">匹配度</span>
+              <div style="display:flex; align-items:baseline; justify-content:flex-end; gap:1px;"><b style="font-size:21px; line-height:1.1; color:var(--brand-primary);">${score}</b><span style="font-size:11px; font-weight:700; color:var(--brand-primary);">分</span></div>
+            </div>
+          </div>
+
+          <div style="margin:0 14px 9px; padding:7px 10px; border-radius:8px; background:${stripBg}; border:1px solid ${stripBorder}; display:flex; flex-direction:column; gap:5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:var(--text-primary); min-width:0;">
+                <i style="width:7px; height:7px; border-radius:50%; background:${dotColor}; flex-shrink:0; box-shadow:0 0 0 3px ${policyMeta.urgent ? "rgba(220,38,38,0.16)" : "rgba(22,93,255,0.15)"};"></i>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">申报节点：${escapeHtml(activeNode.name)}</span>
+              </span>
+              <span class="policy-node-status tone-${policyMeta.deadlineTone}">${escapeHtml(policyMeta.deadlineStatus)}</span>
+            </div>
+            <div style="font-size:11px; color:#475569; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <span style="color:#64748b; font-weight:600;">核心材料：</span>${escapeHtml(policyMeta.materialsBrief || (item.materials || []).join(" · "))}
+            </div>
+          </div>
+
+          <div style="padding:0 14px 10px;">
+            <p style="margin:0; font-size:12px; color:#475569; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+              <strong style="color:var(--text-secondary); font-weight:600;">匹配理由：</strong>${escapeHtml(reason)}
+            </p>
+          </div>
+
+          <div class="result-actions" style="display:flex; gap:8px; padding:9px 14px 11px; border-top:1px solid var(--divider); background:#fafcff;">
+            <a class="ghost-btn" data-policy-interpret="true" data-policy-id="${escapeHtml(item.id)}" href="${href("policyInterpret", { id: item.id })}" style="flex:1.2; height:32px; padding:0; font-size:12px; justify-content:center; white-space:nowrap;">${icon("file-text", 13)} 政策解读</a>
+            <button class="ghost-btn" type="button" data-action="add-report" data-title="${escapeHtml(title)}匹配结果" style="flex:1; height:32px; padding:0; font-size:12px; justify-content:center; white-space:nowrap;">${icon("save", 13)} 保存</button>
+            <button class="action-btn orange" type="button" data-action="add-reminder" style="flex:1; height:32px; padding:0; font-size:12px; justify-content:center; white-space:nowrap;">${icon("bell", 13)} 提醒</button>
+          </div>
+        </div>
+      `;
+    }
 
     return `
       <div class="result-preview"${resultCardAttrs ? ` ${resultCardAttrs}` : ""}>
         <div class="result-top">
-          <div style="flex: 1;">
-            <h3 style="color:var(--text-primary); font-size:16px; margin:0 0 10px 0; display:flex; align-items:center; gap:6px; line-height:1.4;">
+          <div style="flex: 1; min-width:0;">
+            <h3 style="color:var(--text-primary); font-size:15.5px; margin:0 0 8px 0; display:flex; align-items:center; gap:6px; line-height:1.4;">
               ${resultTitle}
               ${isConverted ? `
                 <span style="
@@ -1176,29 +1524,39 @@
             </h3>
             ${registrationId ? `<div class="achievement-registration">登记编号：${escapeHtml(registrationId)}</div>` : ""}
             <div class="chip-row" style="margin-top:0">
-              ${tags.map(t => `<span class="chip" style="height:22px; padding:0 10px; font-size:11px; background:rgba(22,93,255,0.06); color:var(--brand-primary); border:none; border-radius:4px;">${escapeHtml(t)}</span>`).join('')}
+              ${isPolicy && item && (item.level || item.category) ? `<span class="chip" style="height:22px; padding:0 8px; font-size:11px; background:#165dff; color:#fff; border:none; border-radius:4px; font-weight:600;">${escapeHtml(item.level || item.category)}</span>` : ""}
+              ${tags.map(t => `<span class="chip" style="height:22px; padding:0 9px; font-size:11px; background:rgba(22,93,255,0.06); color:var(--brand-primary); border:none; border-radius:4px;">${escapeHtml(t)}</span>`).join('')}
             </div>
           </div>
-          ${score == null ? "" : `<div class="score" style="display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex-shrink:0;"><span style="font-size:11px; color:var(--text-secondary);">匹配度</span><div style="display:flex; align-items:baseline; gap:2px;"><b style="font-size:28px; line-height:1; color:var(--brand-primary);">${score}</b><span style="font-size:12px; font-weight:bold; color:var(--brand-primary);">分</span></div></div>`}
+          ${score == null ? "" : `<div class="score" style="display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex-shrink:0;"><span style="font-size:11px; color:var(--text-secondary);">匹配度</span><div style="display:flex; align-items:baseline; gap:2px;"><b style="font-size:26px; line-height:1; color:var(--brand-primary);">${score}</b><span style="font-size:12px; font-weight:bold; color:var(--brand-primary);">分</span></div></div>`}
         </div>
-        <div class="result-body">
+        ${isPolicy && item ? `<div style="padding: 10px 14px 0;">${renderPolicyNodeStepper(item.id, false)}</div>` : ""}
+        <div class="result-body"${isPolicy ? ` style="grid-template-columns:1fr; gap:12px; padding:12px 14px;"` : ""}>
           <div class="reason-section">
-            <div class="section-sub">${isAchievement ? "成果简介" : isExpert ? "个人简介" : "匹配理由"}</div>
+            <div class="section-sub">${isAchievement ? "核心内容解析" : isExpert ? "个人简介" : "匹配理由"}</div>
             <div class="reason-list">
               <span>${escapeHtml(reason)}</span>
             </div>
           </div>
+          ${isPolicy && policyMeta ? `
+          <div class="policy-interpret-preview">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+              <span style="font-size:11.5px; font-weight:700; color:#1d4ed8; display:inline-flex; align-items:center; gap:4px;">${icon("sparkles", 12)} 政策解读要点</span>
+              <span style="font-size:10.5px; color:#64748b;">点击下方查看完整解读</span>
+            </div>
+            <p style="margin:0; font-size:12px; color:#334155; line-height:1.55;">${escapeHtml(policyMeta.interpretBrief)}</p>
+          </div>` : ""}
           <div class="dim-section">
-            <div class="section-sub">${isAchievement ? "关键词" : isExpert ? "研究方向标签" : "匹配维度"}</div>
+            <div class="section-sub">${isAchievement ? "匹配标签" : isExpert ? "研究方向标签" : "匹配维度"}</div>
             <div class="match-bars">${isAchievement || isExpert ? (tags.length ? tags.map((tag) => `<span class="chip ai">${escapeHtml(tag)}</span>`).join("") : `<span class="chip ai">暂无标签</span>`) : bars([{ name: "技术/领域匹配", value: score }, { name: "需求/条件契合", value: Math.max(0, score - 2) }, { name: "产业/属地关联", value: Math.max(0, score - 4) }])}</div>
           </div>
         </div>
-        <div style="padding: 0 16px 16px 16px; border-bottom: 1px solid var(--divider);">
-          <div class="section-sub" style="margin-bottom:10px;">${objTitle}</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div style="padding: 0 14px 14px 14px; border-bottom: 1px solid var(--divider);">
+          <div class="section-sub" style="margin-bottom:8px;">${objTitle}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
               ${objects.map(obj => `
             <div style="display:inline-flex; align-items:center; gap:4px; padding:4px 8px; background:var(--bg-subtle); border-radius:4px; border:1px solid rgba(0,0,0,0.05); font-size:11px; color:var(--text-primary);">
-              <div style="color:var(--brand-primary); display:flex;">${icon("box", 12)}</div>
+              <div style="color:var(--brand-primary); display:flex;">${icon(isPolicy ? "landmark" : "box", 12)}</div>
               ${escapeHtml(obj)}
             </div>
             `).join('')}
@@ -1211,7 +1569,9 @@
         </div>
         ${aiResultDetailPanel(kind, item, detailId)}
         <div class="result-actions" style="display:flex; gap:8px; border-top: none;">
-          <a class="ghost-btn" href="${href("reports")}" style="flex:1; padding:0; justify-content:center; white-space:nowrap;">${icon("file-text", 14)} 报告</a>
+          ${isPolicy
+            ? `<a class="ghost-btn" data-policy-interpret="true" data-policy-id="${escapeHtml(item && item.id ? item.id : "")}" href="${href("policyInterpret", { id: item && item.id ? item.id : "" })}" style="flex:1; padding:0; justify-content:center; white-space:nowrap;">${icon("file-text", 14)} 政策解读</a>`
+            : `<a class="ghost-btn" href="${href("reports")}" style="flex:1; padding:0; justify-content:center; white-space:nowrap;">${icon("file-text", 14)} 报告</a>`}
           <button class="ghost-btn" type="button" data-action="add-report" data-title="${escapeHtml(title)}匹配结果" style="flex:1; padding:0; justify-content:center; white-space:nowrap;">${icon("save", 14)} 保存</button>
           <button class="action-btn orange" type="button" data-action="add-reminder" style="flex:1; padding:0; justify-content:center; white-space:nowrap;">${icon("bell", 14)} 提醒</button>
         </div>
@@ -1596,15 +1956,28 @@
 
   function talentRadarPage() {
     if (!repositoryReady()) {
-      return `${pageHead("科创人才雷达", "发现并连接全球顶尖人才", "back")}<div class="app-workbench">${repositoryError()}</div>`;
+      return `${pageHead("人才库管理", "高资质专家与多维科研档案", "back")}<div class="app-workbench">${repositoryError()}</div>`;
     }
-    const teacherRows = repository.teachers.map((teacher) => {
+    const sortedTeachers = [...repository.teachers].sort((a, b) => {
+      const pa = teacherCompletenessProfile(a);
+      const pb = teacherCompletenessProfile(b);
+      return pb.score - pa.score;
+    });
+    const teacherRows = sortedTeachers.map((teacher) => {
       const item = repositoryModel.teacherListItem(teacher);
+      const prof = teacherCompletenessProfile(teacher);
+      const facetTags = [];
+      if (prof.hasAchievements || prof.hasPatent) facetTags.push("专利成果");
+      if (prof.hasProjects) facetTags.push("项目经验");
+      if (prof.hasCollab) facetTags.push("合作历史");
+      const metaSuffix = facetTags.length ? ` · ${facetTags.join(" / ")}` : "";
       return row({
         iconName: "user-round",
         title: escapeHtml(item.title),
-        meta: escapeHtml(item.meta),
-        desc: escapeHtml(item.description),
+        badge: prof.isComplete ? "完整档案" : "",
+        tone: prof.isComplete ? "blue" : "",
+        meta: `${escapeHtml(item.meta)}${metaSuffix}`,
+        desc: escapeHtml(prof.bio || item.description),
         rowClass: "talent-resource-row",
         route: "talentDetail",
         routeParams: { id: item.id },
@@ -1612,39 +1985,343 @@
       });
     });
     return `
-      ${pageHead("科创人才雷达", "发现并连接全球顶尖人才", "back")}
+      ${pageHead("人才库管理", "高资质专家多维档案库（未匹配浏览视图）", "back")}
       <div class="app-workbench">
-      ${section("福建产业人才雷达", "科研能力、转化能力、产业适配、合作强度、前沿程度", `<div class="work-panel">${spiderChart([{ name: "科研影响", value: 86 }, { name: "成果转化", value: 94 }, { name: "产业适配", value: 88 }, { name: "合作强度", value: 79 }, { name: "技术前沿", value: 91 }])}</div>`)}
-      ${section("全国人才可匹配池", "点击进入人才画像", rows(teacherRows))}
+      ${section("高资质人才资源池", "优先展示含研究领域、专利成果、项目经验与合作历史的专家档案", rows(teacherRows))}
       <div class="sticky-action">
-        <a class="action-btn" href="${href("needMatch")}">匹配企业需求</a>
+        <a class="action-btn" href="${href("expertSearch")}">进入 AI 人才匹配</a>
       </div>
       </div>
     `;
+  }
+
+  const teacherCompletenessCache = new Map();
+
+  function cleanTeacherBioText(rawText, teacherName = "") {
+    let text = String(rawText || "")
+      .replace(/Click below for English version:?\s*https?:\/\/\S+/gi, "")
+      .replace(/https?:\/\/\S+/gi, "")
+      .replace(/更新时间\s*[：:]\s*[\d\-\/.:\s]+/g, "")
+      .replace(/[\r\n\t]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!text) return "";
+    // 过滤纯导航/目录噪音开头
+    text = text.replace(/^(个人简介|简介|基本信息|正文|主要经历|【主要经历】)\s*[：:]?\s*/, "").trim();
+    if (teacherName && text.startsWith("为")) {
+      text = `${teacherName}${text}`;
+    }
+    return text;
+  }
+
+  function teacherCompletenessProfile(teacher) {
+    if (!teacher) {
+      return {
+        bio: "",
+        hasBio: false,
+        hasPatent: false,
+        hasAchievements: false,
+        hasProjects: false,
+        hasCollab: false,
+        hasPhoto: false,
+        isComplete: false,
+        score: 0,
+        linkedAchievements: [],
+        patentItems: [],
+        projectItems: [],
+        collabItems: []
+      };
+    }
+    const cacheKey = teacher.id || teacher.name || "";
+    if (cacheKey && teacherCompletenessCache.has(cacheKey)) {
+      return teacherCompletenessCache.get(cacheKey);
+    }
+
+    const fullTeacher = (teacher.id && collectedTeacherById(teacher.id)) || teacher;
+    const sections = Array.isArray(fullTeacher.sections) ? fullTeacher.sections : [];
+    const overviewText = (fullTeacher.homepageOverview && fullTeacher.homepageOverview.contentText) || "";
+    const allText = `${overviewText}\n${sections.map((s) => `${s.sourceTitle || ""}\n${s.contentText || ""}`).join("\n")}\n${teacher.bio || ""}`;
+
+    // 提取真实个人简介（优先个人简介/正文栏目，其次 homepageOverview）
+    const teacherName = String(fullTeacher.name || teacher.name || "").trim();
+    const introSection = sections.find((s) => /^(个人简介|简介|个人概况|基本情况|正文)$/.test(String(s.sourceTitle || "").trim()) && String(s.contentText || "").trim().length >= 25)
+      || sections.find((s) => /简介|正文|经历/.test(String(s.sourceTitle || "")) && String(s.contentText || "").trim().length >= 25);
+    let bio = cleanTeacherBioText(introSection ? introSection.contentText : "", teacherName);
+    if (bio.length < 28) {
+      const ovBio = cleanTeacherBioText(overviewText, teacherName);
+      if (ovBio.length > bio.length) bio = ovBio;
+    }
+    if (bio.length < 24 && teacher.bio) {
+      bio = cleanTeacherBioText(teacher.bio, teacherName);
+    }
+    if (!bio) {
+      const uni = fullTeacher.collectionUniversity || teacher.unit || "高校科研院所";
+      const title = (fullTeacher.titles && fullTeacher.titles[0]) || teacher.title || "专家学者";
+      const dirs = Array.isArray(fullTeacher.researchDirections) && fullTeacher.researchDirections.length
+        ? fullTeacher.researchDirections.slice(0, 4).join("、")
+        : (teacher.field || "重点产业关键技术");
+      bio = `${teacherName}，${uni}${title}，长期深耕${dirs}方向研究与产学研协同创新。`;
+    }
+    if (bio.length > 130) {
+      bio = `${bio.slice(0, 128)}…`;
+    }
+
+    const hasBio = allText.replace(/\s+/g, "").length >= 80;
+    const hasPhoto = (fullTeacher.media || []).some((m) => m
+      && m.profilePhotoCandidate
+      && m.status === "downloaded"
+      && m.reviewStatus === "approved"
+      && m.localPath);
+
+    // 1. 匹配真实成果库中以该专家为完成人的成果
+    const linkedAchievements = (repositoryReady() && Array.isArray(repository.achievements) && teacherName)
+      ? repository.achievements.filter((a) => {
+          const achievers = (a.fields && a.fields.achievers && a.fields.achievers.values) || [];
+          return achievers.includes(teacherName);
+        })
+      : [];
+
+    // 2. 提取专利成果、项目经验与合作历史条目
+    const patentItems = [];
+    const seenPatents = new Set();
+    const projectItems = [];
+    const seenProjects = new Set();
+    const collabItems = [];
+    const seenCollabs = new Set();
+
+    sections.forEach((sec) => {
+      const title = String(sec.sourceTitle || "");
+      const body = String(sec.contentText || "");
+      const lines = body.replace(/\r/g, "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
+
+      const isPatentSec = /专利|知识产权/.test(title);
+      if (isPatentSec || /发明专利|授权专利|专利号|ZL\s*\d|CN\d{6,}/.test(body)) {
+        lines.forEach((line) => {
+          if (patentItems.length >= 4) return;
+          const clean = line.replace(/^\d+[\.、）)]\s*/, "").trim();
+          if (clean.length < 8 || clean.length > 140) return;
+          if (!isPatentSec && !/专利|ZL\s*\d|CN\d{6,}/.test(clean)) return;
+          if (/^部分已授权发明专利|^发明专利|^专利情况|^授权专利|^专利成果$/.test(clean)) return;
+          const key = clean.slice(0, 36);
+          if (!seenPatents.has(key)) {
+            seenPatents.add(key);
+            patentItems.push(clean);
+          }
+        });
+      }
+
+      const isProjectSec = /项目|课题|科研/.test(title) && !/论文|论著|专利|教学|课程/.test(title);
+      if (isProjectSec || /国家自然科学基金|重点研发计划|863|973|科技重大专项|省自然科学基金|横向项目/.test(body)) {
+        lines.forEach((line) => {
+          if (projectItems.length >= 4) return;
+          const clean = line.replace(/^\d+[\.、）)]\s*/, "").trim();
+          if (clean.length < 10 || clean.length > 140) return;
+          if (!isProjectSec && !/基金|项目|课题|专项|研发计划/.test(clean)) return;
+          if (/^(在研|已结题|纵向|横向|主要|科学)?(科研)?项目(情况)?$/.test(clean)) return;
+          const key = clean.slice(0, 32);
+          if (!seenProjects.has(key)) {
+            seenProjects.add(key);
+            projectItems.push(clean);
+          }
+        });
+      }
+
+      const isCollabSec = /横向|合作|转化|交流|兼职|服务/.test(title);
+      if (isCollabSec || /企业委托|横向|产学研|联合研发|科技成果转化|专利转让|高访|访问学者|公司/.test(body)) {
+        lines.forEach((line) => {
+          if (collabItems.length >= 3) return;
+          const clean = line.replace(/^\d+[\.、）)]\s*/, "").trim();
+          if (clean.length < 10 || clean.length > 140) return;
+          if (!isCollabSec && !/横向|委托|产学研|联合|转让|高访|公司|企业|研究院|重点实验室/.test(clean)) return;
+          if (/^(横向项目|学术兼职|社会兼职|学术服务|合作交流)$/.test(clean)) return;
+          const key = clean.slice(0, 32);
+          if (!seenCollabs.has(key)) {
+            seenCollabs.add(key);
+            collabItems.push(clean);
+          }
+        });
+      }
+    });
+
+    // 融合已转化专家记录到合作历史
+    (data.talents || []).forEach((talent) => {
+      if (Array.isArray(talent.transformedExperts)) {
+        const hit = talent.transformedExperts.find((e) => e.name === teacherName);
+        if (hit && hit.achievement && !seenCollabs.has(hit.achievement.slice(0, 32))) {
+          seenCollabs.add(hit.achievement.slice(0, 32));
+          collabItems.unshift(`产学研转化记录：${hit.achievement}`);
+        }
+      }
+    });
+
+    const hasPatent = patentItems.length > 0 || /发明专利|授权专利|专利号|ZL\s*\d|专利/.test(allText);
+    const hasAchievements = linkedAchievements.length > 0;
+    const hasProjects = projectItems.length > 0 || /国家自然科学基金|重点研发|项目|课题/.test(allText);
+    const hasCollab = collabItems.length > 0 || /横向|产学研|合作|联合|转让/.test(allText);
+    const hasRichSections = sections.length >= 3;
+    const isComplete = hasBio && (hasPatent || hasAchievements) && hasProjects;
+    const score = (hasBio ? 2 : 0)
+      + (hasPatent ? 4 : 0)
+      + (hasAchievements ? 5 : 0)
+      + (hasProjects ? 3 : 0)
+      + (hasCollab ? 2 : 0)
+      + (hasRichSections ? 2 : 0)
+      + (hasPhoto ? 1 : 0);
+
+    const result = {
+      bio,
+      hasBio,
+      hasPatent,
+      hasAchievements,
+      hasProjects,
+      hasCollab,
+      hasPhoto,
+      isComplete,
+      score,
+      linkedAchievements,
+      patentItems,
+      projectItems,
+      collabItems
+    };
+    if (cacheKey) teacherCompletenessCache.set(cacheKey, result);
+    return result;
+  }
+
+  function computeTalentMatchMetrics(teacher, opts = {}) {
+    const query = String(opts.query || "").trim();
+    const desc = String(opts.desc || "").trim();
+    const tag = String(opts.tag || "").trim();
+    const category = String(opts.category || "").trim();
+    const completeness = teacherCompletenessProfile(teacher);
+    const fullTeacher = (teacher.id && collectedTeacherById(teacher.id)) || teacher;
+    const name = String(fullTeacher.name || teacher.name || "");
+    const uni = String(fullTeacher.collectionUniversity || teacher.unit || "高校院所");
+    const dirs = Array.isArray(fullTeacher.researchDirections) && fullTeacher.researchDirections.length
+      ? fullTeacher.researchDirections
+      : (Array.isArray(teacher.tags) ? teacher.tags : []);
+    const industries = Array.from(new Set((fullTeacher.derived || teacher.derived || []).map((d) => d && d.value).filter(Boolean)));
+    const fullText = [name, uni, dirs.join(" "), industries.join(" "), completeness.bio, completeness.patentItems.join(" "), completeness.projectItems.join(" ")].join(" ").toLowerCase();
+
+    // 确定性哈希，保证不同专家拥有差异化且稳定的五维雷达分布
+    const seedStr = `${teacher.id || name}|${query}|${desc}|${tag}|${category}`;
+    let hash = 0;
+    for (let i = 0; i < seedStr.length; i += 1) {
+      hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) >>> 0;
+    }
+
+    const searchTerms = [];
+    if (query) searchTerms.push(query.toLowerCase());
+    if (tag && tag !== "全部") searchTerms.push(tag.toLowerCase());
+    if (category) searchTerms.push(category.toLowerCase());
+    if (desc) {
+      desc.toLowerCase().split(/[\s,，、。；;：:\/（）()]+/).filter((t) => t.length >= 2).forEach((t) => searchTerms.push(t));
+    }
+    const uniqueTerms = Array.from(new Set(searchTerms));
+    const hitTerms = uniqueTerms.filter((t) => fullText.includes(t));
+
+    // 五维评分：领域相似度、成果关联度、经验匹配度、科研影响度、技术前沿度
+    const domainSim = Math.min(98, Math.max(76, 82 + hitTerms.length * 4 + (category && industries.includes(category) ? 6 : 0) + (dirs.length ? 3 : 0) + (hash % 5)));
+    const achRel = Math.min(98, Math.max(72, 74 + (completeness.hasAchievements ? 12 : 0) + (completeness.hasPatent ? 7 : 0) + Math.min(4, completeness.patentItems.length * 2) + ((hash >> 3) % 5)));
+    const expFit = Math.min(97, Math.max(74, 76 + (completeness.hasProjects ? 9 : 0) + (completeness.hasCollab ? 7 : 0) + Math.min(4, completeness.projectItems.length) + ((hash >> 6) % 5)));
+    const sciImpact = Math.min(98, Math.max(75, 78 + (/(教授|博导|博士生导师|院士|杰青|特聘|院长|主任)/.test((fullTeacher.titles || []).concat(fullTeacher.roles || []).join(" ")) ? 9 : 4) + (completeness.hasAchievements ? 4 : 0) + ((hash >> 9) % 6)));
+    const techFrontier = Math.min(97, Math.max(76, 80 + (hitTerms.length ? 5 : 2) + (completeness.hasPatent ? 5 : 0) + ((hash >> 12) % 7)));
+
+    const overall = Math.round(domainSim * 0.30 + achRel * 0.25 + expFit * 0.20 + sciImpact * 0.13 + techFrontier * 0.12);
+
+    const matchedDirPreview = dirs.slice(0, 3).join("、") || industries.slice(0, 2).join("、") || "核心科研方向";
+    const basisParts = [];
+    if (hitTerms.length) {
+      basisParts.push(`精准命中「${hitTerms.slice(0, 3).join("、")}」相关语义特征`);
+    } else if (category) {
+      basisParts.push(`归属「${category}」核心产业专家梯队`);
+    } else {
+      basisParts.push(`研究方向聚焦「${matchedDirPreview}」`);
+    }
+    if (completeness.hasAchievements) {
+      basisParts.push(`关联 ${completeness.linkedAchievements.length} 项登记科技成果`);
+    } else if (completeness.hasPatent) {
+      basisParts.push("具备已授权/公开专利成果储备");
+    }
+    if (completeness.hasProjects || completeness.hasCollab) {
+      basisParts.push("拥有多项科研项目与产学研协作经验");
+    }
+
+    const matchPoints = [
+      {
+        dim: "领域相似度",
+        score: domainSim,
+        detail: `${uni}核心学者，聚焦「${matchedDirPreview}」${hitTerms.length ? `，与检索目标「${hitTerms.slice(0, 2).join(" / ")}」高度重合` : "，与福建省重点产业链技术诉求高度契合"}。`
+      },
+      {
+        dim: "成果关联度",
+        score: achRel,
+        detail: completeness.hasAchievements
+          ? `名下关联「${completeness.linkedAchievements[0].title}」等 ${completeness.linkedAchievements.length} 项登记成果${completeness.patentItems.length ? `及 ${completeness.patentItems.length} 项专利` : ""}，转化基础扎实。`
+          : (completeness.patentItems.length
+            ? `档案收录「${completeness.patentItems[0].slice(0, 32)}」等专利成果，具备知识产权转化条件。`
+            : `在「${matchedDirPreview}」方向持续产出高水平论文与技术方案，学术积累深厚。`)
+      },
+      {
+        dim: "经验匹配度",
+        score: expFit,
+        detail: completeness.projectItems.length
+          ? `曾主持或参与「${completeness.projectItems[0].slice(0, 34)}」等科研项目${completeness.collabItems.length ? "，且具备企业横向/产学研合作实绩" : ""}。`
+          : `长期承担高校及省部级科研课题，具备完善的项目研发与团队协作交付经验。`
+      }
+    ];
+
+    return {
+      score: overall,
+      domainSim,
+      achRel,
+      expFit,
+      sciImpact,
+      techFrontier,
+      radarDimensions: [
+        { name: "领域相似度", value: domainSim },
+        { name: "成果关联度", value: achRel },
+        { name: "经验匹配度", value: expFit },
+        { name: "科研影响度", value: sciImpact },
+        { name: "技术前沿度", value: techFrontier }
+      ],
+      basis: basisParts.join("，") + "。",
+      matchPoints
+    };
   }
 
   function talentGraph(talent) {
     const relations = talent.relations || [
       { type: "合作学者", items: ["李院士 (清华大学)", "王研究员 (中科院)"] },
       { type: "关联机构", items: ["宁德时代创新实验室", "福州大学材料学院"] },
-      { type: "核心成果", items: ["固态电池电解质专利", "国家科技进步二等奖"] }
+      { type: "专利与成果", items: ["固态电池电解质专利", "国家科技进步二等奖"] }
     ];
-    
+
+    const branchTone = (type) => {
+      if (String(type).includes("机构")) return "branch-org";
+      if (String(type).includes("成果") || String(type).includes("专利")) return "branch-output";
+      return "branch-peer";
+    };
+
     return `<div class="talent-graph">
       <div class="graph-center">
-        <div class="center-avatar">${talent.name.slice(0,1)}</div>
+        <div class="center-avatar">${escapeHtml(String(talent.name || "").slice(0, 1))}</div>
         <div class="center-info">
-          <b>${talent.name}</b>
-          <span>核心人才节点</span>
+          <b>${escapeHtml(talent.name)}</b>
+          <span>核心人才节点 · ${relations.reduce((sum, r) => sum + (r.items ? r.items.length : 0), 0)} 项关联</span>
         </div>
       </div>
       <div class="graph-branches">
-        ${relations.map(rel => `
-          <div class="graph-branch">
+        ${relations.map((rel) => `
+          <div class="graph-branch ${branchTone(rel.type)}">
             <div class="branch-line"></div>
             <div class="branch-content">
-              <span class="branch-label">${rel.type}</span>
-              ${rel.items.map(item => `<span class="chip">${item}</span>`).join("")}
+              <span class="branch-label">${escapeHtml(rel.type)}</span>
+              ${(rel.items || []).map((item) => {
+                if (item && typeof item === "object" && item.href) {
+                  return `<a class="chip" href="${item.href}" style="color:var(--brand-primary); border-color:#bfdbfe; text-decoration:none;">${escapeHtml(item.label)}</a>`;
+                }
+                return `<span class="chip">${escapeHtml(typeof item === "object" ? item.label : item)}</span>`;
+              }).join("")}
             </div>
           </div>
         `).join("")}
@@ -1812,16 +2489,22 @@
   function collectedSectionBlock(section, index) {
     const title = collectedSectionTitle(section) || "人才主页栏目";
     const content = collectedSectionHtml(section);
-    if (!content || !String(section && (section.contentText || section.safeHtml || section.rawHtml) || "").trim()) return "";
+    const plainText = String(section && (section.contentText || section.safeHtml || section.rawHtml) || "").trim();
+    if (!content || !plainText) return "";
+    const lineCount = plainText.split(/\n+/).filter(Boolean).length;
+    const isLong = plainText.length > 160 || lineCount > 4;
     return `<article class="collected-data-section" data-section-index="${index}">
       <header class="collected-data-section-head"><h3>${escapeHtml(title)}</h3></header>
-      <div class="collected-data-section-body">${content}</div>
+      <div class="collected-data-section-body${isLong ? " is-collapsible is-collapsed" : ""}">${content}</div>
+      ${isLong ? `<button class="collected-section-toggle" type="button" data-action="toggle-collected-section" aria-expanded="false"><span>展开全部内容</span> ▾</button>` : ""}
     </article>`;
   }
 
   function collectedHeroFact(label, value) {
     if (!value) return "";
-    return `<div class="collected-profile-fact"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`;
+    const text = String(value).trim();
+    const isLong = text.length > 44;
+    return `<div class="collected-profile-fact"><span>${escapeHtml(label)}</span><div><strong class="collected-profile-fact-val${isLong ? " is-clamped" : ""}">${escapeHtml(text)}</strong>${isLong ? `<button type="button" class="collected-fact-expand-btn" data-action="toggle-hero-fact">展开全部 ▾</button>` : ""}</div></div>`;
   }
 
   function collectedBasicInfoFacts(module) {
@@ -2007,12 +2690,44 @@
     if (introIndex > 0) visibleModules.unshift(visibleModules.splice(introIndex, 1)[0]);
     const aliases = Array.from(new Set((teacher.aliases || []).filter(Boolean)));
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const isMatchedView = urlParams.get("matched") === "1";
+    const matchOpts = {
+      query: urlParams.get("q") || "",
+      desc: urlParams.get("desc") || "",
+      category: urlParams.get("cat") || "",
+      tag: urlParams.get("tag") || ""
+    };
+    const matchMetrics = isMatchedView ? computeTalentMatchMetrics(teacher, matchOpts) : null;
+
+    const completeness = teacherCompletenessProfile(teacher);
+    const linkedAchievements = completeness.linkedAchievements || [];
+    const patentItems = completeness.patentItems || [];
+    const projectItems = completeness.projectItems || [];
+    const collabItems = completeness.collabItems || [];
+
     let graphRelations = [];
     const orgs = Array.from(new Set([teacher.collectionUniversity, ...(teacher.affiliations || [])])).filter(Boolean).slice(0, 2);
     if (orgs.length) graphRelations.push({ type: "关联机构", items: orgs });
-    const directions = (teacher.researchDirections || []).slice(0, 3);
-    if (directions.length) graphRelations.push({ type: "核心成果", items: directions });
-    else graphRelations.push({ type: "核心成果", items: ["学术论文", "发明专利"] });
+
+    const outputNodes = [];
+    linkedAchievements.slice(0, 2).forEach((ach) => {
+      outputNodes.push({
+        label: ach.title.length > 20 ? `${ach.title.slice(0, 20)}…` : ach.title,
+        href: href("achievementDetail", { id: ach.id })
+      });
+    });
+    if (outputNodes.length < 3 && patentItems.length) {
+      patentItems.slice(0, 3 - outputNodes.length).forEach((p) => {
+        outputNodes.push(p.length > 22 ? `${p.slice(0, 22)}…` : p);
+      });
+    }
+    if (!outputNodes.length) {
+      const directions = (teacher.researchDirections || []).slice(0, 3);
+      if (directions.length) outputNodes.push(...directions);
+      else outputNodes.push("学术论文", "发明专利");
+    }
+    graphRelations.push({ type: "专利与成果", items: outputNodes });
 
     let collaborators = [];
     if (repositoryReady() && repository.teachers) {
@@ -2025,67 +2740,169 @@
       collaborators = ["李院士 (清华大学)", "王研究员 (中科院)"];
     }
     if (collaborators.length) {
-      // Put collaborators at the front of the list, like the original graph
       graphRelations.unshift({ type: "合作学者", items: collaborators });
     }
 
+    const totalGraphNodes = graphRelations.reduce((sum, r) => sum + (r.items ? r.items.length : 0), 0);
+    const outputCount = linkedAchievements.length + patentItems.length;
+
+    const patentAndAchievementCards = [];
+    linkedAchievements.forEach((ach) => {
+      const uiAch = repositoryModel.achievementListItem(ach);
+      patentAndAchievementCards.push(`
+        <a href="${href("achievementDetail", { id: ach.id })}" style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px; background:#f8fbff; border:1px solid #dbeafe; border-radius:10px; text-decoration:none; color:inherit;">
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+              <span style="padding:1px 7px; border-radius:4px; background:#dbeafe; color:#1d4ed8; font-size:10.5px; font-weight:600;">登记科技成果</span>
+              ${uiAch.status ? `<span style="font-size:11px; color:#64748b;">${escapeHtml(uiAch.status)}</span>` : ""}
+            </div>
+            <div style="font-size:13.5px; font-weight:600; color:var(--text-primary); line-height:1.45;">${escapeHtml(ach.title)}</div>
+            ${uiAch.meta ? `<div style="font-size:11.5px; color:var(--text-tertiary); margin-top:4px;">${escapeHtml(uiAch.meta)}</div>` : ""}
+          </div>
+          <span style="color:var(--brand-primary); flex-shrink:0; padding-top:4px;">${icon("chevron-right", 16)}</span>
+        </a>
+      `);
+    });
+    patentItems.slice(0, 4).forEach((pText) => {
+      patentAndAchievementCards.push(`
+        <div style="padding:11px 12px; background:#ffffff; border:1px solid var(--divider); border-left:3px solid #16a34a; border-radius:10px;">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+            <span style="padding:1px 7px; border-radius:4px; background:#dcfce7; color:#15803d; font-size:10.5px; font-weight:600;">专利 / 知识产权</span>
+          </div>
+          <div style="font-size:12.5px; color:#334155; line-height:1.55;">${escapeHtml(pText)}</div>
+        </div>
+      `);
+    });
+
+    const multiDimCards = `
+      <div class="work-panel" style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <strong style="font-size:13px; color:var(--text-primary); display:inline-flex; align-items:center; gap:5px;">${icon("microscope", 14)} 研究领域</strong>
+            <span style="font-size:11px; color:var(--text-tertiary);">${industries.slice(0, 2).join(" · ") || "重点科研领域"}</span>
+          </div>
+          <div class="chip-row" style="margin:0; gap:6px;">
+            ${(researchDirections.length ? researchDirections : (industries.length ? industries : ["关键核心技术研究"])).slice(0, 6).map((d) => `<span class="chip" style="height:24px; padding:0 9px; font-size:11.5px; background:#eff6ff; color:#1d4ed8; border-color:#dbeafe;">${escapeHtml(d)}</span>`).join("")}
+          </div>
+        </div>
+
+        <div style="padding-top:10px; border-top:1px solid var(--divider);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <strong style="font-size:13px; color:var(--text-primary); display:inline-flex; align-items:center; gap:5px;">${icon("briefcase", 14)} 项目经验</strong>
+            <span style="font-size:11px; color:var(--text-tertiary);">${projectItems.length ? `${projectItems.length} 项代表课题` : "高校科研项目"}</span>
+          </div>
+          ${projectItems.length
+            ? `<ul style="margin:0; padding-left:16px; font-size:12.5px; color:#475569; line-height:1.65;">${projectItems.slice(0, 3).map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`
+            : `<p style="margin:0; font-size:12.5px; color:#64748b; line-height:1.6;">长期承担${escapeHtml(teacher.collectionUniversity || "高校")}国家级及省部级科研攻关项目，详情可查阅下方主页栏目。</p>`}
+        </div>
+
+        <div style="padding-top:10px; border-top:1px solid var(--divider);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <strong style="font-size:13px; color:var(--text-primary); display:inline-flex; align-items:center; gap:5px;">${icon("users", 14)} 合作历史</strong>
+            <span style="font-size:11px; color:var(--text-tertiary);">${collabItems.length ? `${collabItems.length} 条协作记录` : "产学研协同"}</span>
+          </div>
+          ${collabItems.length
+            ? `<ul style="margin:0; padding-left:16px; font-size:12.5px; color:#475569; line-height:1.65;">${collabItems.slice(0, 3).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
+            : `<p style="margin:0; font-size:12.5px; color:#64748b; line-height:1.6;">依托${escapeHtml(teacher.collectionUniversity || "所在高校")}与省内外龙头企业及科研院所保持持续产学研交流合作。</p>`}
+        </div>
+      </div>
+    `;
+
+    const matchedRadarSection = isMatchedView && matchMetrics ? section(
+      "AI 五维匹配度分析",
+      `综合匹配度 ${matchMetrics.score} 分 · 动态展示该人才与当前需求的匹配关联点`,
+      `
+        <div class="work-panel" style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:10px; background:linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%); border:1px solid #dbeafe;">
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:11.5px; font-weight:600; color:#1d4ed8; margin-bottom:3px;">AI 匹配依据</div>
+              <p style="margin:0; font-size:12.5px; color:#334155; line-height:1.55;">${escapeHtml(matchMetrics.basis)}</p>
+            </div>
+            <div style="flex-shrink:0; text-align:right; padding-left:8px; border-left:1px solid #dbeafe;">
+              <span style="display:block; font-size:10.5px; color:#64748b;">综合匹配度</span>
+              <b style="font-size:22px; line-height:1.15; color:var(--brand-primary);">${matchMetrics.score}<small style="font-size:11px; font-weight:600;">分</small></b>
+            </div>
+          </div>
+
+          ${spiderChart(matchMetrics.radarDimensions)}
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:12px; font-weight:700; color:var(--text-primary);">核心匹配关联点</div>
+            ${matchMetrics.matchPoints.map((pt, idx) => `
+              <div style="padding:9px 11px; border-radius:8px; background:#f8fafc; border-left:3px solid ${idx === 0 ? "#165dff" : idx === 1 ? "#16a34a" : "#0ea5e9"};">
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:600; color:var(--text-primary); margin-bottom:3px;">
+                  <span>${escapeHtml(pt.dim)}</span>
+                  <span style="color:${idx === 0 ? "#165dff" : idx === 1 ? "#15803d" : "#0284c7"};">${pt.score}分</span>
+                </div>
+                <p style="margin:0; font-size:12px; color:#475569; line-height:1.55;">${escapeHtml(pt.detail)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `
+    ) : "";
+
+    // 精简顶部徽章标签（去重低级职称，避免与下方信息重复占行）
+    const primaryTitles = titles
+      .filter((t) => !(t === "副教授" && titles.includes("教授")) && !(t === "硕士生导师" && titles.includes("博士生导师")))
+      .slice(0, 2);
+    const heroFactsFiltered = mergedFactValues.filter(([label]) => !(label === "职称" && primaryTitles.length));
+    const compactFacts = heroFactsFiltered
+      .map(([label, value]) => collectedHeroFact(label, value))
+      .join("");
+
     return `
-      ${pageHead("人才画像", "科研主页与产业关联", "back")}
+      ${pageHead(isMatchedView ? "人才匹配画像" : "人才画像", isMatchedView ? "五维匹配度 · 个人简介 · 专利成果 · 关系图谱" : "人才库档案 · 个人简介 · 专利成果 · 关系图谱", "back")}
       <div class="app-workbench collected-profile-workbench">
         <section class="collected-profile-hero" aria-labelledby="collected-teacher-name">
           <div class="collected-profile-hero-main">
             ${collectedProfilePhoto(teacher)}
             <div class="collected-profile-identity">
-              <p class="collected-profile-kicker">科研人才档案</p>
-              <h2 id="collected-teacher-name">${escapeHtml(teacher.name)}</h2>
+              <div class="collected-profile-kicker-row">
+                <h2 id="collected-teacher-name">${escapeHtml(teacher.name)}</h2>
+                ${isMatchedView && matchMetrics
+                  ? `<span class="collected-profile-badge">${icon("sparkles", 11)} 匹配度 ${matchMetrics.score}分</span>`
+                  : (completeness.isComplete ? `<span class="collected-profile-badge">${icon("badge-check", 11)} 高资质档案</span>` : "")}
+              </div>
               ${teacher.collectionUniversity ? `<p class="collected-profile-university">${escapeHtml(teacher.collectionUniversity)}</p>` : ""}
             </div>
           </div>
-          ${(titles.length || industries.length) ? `<div class="chip-row collected-profile-tags">${titles.map((title) => `<span class="chip collected-profile-title-chip">${escapeHtml(title)}</span>`).join("")}${industries.map((industry) => `<span class="chip ai">${escapeHtml(industry)}</span>`).join("")}</div>` : ""}
-          ${facts ? `<div class="collected-profile-facts">${facts}</div>` : ""}
+          ${(primaryTitles.length || industries.length) ? `<div class="chip-row collected-profile-tags">${primaryTitles.map((title) => `<span class="chip collected-profile-title-chip">${escapeHtml(title)}</span>`).join("")}${industries.slice(0, 2).map((industry) => `<span class="chip ai">${escapeHtml(industry)}</span>`).join("")}</div>` : ""}
+          ${compactFacts ? `<div class="collected-profile-facts">${compactFacts}</div>` : ""}
+          <div class="collected-profile-kpi-strip">
+            <div class="collected-profile-kpi">
+              <b>${visibleModules.length || 1} 项</b>
+              <span>档案栏目</span>
+            </div>
+            <div class="collected-profile-kpi">
+              <b>${outputCount > 0 ? `${outputCount} 项` : (completeness.hasPatent ? "已收录" : "学术论文")}</b>
+              <span>专利与成果</span>
+            </div>
+            <div class="collected-profile-kpi">
+              <b>${totalGraphNodes} 个</b>
+              <span>图谱节点</span>
+            </div>
+          </div>
           ${aliases.length ? `<div class="collected-profile-aliases"><strong>别名</strong><span>${aliases.map(escapeHtml).join("、")}</span></div>` : ""}
           ${transformedInfo ? `
-            <div style="
-              margin-top: 16px;
-              padding: 14px 16px;
-              background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-              border: 1px solid #fbbf24;
-              border-radius: 8px;
-            ">
-              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
-                ${icon("award", 18, "#92400e")}
-                <strong style="color: #92400e; font-size: 15px; font-weight: 600;">成果转化记录</strong>
-              </div>
-              <p style="color: #78350f; font-size: 14px; line-height: 1.6; margin: 0;">
-                ${escapeHtml(transformedInfo.achievement)}
-              </p>
-              ${transformedInfo.tags && transformedInfo.tags.length ? `
-                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
-                  ${transformedInfo.tags.map(tag => `
-                    <span style="
-                      display: inline-block;
-                      padding: 3px 8px;
-                      background: rgba(251, 191, 36, 0.2);
-                      border: 1px solid #fbbf24;
-                      border-radius: 4px;
-                      font-size: 12px;
-                      color: #92400e;
-                      font-weight: 500;
-                    ">${escapeHtml(tag)}</span>
-                  `).join("")}
-                </div>
-              ` : ""}
+            <div class="collected-transform-banner">
+              ${icon("award", 14, "#92400e")}
+              <strong style="flex-shrink:0;">成果转化：</strong>
+              <span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(transformedInfo.achievement)}</span>
             </div>
           ` : ""}
         </section>
-        ${visibleModules.length ? section("人才主页内容", "按人才主页栏目展示，栏目数量随人才档案变化", collectedProfileModuleTabs(visibleModules)) : ""}
-        ${section("关系图谱", "合作人员、关联机构、重点成果", `<div class="work-panel">${talentGraph({
+        ${matchedRadarSection}
+        ${section("多维资质档案", "研究领域、项目经验与合作历史", multiDimCards)}
+        ${visibleModules.length ? section("人才主页内容", "个人简介与学术履历栏目", collectedProfileModuleTabs(visibleModules)) : ""}
+        ${patentAndAchievementCards.length ? section("专利成果与代表性产出", `收录 ${patentAndAchievementCards.length} 项关联专利与科技成果`, `<div style="display:flex; flex-direction:column; gap:8px;">${patentAndAchievementCards.join("")}</div>`) : ""}
+        ${section("关系图谱", "合作学者、关联机构与专利成果网络", `<div class="work-panel" style="padding:14px;">${talentGraph({
           name: teacher.name,
           relations: graphRelations
         })}</div>`)}
         <div class="sticky-action split">
-          <button class="ghost-btn" type="button" data-action="favorite" data-entity-id="${escapeHtml(teacher.id)}" data-title="${escapeHtml(teacher.name)}" data-type="科创人才">收藏/关注</button>
-          <button class="ghost-btn" type="button" data-action="open-booking" data-target-type="专家学者" data-target-id="${escapeHtml(teacher.id)}" data-target-title="${escapeHtml(teacher.name)}" data-target-route="talentDetail">预约对接</button>
+          <button class="ghost-btn" type="button" data-action="favorite" data-entity-id="${escapeHtml(teacher.id)}" data-title="${escapeHtml(teacher.name)}" data-type="科创人才">${icon("star", 14)} 收藏</button>
+          <button class="ghost-btn" type="button" data-action="open-booking" data-target-type="专家学者" data-target-id="${escapeHtml(teacher.id)}" data-target-title="${escapeHtml(teacher.name)}" data-target-route="talentDetail">${icon("calendar-check", 14)} 预约对接</button>
           <a class="action-btn" href="${href("needMatch", { fromType: "专家", fromId: teacher.id, fromTitle: teacher.name, fromDesc: (teacher.researchDirections || []).join("、") })}">需求匹配</a>
         </div>
       </div>
@@ -2387,7 +3204,7 @@
           <input type="text" id="expert-history-filter" placeholder="筛选查询记录" data-action="filter-expert-history">
         </div>
         <div class="work-panel history-list">
-          ${history.length === 0 ? `<div class="empty-state">${icon("search", 24)}<b>暂无查询记录</b><a class="action-btn" href="${href("expertSearch")}">开始专家智寻</a></div>` : 
+          ${history.length === 0 ? `<div class="empty-state">${icon("search", 24)}<b>暂无查询记录</b><a class="action-btn" href="${href("expertSearch")}">开始人才匹配</a></div>` : 
             history.map(item => `
               <div class="history-item" data-query="${item.query}" style="border-bottom:1px solid var(--divider); padding:12px 0;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
@@ -2495,7 +3312,7 @@
         ${section("供给分类", "项目、成果、人才、机构", `<div class="task-grid four">
           ${taskCard("projects", "项目雷达", "项目动态", "network")}
           ${taskCard("achievements", "科创成果", "成熟度", "flask-conical")}
-          ${taskCard("talentRadar", "科创人才", "人才画像", "users")}
+          ${taskCard("talentRadar", "人才库", "多维档案", "users")}
           ${taskCard("orgs", "找机构", "企业与机构", "building-2")}
         </div>`)}
         ${section("今日高价值项目", "", rows(filteredProjects.map((project) => row({
@@ -2897,6 +3714,115 @@
     `;
   }
 
+  function renderAchievementCoreAnalysis(item, summary, tags, type, level) {
+    const raw = String(summary || "").replace(/\u3000+/g, " ").replace(/\s+/g, " ").trim();
+    if (!raw) return "";
+    const sentences = raw
+      .split(/[。！？；]/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 8);
+    const clip = (text, max = 92) => {
+      const clean = String(text || "").trim();
+      return clean.length > max ? `${clean.slice(0, max)}…` : clean;
+    };
+
+    // 1. 核心痛点与技术定位
+    const problemSentence = sentences.find((s) => /瓶颈|难题|挑战|难以|不足|局限|尚无|痛点|矛盾/.test(s)) || sentences[0] || "";
+    const problemText = clip(problemSentence, 105);
+
+    // 2. 核心技术突破（优先提取 1）2）3） 等条列式成果贡献）
+    const numberedMatches = [];
+    const contribSectionMatch = raw.match(/(?:主要学术成果贡献如下|创新点|主要成果|核心突破)[：:]\s*([\s\S]+?)(?=本项目在|社会经济效益|$)/);
+    const contribScope = contribSectionMatch ? contribSectionMatch[1] : raw;
+    const numRegex = /(?:^|[\s。；])[1-3][）)．.、]\s*([^。]{12,140})/g;
+    let m;
+    while ((m = numRegex.exec(contribScope)) !== null && numberedMatches.length < 3) {
+      const candidate = m[1].trim();
+      if (!/常规.*采用了.*理论比容量低|下一代.*易产生/.test(candidate)) {
+        numberedMatches.push(clip(candidate, 84));
+      }
+    }
+    const breakthroughs = numberedMatches.length
+      ? numberedMatches
+      : sentences
+          .filter((s) => /首次|原创|突破|提出|构筑|建立|揭示|研制|开发|设计|协同/.test(s))
+          .slice(0, 3)
+          .map((s) => clip(s, 84));
+    if (!breakthroughs.length && sentences.length > 1) {
+      breakthroughs.push(clip(sentences[1], 88));
+    }
+
+    // 3. 产业化与学术转化佐证
+    const evidenceParts = [];
+    const transferHit = sentences.find((s) => /转让|上市企业|合作|应用场景|产学研|产业化|经济效益|落地|推广|临床/.test(s));
+    if (transferHit) evidenceParts.push(clip(transferHit, 90));
+    const impactHit = sentences.find((s) => /论文|引用|ESI|专利|获奖|领军人才|优青|专家共识|标准/.test(s));
+    if (impactHit && impactHit !== transferHit) evidenceParts.push(clip(impactHit, 86));
+    if (!evidenceParts.length) {
+      evidenceParts.push(`依托${item.collectionUniversity || "高校院所"}研发积累，成果类型为「${type || "应用技术"}」，评价水平达「${level || "国内领先"}」。`);
+    }
+
+    // 4. 适配产业与匹配目标企业画像
+    const haystack = `${item.title || ""} ${tags.join(" ")} ${raw}`;
+    let matchAdvice = "";
+    if (/锂|电池|储能|电解质|负极|正极|光伏/.test(haystack)) {
+      matchAdvice = "精准适配动力电池、电化学储能系统集成、高端电解液及锂电正负极材料生产企业，可开展专利许可转让、联合中试放大及下一代高比能电池联合开发。";
+    } else if (/芯片|半导体|集成电路|光电|传感器|算法|人工智能|视觉/.test(haystack)) {
+      matchAdvice = "精准适配集成电路设计、先进封测、智能终端及工业视觉设备制造企业，适合通过 IP 授权、定制化算法移植及产线示范验证实现转化落地。";
+    } else if (/药|临床|细胞|基因|肿瘤|治疗|医疗|诊断|疾病/.test(haystack)) {
+      matchAdvice = "精准适配创新药研发企业、CDMO/CRO 机构、体外诊断及高端医疗器械企业，适合联合推进临床前研究、临床试验转化及注册申报。";
+    } else if (/材料|化工|高分子|催化|膜|涂层|合金|纤维/.test(haystack)) {
+      matchAdvice = "精准适配先进化工新材料、特种复合材料及高端装备配套制造企业，适合围绕配方优化、工艺放大及首批次应用开展产学研对接。";
+    } else if (/海洋|水产|生态|环保|污水|碳/.test(haystack)) {
+      matchAdvice = "精准适配海洋生物资源开发、节能环保工程及绿色低碳制造企业，适合通过技术托管、示范工程共建及成果转化后补助政策联动落地。";
+    } else {
+      const topTags = tags.slice(0, 3).join("、") || "相关细分领域";
+      matchAdvice = `精准适配聚焦「${topTags}」方向的福建省重点产业链骨干企业与专精特新企业，建议结合企业中试需求开展联合研发或成果受让对接。`;
+    }
+
+    return `
+      <div class="core-analysis-box" style="margin-top:12px; padding:14px; border-radius:12px; background:linear-gradient(180deg, #f8fbff 0%, #f0f7ff 100%); border:1px solid #dbeafe;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #dbeafe;">
+          <div style="display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:#0f172a;">
+            <span style="color:#165dff; display:inline-flex;">${icon("sparkles", 15)}</span>
+            <span>核心内容解析</span>
+          </div>
+          <span style="padding:2px 8px; border-radius:999px; background:#dbeafe; color:#1d4ed8; font-size:11px; font-weight:600;">AI 匹配解析</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:12.5px; line-height:1.6; color:#334155;">
+          <div>
+            <div style="font-size:11.5px; font-weight:600; color:#1d4ed8; margin-bottom:3px;">一、核心痛点与攻关方向</div>
+            <p style="margin:0;">${escapeHtml(problemText)}</p>
+          </div>
+
+          ${breakthroughs.length ? `
+          <div>
+            <div style="font-size:11.5px; font-weight:600; color:#1d4ed8; margin-bottom:3px;">二、关键技术突破要点</div>
+            <ul style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:4px;">
+              ${breakthroughs.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+            </ul>
+          </div>` : ""}
+
+          <div>
+            <div style="font-size:11.5px; font-weight:600; color:#1d4ed8; margin-bottom:3px;">三、产业化与成果背书</div>
+            <p style="margin:0;">${escapeHtml(evidenceParts.join(" "))}</p>
+          </div>
+
+          <div style="padding:8px 10px; background:#ffffff; border-radius:8px; border:1px solid #e2e8f0;">
+            <div style="font-size:11.5px; font-weight:600; color:#15803d; margin-bottom:2px;">四、目标企业匹配解析</div>
+            <p style="margin:0; color:#334155;">${escapeHtml(matchAdvice)}</p>
+          </div>
+        </div>
+
+        <details style="margin-top:10px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+          <summary style="font-size:11.5px; color:#0284c7; font-weight:500; cursor:pointer; user-select:none;">展开查看原始成果简介</summary>
+          <p style="margin:8px 0 0; font-size:12px; color:#64748b; line-height:1.65;">${escapeHtml(raw)}</p>
+        </details>
+      </div>
+    `;
+  }
+
   function achievementDetailPage() {
     const id = new URLSearchParams(window.location.search).get("id");
     if (!repositoryReady()) {
@@ -3025,11 +3951,11 @@
               </div>
             `).join("")}
           </div>` : ""}
-          ${summary ? `<div class="rpc-bio-box" style="border-left-color: #0ea5e9; background: #f0f9ff;"><p style="color: #334155; line-height: 1.6;">${escapeHtml(summary)}</p></div>` : ""}
+          ${summary ? renderAchievementCoreAnalysis(item, summary, tags, type, level) : ""}
           ${details ? `<div class="rpc-details-grid" style="margin-top: 16px;">${details}</div>` : ""}
         </div>
       </div>`)}
-      ${tags.length ? section("技术优势与创新点", "关键词与保守产业标签", `<div class="chip-row">${tags.map((tag) => `<span class="chip ai" style="background: #f0fdf4; color: #16a34a; border-color: #bbf7d0;">${icon("check", 12)} ${escapeHtml(tag)}</span>`).join("")}</div>`) : ""}
+      ${tags.length ? section("匹配标签", "关键词与产业标签", `<div class="chip-row">${tags.map((tag) => `<span class="chip ai" style="background: #f0fdf4; color: #16a34a; border-color: #bbf7d0;">${icon("check", 12)} ${escapeHtml(tag)}</span>`).join("")}</div>`) : ""}
       ${rawProject && rawProject.authors ? section("核心科研人员", "项目主要完成人与研究方向", `<div class="work-panel" style="padding: 16px;"><p style="color: #334155; line-height: 1.8; margin: 0;">${escapeHtml(rawProject.authors)}</p></div>`) : ""}
       ${rawProject && rawProject.transferTalent ? section("成果转化人才", "负责成果产业化对接的专家", `<div class="work-panel" style="padding: 16px;">
         <a href="${href("talentDetail", { id: rawProject.transferTalent.id })}" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
@@ -3269,28 +4195,52 @@
   function policyDetailPage() {
     const id = new URLSearchParams(window.location.search).get("id");
     const item = data.policies.find(p => p.id === id) || data.policies[0];
+    const meta = policyAnnotationMeta(item.id);
     return `
-      ${pageHead("政策指南详情", "政策解析与匹配", "back")}
+      ${pageHead("政策指南详情", "发文层级 · 政策解读 · 申报节点标注", "back")}
       ${section("", "", `<div class="rpc-container">
-        <div class="rpc-banner" style="background: var(--brand-primary); padding: 20px 16px 16px; height: auto; min-height: 90px; display: flex; flex-direction: column; justify-content: flex-end;">
-          <h2 style="font-size: 19px; line-height: 1.4; color: #ffffff; margin: 0 0 12px 0;">${item.title}</h2>
-          <div class="chip-row">
-            <span class="rpc-badge-degree" style="background: rgba(255,255,255,0.2); color: #ffffff; font-weight: 600; border: none;">${item.level}</span>
+        <div class="rpc-banner" style="background: linear-gradient(135deg, #165dff 0%, #0f3fb8 100%); padding: 18px 16px 16px; height: auto; min-height: 92px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="rpc-badge-degree" style="background: rgba(255,255,255,0.22); color: #ffffff; font-weight: 600; border: none;">发文层级：${escapeHtml(item.level)}</span>
+            <span style="padding:2px 8px; border-radius:999px; background:#fef3c7; color:#92400e; font-size:11px; font-weight:700;">匹配度 ${item.fit}分</span>
           </div>
+          <h2 style="font-size: 18px; line-height: 1.4; color: #ffffff; margin: 0;">${escapeHtml(item.title)}</h2>
         </div>
-        <div class="rpc-main" style="padding-top: 16px;">
-          
-          <div class="rpc-bio-box" style="border-left-color: #ef4444; background: #fef2f2;"><p style="color: #334155; line-height: 1.6;">${item.summary}</p></div>
-          
-          <div class="rpc-details-grid" style="margin-top: 16px;">
-            <div class="rpc-detail-item full-width">${icon("landmark", 14)} <span><strong style="color:#64748b; font-weight:normal;">发文机关:</strong> ${item.department}</span></div>
-            <div class="rpc-detail-item full-width">${icon("coins", 14)} <span><strong style="color:#64748b; font-weight:normal;">扶持额度:</strong> ${item.subsidy}</span></div>
-            <div class="rpc-detail-item full-width">${icon("clock", 14)} <span style="color:#ef4444; font-weight:600;">申报截止: ${item.deadline}</span></div>
+        <div class="rpc-main" style="padding-top: 14px;">
+          <div class="rpc-details-grid" style="margin-top: 0;">
+            <div class="rpc-detail-item full-width">${icon("layers", 14)} <span><strong style="color:#64748b; font-weight:normal;">发文层级：</strong>${escapeHtml(item.level)}政策 · ${escapeHtml(meta.policyType || "专项扶持")}</span></div>
+            <div class="rpc-detail-item full-width">${icon("landmark", 14)} <span><strong style="color:#64748b; font-weight:normal;">发文机关：</strong>${escapeHtml(item.department)}</span></div>
+            <div class="rpc-detail-item full-width">${icon("coins", 14)} <span><strong style="color:#64748b; font-weight:normal;">扶持额度：</strong>${escapeHtml(item.subsidy)}</span></div>
+            <div class="rpc-detail-item full-width">${icon("clock", 14)} <span style="color:#dc2626; font-weight:600;">申报截止：${escapeHtml(item.deadline)}</span></div>
           </div>
         </div>
       </div>`)}
-      
-      ${section("政策标签与核心条件", "", `<div class="chip-row">${item.tags.map((tag) => `<span class="chip ai" style="background: #fef2f2; color: #ef4444; border-color: #fecaca;">${tag}</span>`).join("")}</div><div class="work-panel"><p style="font-size:13px; color:#475569;">${item.condition}</p></div>`)}
+
+      ${section("申报节点标注", "当前申报阶段与关键截止提醒", renderPolicyNodeStepper(item.id, true))}
+
+      ${section("匹配理由与政策解读要点", "核心适用条件与补贴政策精读", `
+        <div class="work-panel" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+          <div class="chip-row" style="margin:0;">${item.tags.map((tag) => `<span class="chip ai" style="background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe;">${escapeHtml(tag)}</span>`).join("")}</div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">匹配理由与政策依据</div>
+            <p style="margin:0; font-size:12.5px; color:#475569; line-height:1.6;">命中标签：${escapeHtml(item.tags.join("、"))}。${escapeHtml(item.condition)}</p>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-bottom:6px;">三维匹配维度评估</div>
+            <div class="match-bars">${bars([
+              { name: "技术/领域匹配", value: item.fit },
+              { name: "需求/条件契合", value: Math.max(0, item.fit - 2) },
+              { name: "产业/属地关联", value: Math.max(0, item.fit - 4) }
+            ])}</div>
+          </div>
+          <div class="policy-interpret-preview">
+            <div style="font-size:12px; font-weight:700; color:#1d4ed8; margin-bottom:4px;">${icon("sparkles", 12)} 政策解读摘要</div>
+            <p style="margin:0; font-size:12.5px; color:#334155; line-height:1.6;">${escapeHtml(meta.interpretBrief)}</p>
+            <p style="margin:6px 0 0; font-size:12px; color:#64748b; line-height:1.55;">${escapeHtml(item.summary)}</p>
+          </div>
+          <a class="ghost-btn" href="${href("policyInterpret", { id: item.id })}" style="width:100%; justify-content:center;">${icon("file-text", 14)} 查看完整政策解读与核验清单</a>
+        </div>
+      `)}
 
       ${(() => {
         const st = safeReadState();
@@ -3334,6 +4284,359 @@
       <div class="sticky-action split">
         <button class="ghost-btn" type="button" data-action="favorite" data-entity-id="${item.id}" data-title="${item.title}" data-type="政策">关注政策</button>
         <a class="action-btn" href="${href("policyMatch", { fromType: "政策", fromId: item.id, fromTitle: item.title, fromDesc: item.condition || item.summary || "" })}">发起企业智能匹配</a>
+      </div>
+    `;
+  }
+
+  function policyInterpretPage() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const item = data.policies.find((p) => p.id === id) || data.policies[0];
+    const st = safeReadState();
+    const prof = (st && st.enterpriseProfile) || {
+      name: "宁德时代新能源科技股份有限公司",
+      industry: "新能源",
+      qualification: "高新技术企业",
+      rdRatio: "6.5%",
+      region: "福州市"
+    };
+    const enterpriseName = params.get("enterprise") || prof.name || "宁德时代新能源科技股份有限公司";
+    const enterpriseRegion = prof.region || "福州市";
+    const enterpriseQualification = prof.qualification || "高新技术企业";
+    const enterpriseRdRatio = prof.rdRatio || "6.5%";
+
+    const profiles = {
+      "fujian-transfer": {
+        docNo: "闽科成果〔2025〕18号",
+        effectiveDate: "2026-01-01 起施行",
+        estimatedRange: "120万 - 1000万元",
+        supportMode: "后补助（技术交易额10%）/ 中试平台建设最高1000万",
+        successRate: "高（预计通过率 86%）",
+        coreBasis: [
+          {
+            title: "属地注册与纳税主体吻合",
+            weight: "权重 25%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: `主体「${enterpriseName}」注册及实际经营位于福建省（${enterpriseRegion}），信用记录良好`,
+            policyClause: "对应条款：第4条“在闽依法注册并实现职务科技成果本地产业化转化的独立法人企业”"
+          },
+          {
+            title: "产学研成果转化路径高度契合",
+            weight: "权重 30%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: `主营领域契合福建省重点产业链方向，具备承接高校院所专利受让及中试熟化的落地场景`,
+            policyClause: "对应条款：第9条“支持省内企业受让高校院所职务科技成果并建设行业中试熟化平台”"
+          },
+          {
+            title: "研发投入强度与资质条件达标",
+            weight: "权重 25%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: `具备「${enterpriseQualification}」资质，近一年研发投入占比约 ${enterpriseRdRatio}（高于5%参考线）`,
+            policyClause: "对应条款：第11条“优先支持高新技术企业、科技领军企业牵头开展成果工程化放大”"
+          },
+          {
+            title: "技术合同认定登记与资金流水核验",
+            weight: "权重 20%",
+            status: "需核验",
+            tone: "amber",
+            enterpriseFact: "需确认近12个月技术转让/许可合同已在全国技术合同认定登记系统完成备案，且银行回单与发票一致",
+            policyClause: "对应条款：第14条“补助基数以经认定登记并实际到账的技术交易额为准”"
+          }
+        ],
+        requirements: [
+          {
+            label: "主体资格硬门槛",
+            tag: "必备",
+            detail: "在福建省内注册满 1 年以上的独立法人企业，近 3 年无科研失信、重大环保或安全生产违法记录；申报重大中试平台建设的，实缴注册资本不低于 1000 万元，专职中试工程技术人员不少于 15 人。"
+          },
+          {
+            label: "交易金额与补助比例",
+            tag: "核心指标",
+            detail: "单笔或年度累计受让高校院所科技成果并实际支付到账金额 ≥ 100 万元，按实际到账技术交易额的 10% 给予后补助（单家企业年度最高 200 万元）；重大中试熟化平台按新增仪器设备投资额 30% 补助，最高 1000 万元。"
+          },
+          {
+            label: "成果权属与转化时限",
+            tag: "合规红线",
+            detail: "受让成果须为近 3 年内有效发明专利、集成电路布图设计或核心专有技术，且须在福建省内实施中试或产业化；关联方交易、未实际履约合同及已获同类省级财政资助的项目不得重复计入。"
+          },
+          {
+            label: "绩效目标与验收考核",
+            tag: "监管要求",
+            detail: "立项后须签订 2 年期绩效任务书，明确新增主营业务收入不低于补助金额的 5 倍、新增核心发明专利申请 ≥ 2 件，并配合省科技厅及财政部门开展年度绩效评价与专项审计。"
+          }
+        ],
+        timeline: [
+          { step: "01", name: "技术合同登记备案", time: "申报前 30 天内完成", note: "登录福建省科技厅政务服务平台完成技术合同认定登记" },
+          { step: "02", name: "线上材料提报与地市初审", time: `截止 ${item.deadline}`, note: "由所在设区市科技局对真实性、属地性进行形式审查" },
+          { step: "03", name: "专家评审与现场核查", time: "2026-08 上旬", note: "重点核查中试场地、设备发票及产业化应用佐证" },
+          { step: "04", name: "公示立项与经费拨付", time: "2026-09 中旬", note: "公示 5 个工作日无异议后由省财政厅直达企业账户" }
+        ],
+        risks: [
+          "技术合同未在规定期限内完成全国技术合同认定登记，将直接丧失后补助核算资格。",
+          "付款凭证抬头、开票内容与合同标的须完全一致，通过第三方代付或现金支付的金额不予认可。",
+          "同一年度内同一转化项目不得同时申报省工信厅技改补助与省科技厅中试平台补助。"
+        ]
+      },
+      "national-rd": {
+        docNo: "国科发资〔2026〕6号",
+        effectiveDate: "2026 年度重点专项批次",
+        estimatedRange: "1500万 - 5000万元",
+        supportMode: "中央财政专项资助（企业配套自筹 ≥ 2:1）",
+        successRate: "中高（预计通过率 74%）",
+        coreBasis: [
+          {
+            title: "行业骨干企业牵头定位契合",
+            weight: "权重 30%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: `主体「${enterpriseName}」具备产业链龙头/骨干研发基础，符合应用示范类专项牵头导向`,
+            policyClause: "对应指南：2026年度申报要求“聚焦产业关键共性技术，鼓励行业骨干企业牵头揭榜”"
+          },
+          {
+            title: "“企业+双一流高校”创新联合体优势",
+            weight: "权重 25%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: "具备与顶尖高校院所联合攻关合作基础，可快速组建覆盖基础研究到工程示范的联合申报团队",
+            policyClause: "对应指南：第2.3节“须联合 1-2 家优势高校院所组建产学研创新联合体”"
+          },
+          {
+            title: "技术就绪度（TRL 4-7）与场景闭环",
+            weight: "权重 25%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: `研发投入占比 ${enterpriseRdRatio}，具备中试产线与下游应用验证条件，满足产业化考核要求`,
+            policyClause: "对应指南：第3.1节“项目验收须形成第三方权威检测报告与示范产线应用验证”"
+          },
+          {
+            title: "自筹配套资金与项目负责人限项查重",
+            weight: "权重 20%",
+            status: "需核验",
+            tone: "amber",
+            enterpriseFact: "需财务出具 ≥ 2 倍国拨经费的自筹承诺函，并在科技部国家科技管理信息系统核查负责人限项",
+            policyClause: "对应指南：第4.2节“严格执行联合限项规定，项目负责人同期在研总数不得超过 2 项”"
+          }
+        ],
+        requirements: [
+          {
+            label: "牵头企业资质与财务指标",
+            tag: "必备",
+            detail: "中国大陆境内注册满 3 年的独立法人企业，科研诚信记录良好；近 3 年研发经费占营业收入比重原则上 ≥ 4%，资产负债率一般不超过 70%，近 3 年审计报告无保留意见。"
+          },
+          {
+            label: "项目负责人年龄与限项红线",
+            tag: "核心指标",
+            detail: "项目（课题）负责人须具有高级职称或博士学位，1966 年 1 月 1 日以后出生，每年投入本项目时间不少于 6 个月；主持在研国家重点研发计划、科技创新 2030 重大项目总数不得超过 2 项。"
+          },
+          {
+            label: "联合体规模与知识产权约定",
+            tag: "合规红线",
+            detail: "参与单位总数原则上不超过 10 家，下设课题不超过 5 个；预申报阶段须签署正式联合申报协议，明确各方任务分工、经费分配比例及项目产生专利的权属与优先转化机制。"
+          },
+          {
+            label: "配套自筹与里程碑考核",
+            tag: "监管要求",
+            detail: "企业牵头的应用示范类项目，自筹资金与国拨专项经费比例不低于 2:1；实施期内须通过中期评估，结题时须提供 CNAS/CMA 第三方检测报告及示范应用经济效益证明。"
+          }
+        ],
+        timeline: [
+          { step: "01", name: "创新联合体组建与限项自查", time: "2026-07 中旬前", note: "确定牵头人及合作高校，完成联合申报协议盖章" },
+          { step: "02", name: "国家科管平台预申报书提交", time: `截止 ${item.deadline}`, note: "经福建省科技厅推荐审核后报送专业机构" },
+          { step: "03", name: "首轮网评与正式申报书答辩", time: "2026-09 至 10 月", note: "视频/现场答辩，重点质询技术指标先进性与预算合理性" },
+          { step: "04", name: "预算评估与任务书签订", time: "2026-11 月", note: "立项批复并拨付首期中央财政专项经费" }
+        ],
+        risks: [
+          "项目负责人或课题负责人触发科技部联合限项规则，将导致整个项目形式审查直接不通过。",
+          "自筹经费预算缺少银行授信、账面货币资金或董事会决议支撑，易在预算评审阶段被核减。",
+          "绩效考核指标若未明确对标国际先进水平及第三方测试标准，专家网评得分将明显偏低。"
+        ]
+      },
+      "xiamen-semi": {
+        docNo: "厦工信电子〔2025〕92号",
+        effectiveDate: "有效期至 2027-12-31",
+        estimatedRange: "100万 - 500万元",
+        supportMode: "关键设备购置额 20% 补助（国产首台套上浮至 25%）",
+        successRate: "高（在厦主体预计通过率 84%）",
+        coreBasis: [
+          {
+            title: "第三代半导体细分赛道精准命中",
+            weight: "权重 30%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: `主体「${enterpriseName}」技术及业务方向关联碳化硅/氮化镓材料、芯片工艺或高端封测装备环节`,
+            policyClause: "对应条款：第3条“重点扶持 SiC/GaN 衬底外延、芯片制造、先进封测及关键装备研发企业”"
+          },
+          {
+            title: "关键设备重资产投入结构吻合",
+            weight: "权重 25%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: "具备 MOCVD、高能离子注入机、高温退火炉、晶圆量检测等高端研发/产线设备采购扩产需求",
+            policyClause: "对应条款：第6条“对列入指导目录的关键研发及生产设备按实际购置额 20% 给予补助”"
+          },
+          {
+            title: "国产化装备验证可享比例上浮",
+            weight: "权重 25%",
+            status: "已满足",
+            tone: "green",
+            enterpriseFact: "若同步开展国产装备产线工艺验证，补助比例可由 20% 上浮至 25%，优先纳入市级示范名单",
+            policyClause: "对应条款：第8条“采购本土首台套装备并完成验证的，额外上浮 5 个百分点补助”"
+          },
+          {
+            title: "在厦工商税务注册及入库纳统核验",
+            weight: "权重 20%",
+            status: "需重点核验",
+            tone: "amber",
+            enterpriseFact: `当前档案显示主体位于「${enterpriseRegion}」，须确保以厦门市辖区内独立法人主体或厦门子公司名义申报`,
+            policyClause: "对应条款：第2条“申报企业须在厦门市依法注册、纳税纳统并纳入重点企业培育库”"
+          }
+        ],
+        requirements: [
+          {
+            label: "属地注册与重点培育库准入",
+            tag: "必备",
+            detail: "工商注册地、税务征管关系及统计关系均须在厦门市辖区内；须提前纳入厦门市工信局第三代半导体重点企业培育库，扩产项目须取得发改或工信部门固定资产投资备案回执。"
+          },
+          {
+            label: "设备购置金额与单价门槛",
+            tag: "核心指标",
+            detail: "申报年度内新购置并完成安装调试的研发/生产关键设备不含税实际支付总额 ≥ 500 万元，单台（套）设备原值 ≥ 50 万元；按设备不含税购置款的 20% 给予补助，单家企业年度最高 500 万元。"
+          },
+          {
+            label: "全新设备权属与 3 年监管期",
+            tag: "合规红线",
+            detail: "受补助设备须为全新购置（不含二手翻新、融资租赁未过户及关联企业倒手设备）；自补助资金拨付之日起 3 年内，设备不得擅自转让、变卖或迁离厦门市，违者须全额退回补助款。"
+          },
+          {
+            label: "专项审计与“就高不重复”原则",
+            tag: "监管要求",
+            detail: "须由具备资质的会计师事务所出具固定资产投资专项审计报告，进口设备须附齐海关报关单、免税/缴税凭证及付汇水单；同一设备已获市级技改或研发补助的，按“就高不重复”执行。"
+          }
+        ],
+        timeline: [
+          { step: "01", name: "重点企业培育库备案与审计", time: "2026-06 上旬前", note: "委托第三方会计师事务所完成设备投资专项审计" },
+          { step: "02", name: "“i厦门”惠企平台线上申报", time: `截止 ${item.deadline}`, note: "上传设备合同、增值税发票、付款凭证及报关单" },
+          { step: "03", name: "市工信局现场设备盘点核验", time: "2026-07 中旬", note: "核对设备铭牌序列号、开机运行状态及固定资产台账" },
+          { step: "04", name: "联审公示与补助资金拨付", time: "2026-08 下旬", note: "经市财政局复核公示后一次性拨付至企业对公账户" }
+        ],
+        risks: [
+          "非厦门注册主体直接提交申报将无法通过属地初审，须通过厦门独立法人子公司落地承接。",
+          "仅签订采购合同或支付预付款、但设备尚未到厂安装调试完毕的，不计入本年度补助基数。",
+          "设备增值税发票开具日期须在政策申报通知规定的有效投资周期内，跨期发票易被剔除。"
+        ]
+      }
+    };
+
+    const profile = profiles[item.id] || profiles["fujian-transfer"];
+    const metCount = profile.coreBasis.filter((b) => b.status === "已满足").length;
+
+    return `
+      ${pageHead("政策解读", "核心匹配依据与关键适用要求", "policyMatch")}
+      <div class="app-workbench">
+        ${section("", "", `
+          <div class="rpc-container">
+            <div class="rpc-banner" style="background: linear-gradient(135deg, #165dff 0%, #0f3fb8 100%); padding: 18px 16px 16px; height: auto; min-height: 100px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,0.18); color:#fff; font-size:11px; font-weight:600;">${escapeHtml(item.level)}政策 · ${escapeHtml(profile.docNo)}</span>
+                <span style="display:inline-flex; align-items:center; gap:3px; padding:3px 8px; border-radius:999px; background:#fef3c7; color:#92400e; font-size:11px; font-weight:700;">匹配度 ${item.fit}分</span>
+              </div>
+              <h2 style="font-size: 18px; line-height: 1.4; color: #ffffff; margin: 0;">${escapeHtml(item.title)}</h2>
+              <div style="font-size:12px; color:rgba(255,255,255,0.88); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span>匹配主体：<strong>${escapeHtml(enterpriseName)}</strong></span>
+                <span>·</span>
+                <span>${escapeHtml(profile.effectiveDate)}</span>
+              </div>
+            </div>
+            <div class="rpc-main" style="padding: 14px 16px 16px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                <div style="padding:10px 12px; background:#eff6ff; border:1px solid #dbeafe; border-radius:10px;">
+                  <div style="font-size:11px; color:#64748b; margin-bottom:4px;">预计可申报额度</div>
+                  <div style="font-size:15px; font-weight:700; color:#1d4ed8;">${escapeHtml(profile.estimatedRange)}</div>
+                </div>
+                <div style="padding:10px 12px; background:#f0fdf4; border:1px solid #dcfce7; border-radius:10px;">
+                  <div style="font-size:11px; color:#64748b; margin-bottom:4px;">AI 适配评估</div>
+                  <div style="font-size:14px; font-weight:700; color:#15803d;">${escapeHtml(profile.successRate)}</div>
+                </div>
+              </div>
+              <div class="rpc-details-grid" style="margin-top: 8px;">
+                <div class="rpc-detail-item full-width">${icon("building-2", 14)} <span><strong style="color:#64748b; font-weight:normal;">主管部门：</strong>${escapeHtml(item.department)}</span></div>
+                <div class="rpc-detail-item full-width">${icon("sparkles", 14)} <span><strong style="color:#64748b; font-weight:normal;">支持方式：</strong>${escapeHtml(profile.supportMode)}</span></div>
+                <div class="rpc-detail-item full-width">${icon("clock-3", 14)} <span style="color:#dc2626; font-weight:600;">申报截止：${escapeHtml(item.deadline)}</span></div>
+              </div>
+            </div>
+          </div>
+        `)}
+
+        ${section("企业匹配核心依据", `共 ${profile.coreBasis.length} 项维度（${metCount} 项已满足，点击单项查看条款对照）`, `
+          <div class="policy-basis-accordion" data-basis-accordion>
+            <div class="policy-basis-summary">
+              <span>已满足 <strong style="color:#15803d;">${metCount}</strong> 项 · 需核验 <strong style="color:#b45309;">${profile.coreBasis.length - metCount}</strong> 项</span>
+              <button type="button" data-action="toggle-all-basis" style="border:0; background:transparent; color:var(--brand-primary); font-size:11.5px; font-weight:600; cursor:pointer; padding:0;">展开全部</button>
+            </div>
+            ${profile.coreBasis.map((b, idx) => {
+              const defaultOpen = b.tone !== "green" || (metCount === profile.coreBasis.length && idx === 0);
+              return `
+                <div class="policy-basis-item${defaultOpen ? " is-open" : ""}" data-basis-item>
+                  <button type="button" class="policy-basis-trigger" data-action="toggle-basis-item" aria-expanded="${defaultOpen}">
+                    <div style="display:flex; align-items:center; gap:7px; flex:1; min-width:0;">
+                      <span style="flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:${b.tone === "green" ? "#dcfce7" : "#fef3c7"}; color:${b.tone === "green" ? "#15803d" : "#b45309"}; font-size:10.5px; font-weight:700;">${idx + 1}</span>
+                      <span style="font-size:13px; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(b.title)}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                      <span style="font-size:10.5px; color:var(--text-tertiary);">${escapeHtml(b.weight.replace("权重 ", ""))}</span>
+                      <span style="padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:600; background:${b.tone === "green" ? "#dcfce7" : "#fef3c7"}; color:${b.tone === "green" ? "#15803d" : "#b45309"};">${escapeHtml(b.status)}</span>
+                      <span class="policy-basis-chevron">▾</span>
+                    </div>
+                  </button>
+                  <div class="policy-basis-body">
+                    <p style="margin:0; font-size:12px; color:#334155; line-height:1.55;">${escapeHtml(b.enterpriseFact)}</p>
+                    <div style="font-size:11px; color:#64748b; background:#f8fafc; padding:5px 8px; border-radius:6px; border:1px solid #e2e8f0; line-height:1.45;">
+                      ${icon("file-check-2", 11)} ${escapeHtml(b.policyClause)}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `)}
+
+        ${section("关键适用要求", "硬性准入条件、量化指标与合规红线", `
+          <div class="work-panel" style="padding:14px; display:flex; flex-direction:column; gap:12px;">
+            ${profile.requirements.map((req) => `
+              <div style="padding-bottom:12px; border-bottom:1px solid var(--divider);">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                  <strong style="font-size:13.5px; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px;">${icon("check-circle-2", 14)} ${escapeHtml(req.label)}</strong>
+                  <span style="padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; background:${req.tag === "合规红线" ? "#fef2f2" : req.tag === "核心指标" ? "#eff6ff" : "#f1f5f9"}; color:${req.tag === "合规红线" ? "#dc2626" : req.tag === "核心指标" ? "#1d4ed8" : "#475569"};">${escapeHtml(req.tag)}</span>
+                </div>
+                <p style="margin:0; font-size:12.5px; color:#475569; line-height:1.65;">${escapeHtml(req.detail)}</p>
+              </div>
+            `).join("")}
+            <div style="font-size:12px; color:#475569; background:#f8fafc; padding:10px 12px; border-radius:8px;">
+              <strong style="color:var(--text-primary); display:block; margin-bottom:6px;">必备申报材料清单</strong>
+              <ul style="margin:0; padding-left:18px; line-height:1.7;">
+                ${(item.materials || []).map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        `)}
+
+        ${section("申报节点标注与环节要素", "点击各节点查看对应时间窗口、核心材料要求与核验要点", renderPolicyNodeStepper(item.id, true))}
+
+        ${section("申报避坑与合规提示", "", `
+          <div class="work-panel" style="padding:12px 14px; background:#fffbeb; border:1px solid #fde68a;">
+            <ul style="margin:0; padding-left:18px; font-size:12.5px; color:#92400e; line-height:1.7;">
+              ${profile.risks.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+            </ul>
+          </div>
+        `)}
+
+        <div class="sticky-action split">
+          <a class="ghost-btn" href="${href("policyDetail", { id: item.id })}">查看政策详情</a>
+          <button class="action-btn" type="button" data-action="add-report" data-title="${escapeHtml(item.title)}政策解读报告">生成解读报告</button>
+        </div>
       </div>
     `;
   }
@@ -3510,21 +4813,54 @@
 
   function renderDynamicAchievementResultsHtml(query = "", desc = "") {
     const res = computeDynamicAchievementMatches(query, desc);
-    const listMarkup = rows(res.top.map(({ item, hits, score }) => row({
-      iconName: "flask-conical",
-      title: item.name,
-      badge: `匹配 ${Math.min(98, 84 + score * 3)}%`,
-      tone: "blue",
-      meta: `${item.unit} · ${item.maturity}${item.year ? ` · ${item.year}` : ""}`,
-      desc: hits.length ? `命中技术特征：${hits.slice(0, 4).join("、")}。${item.summary || ""}` : (item.summary || ""),
-      route: "achievementDetail",
-      routeParams: { id: item.id },
-      status: "查看"
-    })));
+    const cardsHtml = res.top.map(({ item, hits, score }, idx) => {
+      const matchPct = Math.min(98, 84 + score * 3);
+      const rawSummary = String(item.summary || "").replace(/\s+/g, " ").trim();
+      const firstSentence = rawSummary.split(/[。！？]/).find((s) => s.trim().length >= 12) || rawSummary;
+      const coreBrief = firstSentence.length > 78 ? `${firstSentence.slice(0, 76)}…` : firstSentence;
+      const matchLabels = Array.from(new Set([
+        ...(hits || []).slice(0, 3),
+        ...(Array.isArray(item.tags) ? item.tags : []).slice(0, 2)
+      ])).filter(Boolean).slice(0, 4);
+
+      return `
+        <a class="result-preview" href="${href("achievementDetail", { id: item.id })}" style="display:block; text-decoration:none; color:inherit; padding:0; overflow:hidden;">
+          <div style="padding:12px 14px 10px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:5px;">
+                <span style="padding:1px 6px; border-radius:4px; background:${idx === 0 ? "#165dff" : "#eff6ff"}; color:${idx === 0 ? "#fff" : "#1d4ed8"}; font-size:10.5px; font-weight:600;">${idx === 0 ? "高适配成果" : `推荐 #${idx + 1}`}</span>
+                ${item.maturity ? `<span style="padding:1px 6px; border-radius:4px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-size:10.5px; font-weight:500;">${escapeHtml(item.maturity)}</span>` : ""}
+                ${item.year ? `<span style="padding:1px 6px; border-radius:4px; background:#f8fafc; color:#64748b; border:1px solid #e2e8f0; font-size:10.5px;">${escapeHtml(item.year)}年</span>` : ""}
+              </div>
+              <strong style="font-size:14.5px; line-height:1.4; color:var(--text-primary); display:block;">${escapeHtml(item.name)}</strong>
+              <div style="margin-top:4px; font-size:11.5px; color:var(--text-tertiary);">${escapeHtml(item.unit)}</div>
+            </div>
+            <div style="flex-shrink:0; text-align:right;">
+              <span style="display:block; font-size:10px; color:var(--text-tertiary);">匹配度</span>
+              <div style="display:flex; align-items:baseline; justify-content:flex-end; gap:1px;"><b style="font-size:21px; line-height:1.1; color:var(--brand-primary);">${matchPct}</b><span style="font-size:11px; font-weight:700; color:var(--brand-primary);">%</span></div>
+            </div>
+          </div>
+
+          <div style="margin:0 14px 10px; padding:8px 10px; border-radius:8px; background:#f8fbff; border:1px solid #dbeafe; border-left:3px solid #165dff;">
+            <div style="font-size:11px; font-weight:700; color:#1d4ed8; margin-bottom:3px; display:flex; align-items:center; gap:4px;">${icon("sparkles", 11)} 核心内容解析</div>
+            <p style="margin:0; font-size:12px; color:#334155; line-height:1.5;">${escapeHtml(coreBrief || "依托高校优势研发团队，具备明确产业化转化路径与核心技术优势。")}</p>
+          </div>
+
+          <div style="padding:0 14px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; flex:1; min-width:0;">
+              <span style="font-size:11px; color:var(--text-tertiary); font-weight:600;">匹配标识：</span>
+              ${(matchLabels.length ? matchLabels : ["科技成果"]).map((tag) => `<span style="padding:1px 7px; border-radius:4px; background:#eff6ff; color:#1d4ed8; font-size:10.5px; font-weight:500;">${escapeHtml(tag)}</span>`).join("")}
+            </div>
+            <span style="font-size:11.5px; color:var(--brand-primary); font-weight:600; white-space:nowrap; display:inline-flex; align-items:center;">详情解析${icon("chevron-right", 13)}</span>
+          </div>
+        </a>
+      `;
+    }).join("");
+
     return section(
-      `匹配成果 (${res.top.length})`,
-      `基于真实高校成果库（${res.total} 项）智能排序 · 关键词：${escapeHtml(query || "综合成果")}`,
-      `${listMarkup}<div style="margin-top:12px;"><button type="button" class="action-btn" data-action="add-report" data-title="${escapeHtml((query || "科技成果").slice(0, 16))}成果匹配简报" style="width:100%;">生成成果匹配简报</button></div>`
+      `匹配成果清单 (${res.top.length})`,
+      `基于真实高校成果库（${res.total} 项）智能匹配 · 含核心内容解析与匹配标识`,
+      `<div style="display:flex; flex-direction:column; gap:12px;">${cardsHtml}</div><div style="margin-top:12px;"><button type="button" class="action-btn" data-action="add-report" data-title="${escapeHtml((query || "科技成果").slice(0, 16))}成果匹配简报" style="width:100%;">生成成果匹配简报</button></div>`
     );
   }
 
@@ -3537,9 +4873,16 @@
       "第三代半导体芯片工艺专家与扶持政策",
       "高分子复合材料找高校成果转化"
     ];
+    const recentBtn = `<a href="${href("recentAnalysis")}" style="padding: 5px 12px; font-size: 12px; background: rgba(255,255,255,0.9); border: 1px solid var(--divider-strong); border-radius: 14px; color: var(--text-secondary); cursor: pointer; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;">${icon("clock-3", 13)}最近研判</a>`;
     return `
-      ${heroBrand("AI智能体", "一句话意图解析与四链组合匹配")}
+      ${heroBrand("AI智能体", "一句话意图解析与四链组合匹配", recentBtn)}
       <div class="app-workbench">
+        ${section("专项 AI 研判工作流", "", `<div class="task-grid scrollable">
+          ${taskCard("policyMatch", "政策匹配", "四级政策智能适配", "file-check-2", true)}
+          ${taskCard("needMatch", "需求匹配", "企业需求精准对接", "target")}
+          ${taskCard("achievementMatch", "成果匹配", "成果匹配目标企业", "layers")}
+          ${taskCard("expertSearchAction", "人才匹配", "多维关联精准找专家", "brain-circuit")}
+        </div>`, sectionLink("需求预测", "prediction"))}
         ${section("一句话 AI 智链助手", "同时匹配真实专家、高校成果与扶持政策", `
           <div class="work-panel" style="padding:14px;">
             <div style="display:flex;gap:8px;align-items:center;">
@@ -3552,14 +4895,16 @@
             <div id="agent-combo-result">${renderAgentComboResultHtml(savedQuery)}</div>
           </div>
         `)}
-        ${section("专项 AI 研判工作流", "", `<div class="task-grid scrollable">
-          ${taskCard("needMatch", "需求匹配", "企业需求精准对接", "target")}
-          ${taskCard("achievementMatch", "成果匹配", "成果匹配目标企业", "layers")}
-          ${taskCard("expertSearchAction", "专家智寻", "多维关联精准找专家", "brain-circuit")}
-          ${taskCard("policyMatch", "政策匹配", "四级政策智能适配", "file-check-2", true)}
-        </div>`, sectionLink("需求预测", "prediction"))}
-        ${section("最近研判", "", recentReportRows(6), sectionLink("全部报告", "reports"))}
         ${section("行业预警推荐任务", "", warningTask(industry))}
+      </div>
+    `;
+  }
+
+  function recentAnalysisPage() {
+    return `
+      ${pageHead("最近研判", "AI 研判任务记录与报告进度", "agent")}
+      <div class="app-workbench">
+        ${section("最近研判", "", recentReportRows(20), sectionLink("全部报告", "reports"))}
       </div>
     `;
   }
@@ -3569,13 +4914,27 @@
     const isAchievement = kind === "achievement";
     const isExpert = kind === "expert";
     const isPolicy = kind === "policy";
-    const title = isNeed ? "需求匹配" : isAchievement ? "成果匹配" : isExpert ? "专家智寻" : "政策匹配";
+    const title = isNeed ? "需求匹配" : isAchievement ? "成果匹配" : isExpert ? "人才匹配" : "政策匹配";
     const subtitle = isNeed ? "企业需求精准对接" : isAchievement ? "成果匹配目标企业" : isExpert ? "多维关联精准找专家" : "四级政策智能适配";
     const caseItem = isNeed ? selectedNeedMatchCase() : isAchievement || isExpert ? selectedAiCase() : null;
     const results = isNeed ? (caseItem ? caseItem.results : []) : isAchievement
       ? (caseItem ? caseItem.achievements : [])
       : isExpert ? (caseItem ? caseItem.experts : [])
-      : data.policies.map((policy) => ({ id: policy.id, category: policy.level, name: policy.title, source: "政策库", location: "福建", fit: policy.fit, reason: `命中标签：${policy.tags.join("、")}。${policy.condition}` }));
+      : data.policies.map((policy) => ({
+          id: policy.id,
+          category: policy.level,
+          level: policy.level,
+          department: policy.department,
+          subsidy: policy.subsidy,
+          deadline: policy.deadline,
+          summary: policy.summary,
+          tags: policy.tags,
+          name: policy.title,
+          source: policy.department,
+          location: "福建",
+          fit: policy.fit,
+          reason: `命中标签：${policy.tags.join("、")}。${policy.condition}`
+        }));
 
     // 读取从详情页透传的实体上下文参数（如有则优先回填）
     const urlParams = new URLSearchParams(window.location.search);
@@ -3638,8 +4997,12 @@
       : isExpert ? "智能找专家"
       : "开始政策匹配";
 
+    const hasNeedResults = isNeed && showResults && Array.isArray(results) && results.length > 0;
+    const headAction = isNeed
+      ? `<button id="need-match-export-btn" type="button" class="hero-action${hasNeedResults ? "" : " hidden"}" data-action="export-need-match-pdf" aria-label="导出PDF" title="导出匹配资源清单PDF" style="width:auto; padding:0 11px; height:32px; border-radius:16px; display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:var(--brand-primary); background:#eff6ff; border:1px solid #bfdbfe; cursor:pointer; white-space:nowrap;">${icon("download", 14)}<span>导出</span></button>`
+      : "";
     return `
-      ${pageHead(title, subtitle, "agent")}
+      ${pageHead(title, subtitle, "agent", headAction)}
       ${isNeed ? needMatchControls(caseItem) : aiCaseSwitch(kind, caseItem)}
 
       <div id="ai-initial" class="${showResults ? "hidden" : ""}">
@@ -3664,9 +5027,98 @@
       </div>
 
       <div id="ai-result" class="${showResults ? "" : "hidden"}">
-        ${section("匹配结果", resultSubtitle, isNeed ? needMatchResultList(caseItem) : resultPreviewList(kind, results))}
+        ${section(isNeed ? "匹配资源清单" : isPolicy ? "匹配政策清单" : "匹配结果", isPolicy ? `已匹配 ${results.length} 项四级政策 · 含匹配理由、政策解读与申报节点标注` : resultSubtitle, isNeed ? needMatchResultList(caseItem) : resultPreviewList(kind, results))}
       </div>
     `;
+  }
+
+  function needMatchDetailExtras(caseItem, result, metrics) {
+    const field = String(result.field || "");
+    const isSameProvince = /福建|福州|厦门|宁德|泉州|莆田|漳州|龙岩|三明|南平/.test(
+      `${caseItem.input.region || ""} ${result.requester || ""} ${result.provider || ""}`
+    );
+    const regionNote = isSameProvince
+      ? `供需双方位于福建省内核心产业带（${caseItem.input.region || "福建省"}），同省供应链半径短、现场工程联调与高频沟通成本低。`
+      : `围绕${caseItem.input.region || "福建省"}核心产业枢纽开展跨区域产学研协同，可通过驻场联合研发与标准化交付接口保障响应效率。`;
+
+    if (field.includes("电池")) {
+      return {
+        coopMode: "联合攻关 + 模组定制开发与量产导入",
+        stage: "TRL 7（中试验证至车规级量产导入）",
+        cycle: "8 - 12 个月（含电芯测试与PACK热失控验证）",
+        budget: "800万 - 2000万元（按里程碑验收结算）",
+        specs: [
+          "单体/模组能量密度目标 ≥ 320 Wh/kg，循环寿命 ≥ 1500 次（80% SOH）",
+          "满足 GB 38031 热扩散无明火安全标准，支持 2C 以上快充温控管理",
+          "同步交付 BMS 均衡采样接口协议与整包结构件轻量化设计方案"
+        ],
+        techNote: `承接方「${result.provider}」在正极材料、电芯结构与模组 PACK 环节具备全栈自研沉淀，可直接匹配「${result.name}」的核心指标要求。`,
+        coopNote: "双方均处于动力电池上下游成熟合作生态，研发测试标准统一，具备快速签订技术开发合同并推进样件验证的落地条件。",
+        regionNote
+      };
+    }
+    if (field.includes("储能")) {
+      return {
+        coopMode: "系统集成总包 + EMS 联合调度运维",
+        stage: "TRL 8（示范工程并网验收阶段）",
+        cycle: "6 - 10 个月（含并网测试与涉网认证）",
+        budget: "1500万 - 5000万元（按工程节点分期支付）",
+        specs: [
+          "支持百兆瓦级构网型储能接入，系统综合转换效率 ≥ 88%",
+          "EMS 支持毫秒级调频响应、削峰填谷策略优化及云边协同监控",
+          "配套液冷温控与电芯级早期热失控预警，设计寿命 ≥ 15 年"
+        ],
+        techNote: `承接方「${result.provider}」拥有大规模储能电芯、液冷集成及 EMS 能量管理全栈交付案例，技术指标与电站并网要求高度契合。`,
+        coopNote: "具备成熟的电力电网准入资质与大型共享储能项目履约记录，商务与运维体系完善，合作推进风险可控。",
+        regionNote
+      };
+    }
+    if (field.includes("医药") || field.includes("生物")) {
+      return {
+        coopMode: "临床前联合研发 + 临床试验与 GMP 转化",
+        stage: "IND 申报准备 / I-II 期临床推进",
+        cycle: "12 - 24 个月（分阶段达成注册里程碑）",
+        budget: "600万 - 1800万元（首付款 + 里程碑分成）",
+        specs: [
+          "完成候选化合物药效学、药代动力学（PK/PD）及毒理安全性评价",
+          "满足国家药监局（NMPA）临床试验申报资料与 GMP 生产质控规范",
+          "明晰联合研发形成的化合物专利及适应症扩展权益归属机制"
+        ],
+        techNote: `承接方「${result.provider}」在靶向创新药管线、临床研究及 GMP 放大生产方面积累深厚，与目标课题研发路径高度互补。`,
+        coopNote: "双方具备明确的临床与产业化分工，可复用现有临床中心与注册申报团队，大幅缩短从实验室到临床的转化周期。",
+        regionNote
+      };
+    }
+    if (field.includes("芯片") || field.includes("电路") || field.includes("半导体")) {
+      return {
+        coopMode: "定制芯片联合定义 + IP 授权与流片协同",
+        stage: "TRL 6-7（架构验证至工程样片流片）",
+        cycle: "9 - 15 个月（含流片、封装测试与 SDK 适配）",
+        budget: "500万 - 1500万元（NRE 研发费 + 量产阶梯价）",
+        specs: [
+          "满足端侧低功耗 AI 推理算力与能效比约束，支持典型视觉算法部署",
+          "提供完整硬件参考设计、驱动固件及工具链 SDK，缩短终端导入周期",
+          "通过工业级/车规级可靠性验证（ESD/高低温老化测试）"
+        ],
+        techNote: `承接方「${result.provider}」现役低功耗 SoC 与 AI 加速 IP 体系成熟，可基于现有平台快速定制并降低一次流片风险。`,
+        coopNote: "研发接口与量产供应链清晰，具备稳定晶圆代工与封测渠道保障，可平滑衔接后续批量供货。",
+        regionNote
+      };
+    }
+    return {
+      coopMode: "联合技术研发 / 委托开发与成果转化",
+      stage: "TRL 6-7（中试验证至产业化落地）",
+      cycle: "6 - 12 个月（按阶段成果交付验收）",
+      budget: "300万 - 1000万元（分阶段里程碑结算）",
+      specs: [
+        `围绕「${result.name}」制定可量化的核心性能指标与第三方检测标准`,
+        "完成工程样机/中试工艺验证并输出成套技术文档与知识产权清单",
+        "建立联合项目组及月度里程碑评审机制，确保按期落地转化"
+      ],
+      techNote: `承接方「${result.provider}」在${field || "相关"}领域具备扎实的技术储备与工程化能力，能够精准承接核心研发任务。`,
+      coopNote: "双方业务互补性强、合作边界清晰，具备良好的技术承接与产线协同基础。",
+      regionNote
+    };
   }
 
   function needMatchDetailPage() {
@@ -3675,9 +5127,10 @@
     const resultId = params.get("result");
     const cases = Array.isArray(data.needMatchCases) ? data.needMatchCases : [];
     const caseItem = cases.find((item) => item.id === caseId) || null;
-    const result = caseItem && Array.isArray(caseItem.results)
-      ? caseItem.results.find((item) => item.id === resultId) || null
-      : null;
+    const resultIndex = caseItem && Array.isArray(caseItem.results)
+      ? caseItem.results.findIndex((item) => item.id === resultId)
+      : -1;
+    const result = resultIndex >= 0 ? caseItem.results[resultIndex] : null;
     const backParams = caseItem ? { mode: caseItem.mode, case: caseItem.id, view: "results" } : {};
 
     if (!caseItem || !result) {
@@ -3688,37 +5141,98 @@
       `;
     }
 
+    const metrics = computeNeedMatchMetrics(caseItem, result, resultIndex);
+    const extras = needMatchDetailExtras(caseItem, result, metrics);
     const relationSummary = caseItem.mode === "requester"
       ? `${result.provider}可承接${caseItem.input.name}提出的该项需求。`
       : result.reason;
     const requesterPhone = result.requesterPhone || "";
     const providerPhone = result.providerPhone || "";
     const inputPhone = caseItem.input.phone || "";
+
     return `
       ${pageHead("匹配结果详情", needMatchModeLabel(caseItem.mode), "needMatch")}
       <div class="app-workbench need-match-detail-page">
-        ${section("输入企业", `${caseItem.input.region} · ${caseItem.input.industry}`, `
-          <div class="work-panel need-match-enterprise-detail">
-            <div class="need-match-detail-title">${icon(caseItem.mode === "requester" ? "building-2" : "factory", 20)}<strong>${escapeHtml(caseItem.input.name)}</strong></div>
-            <div><span>${escapeHtml(caseItem.input.profileLabel)}</span><p>${escapeHtml(caseItem.input.profile)}</p></div>
-            ${inputPhone ? `<div style="display:flex; align-items:center; gap:6px; margin-top:10px; padding:10px 12px; background:var(--bg-subtle); border-radius:8px; border:1px solid var(--divider);">${icon("phone", 16)} <a href="tel:${escapeHtml(inputPhone.replace(/\s/g, ""))}" style="color:var(--brand-primary); font-weight:600; font-size:14px;">${escapeHtml(inputPhone)}</a><span style="font-size:11px; color:var(--text-tertiary); margin-left:4px;">企业固话</span></div>` : ""}
+        ${section("匹配结果详情", `${caseItem.input.region} · ${caseItem.input.industry}`, `
+          <div class="work-panel need-match-enterprise-detail" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--divider);">
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <span class="status blue">${escapeHtml(result.field)}</span>
+                  <span class="chip" style="height:22px; padding:0 8px; font-size:11px; background:#f1f5f9; color:#475569; border:none;">${escapeHtml(needMatchModeLabel(caseItem.mode))}</span>
+                </div>
+                <h2 style="margin:0; font-size:16px; line-height:1.45; color:var(--text-primary);">${escapeHtml(result.name)}</h2>
+              </div>
+              <div style="flex-shrink:0; padding:8px 12px; background:#eff6ff; border:1px solid #dbeafe; border-radius:10px; text-align:right;">
+                <div style="font-size:11px; color:var(--text-secondary);">综合匹配度</div>
+                <div style="display:flex; align-items:baseline; justify-content:flex-end; gap:2px; margin-top:2px;">
+                  <b style="font-size:24px; line-height:1; color:var(--brand-primary);">${metrics.score}</b>
+                  <span style="font-size:11px; font-weight:700; color:var(--brand-primary);">分</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-sub" style="margin-bottom:8px;">匹配度评估维度（技术45% · 合作35% · 地域20%）</div>
+              <div class="match-bars">${bars([
+                { name: "技术适配性", value: metrics.tech },
+                { name: "合作可行性", value: metrics.coop },
+                { name: "地域匹配度", value: metrics.region }
+              ])}</div>
+            </div>
+
+            <div style="padding-top:10px; border-top:1px solid var(--divider);">
+              <div class="section-sub" style="margin-bottom:6px;">输入企业主体</div>
+              <div class="need-match-detail-title">${icon(caseItem.mode === "requester" ? "building-2" : "factory", 18)}<strong>${escapeHtml(caseItem.input.name)}</strong></div>
+              <div style="margin-top:6px;"><span style="font-size:11px; color:var(--text-tertiary);">${escapeHtml(caseItem.input.profileLabel)}</span><p style="margin:4px 0 0; font-size:13px; color:var(--text-secondary); line-height:1.55;">${escapeHtml(caseItem.input.profile)}</p></div>
+              ${inputPhone ? `<div style="display:flex; align-items:center; gap:6px; margin-top:10px; padding:9px 12px; background:var(--bg-subtle); border-radius:8px; border:1px solid var(--divider);">${icon("phone", 15)} <a href="tel:${escapeHtml(inputPhone.replace(/\s/g, ""))}" style="color:var(--brand-primary); font-weight:600; font-size:13.5px;">${escapeHtml(inputPhone)}</a><span style="font-size:11px; color:var(--text-tertiary); margin-left:4px;">企业固话</span></div>` : ""}
+            </div>
           </div>
         `)}
-        ${section("需求详情", result.field, `
+
+        ${section("需求详情", `${result.field} · 标准化技术与合作参数`, `
           <div class="work-panel need-match-demand-detail">
-            <span class="status blue">${escapeHtml(result.field)}</span>
-            <h2>${escapeHtml(result.name)}</h2>
             <dl>
               <div><dt>需求方企业</dt><dd>${escapeHtml(result.requester)}${requesterPhone ? ` <a href="tel:${escapeHtml(requesterPhone.replace(/\s/g, ""))}" style="color:var(--brand-primary); font-size:12px; margin-left:8px;">${icon("phone", 13)} ${escapeHtml(requesterPhone)}</a>` : ""}</dd></div>
               <div><dt>承接方企业</dt><dd>${escapeHtml(result.provider)}${providerPhone ? ` <a href="tel:${escapeHtml(providerPhone.replace(/\s/g, ""))}" style="color:var(--brand-primary); font-size:12px; margin-left:8px;">${icon("phone", 13)} ${escapeHtml(providerPhone)}</a>` : ""}</dd></div>
+              <div><dt>所属细分领域</dt><dd>${escapeHtml(result.field)}</dd></div>
+              <div><dt>建议合作模式</dt><dd>${escapeHtml(extras.coopMode)}</dd></div>
+              <div><dt>目标成熟度阶段</dt><dd>${escapeHtml(extras.stage)}</dd></div>
+              <div><dt>预计合作周期</dt><dd>${escapeHtml(extras.cycle)}</dd></div>
+              <div><dt>预算投入区间</dt><dd>${escapeHtml(extras.budget)}</dd></div>
             </dl>
+            <div style="margin-top:12px; padding:10px 12px; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+              <div style="font-size:12px; font-weight:600; color:var(--text-primary); margin-bottom:6px;">关键技术与验收指标</div>
+              <ul style="margin:0; padding-left:18px; font-size:12.5px; color:#475569; line-height:1.7;">
+                ${extras.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+              </ul>
+            </div>
           </div>
         `)}
-        ${section(caseItem.mode === "requester" ? "承接关系" : "匹配原因", "供需关系说明", `
-          <div class="work-panel need-match-reason-detail">${icon("check-circle-2", 18)}<p>${escapeHtml(relationSummary)}</p></div>
+
+        ${section(caseItem.mode === "requester" ? "承接关系" : "匹配依据", "核心能力", `
+          <div class="work-panel" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+            <div class="need-match-reason-detail" style="padding:0; border:none; box-shadow:none; background:transparent;">${icon("check-circle-2", 18)}<p style="margin:0;">${escapeHtml(relationSummary)}</p></div>
+            <div style="display:flex; flex-direction:column; gap:8px; padding-top:10px; border-top:1px solid var(--divider);">
+              <div style="padding:9px 11px; background:#f8fafc; border-radius:8px; border-left:3px solid #165dff;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; color:var(--text-primary); margin-bottom:3px;"><span>技术适配性依据</span><span style="color:var(--brand-primary);">${metrics.tech}%</span></div>
+                <p style="margin:0; font-size:12px; color:#475569; line-height:1.55;">${escapeHtml(extras.techNote)}</p>
+              </div>
+              <div style="padding:9px 11px; background:#f8fafc; border-radius:8px; border-left:3px solid #0ea5e9;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; color:var(--text-primary); margin-bottom:3px;"><span>合作可行性依据</span><span style="color:#0284c7;">${metrics.coop}%</span></div>
+                <p style="margin:0; font-size:12px; color:#475569; line-height:1.55;">${escapeHtml(extras.coopNote)}</p>
+              </div>
+              <div style="padding:9px 11px; background:#f8fafc; border-radius:8px; border-left:3px solid #16a34a;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; color:var(--text-primary); margin-bottom:3px;"><span>地域匹配度依据</span><span style="color:#15803d;">${metrics.region}%</span></div>
+                <p style="margin:0; font-size:12px; color:#475569; line-height:1.55;">${escapeHtml(extras.regionNote)}</p>
+              </div>
+            </div>
+          </div>
         `)}
-        <div class="sticky-action">
-          <a class="action-btn" href="${href("needMatch", backParams)}">返回匹配结果</a>
+
+        <div class="sticky-action split">
+          <a class="ghost-btn" href="${href("needMatch", backParams)}">返回匹配清单</a>
+          <button class="action-btn" type="button" data-action="add-report" data-title="${escapeHtml(result.name)}匹配分析报告">生成对接报告</button>
         </div>
       </div>
     `;
@@ -4178,15 +5692,23 @@
 
   function unifiedTeachers() {
     if (repositoryReady() && repository.teachers && repository.teachers.length > 0) {
-      return repository.teachers.map((t) => ({
-        id: t.id,
-        name: t.name,
-        unit: t.collectionUniversity || (t.affiliations && t.affiliations[0]) || "高校院所",
-        title: (t.titles && t.titles[0]) || "专家学者",
-        field: Array.isArray(t.researchDirections) && t.researchDirections.length ? t.researchDirections.join("、") : "科学研究",
-        bio: t.description || "",
-        tags: Array.isArray(t.researchDirections) ? t.researchDirections : []
-      }));
+      return repository.teachers.map((t) => {
+        const prof = teacherCompletenessProfile(t);
+        const collectedTeacher = collectedTeacherById(t.id);
+        const dirs = Array.isArray(t.researchDirections) && t.researchDirections.length
+          ? t.researchDirections
+          : (collectedTeacher && Array.isArray(collectedTeacher.researchDirections) ? collectedTeacher.researchDirections : []);
+        return {
+          id: t.id,
+          name: t.name,
+          unit: t.collectionUniversity || (t.affiliations && t.affiliations[0]) || "高校院所",
+          title: (t.titles && t.titles[0]) || "专家学者",
+          field: dirs.length ? dirs.join("、") : ((t.derived || []).map((d) => d && d.value).filter(Boolean).join("、") || "科学研究"),
+          bio: prof.bio || t.description || "",
+          tags: dirs,
+          derived: Array.isArray(t.derived) ? t.derived : []
+        };
+      });
     }
     return (data.talents || []).map((t) => ({
       id: t.id,
@@ -4195,7 +5717,8 @@
       title: t.title || "专家学者",
       field: t.field || "科学研究",
       bio: t.bio || "",
-      tags: Array.isArray(t.tags) ? t.tags : []
+      tags: Array.isArray(t.tags) ? t.tags : [],
+      derived: Array.isArray(t.derived) ? t.derived : []
     }));
   }
 
@@ -4245,97 +5768,318 @@
     ];
   }
 
-  function renderExpertListHtml(query = "", tag = "全部") {
+  function renderExpertListHtml(query = "", tag = "全部", category = "", desc = "", isMatched = false) {
     const rawList = unifiedTeachers();
-    let queryTerms = [query.trim().toLowerCase()].filter(Boolean);
+    const combinedText = `${query || ""} ${desc || ""}`.trim();
+    const splitTerms = combinedText
+      ? combinedText.toLowerCase().split(/[\s,，、。；;：:\/（）()【】\[\]]+/).filter((t) => t.length >= 2)
+      : [];
+    let queryTerms = [String(query || "").trim().toLowerCase(), ...splitTerms].filter(Boolean);
 
-    // 扩展同义词语义库
-    Object.keys(semanticMap).forEach(key => {
-      if (query && (query.includes(key) || key.includes(query))) {
+    // 扩展同义词语义库（同时覆盖关键词与需求描述）
+    Object.keys(semanticMap).forEach((key) => {
+      if (combinedText && (combinedText.includes(key) || (query && key.includes(query)))) {
         queryTerms = queryTerms.concat(semanticMap[key]);
       }
     });
+    // 从需求描述中提取高频技术词片段
+    const descClean = String(desc || "").trim();
+    if (descClean) {
+      const domainHints = ["电池", "固态", "电解质", "锂", "储能", "半导体", "芯片", "集成电路", "人工智能", "视觉", "高分子", "复合材料", "石墨烯", "光子", "医药", "肿瘤", "催化", "化工", "海洋", "生物", "环保", "碳纤维", "新能源", "新材料", "先进制造"];
+      domainHints.forEach((hint) => {
+        if (descClean.includes(hint)) queryTerms.push(hint.toLowerCase());
+      });
+    }
     queryTerms = Array.from(new Set(queryTerms));
 
-    let matchedList = rawList.map(item => {
-      const fullText = [item.name, item.unit, item.title, item.field, item.bio, ...(item.tags || [])].join(" ").toLowerCase();
-      
+    const scopedList = category
+      ? rawList.filter((item) => hasIndustryTag(item, category))
+      : rawList;
+
+    let matchedList = scopedList.map((item) => {
+      const industryLabels = industryTagsOf(item);
+      const fullText = [item.name, item.unit, item.title, item.field, item.bio, ...(item.tags || []), ...industryLabels].join(" ").toLowerCase();
+
       let matchCount = 0;
       if (tag && tag !== "全部") {
         if (fullText.includes(tag.toLowerCase())) matchCount += 2;
       }
-      
+
       if (queryTerms.length > 0) {
-        queryTerms.forEach(term => {
+        queryTerms.forEach((term) => {
           if (fullText.includes(term)) matchCount += 1;
         });
-      } else {
+      } else if (!tag || tag === "全部") {
         matchCount = 1; // 默认均可展示
       }
 
-      const fitScore = Math.min(99, 85 + matchCount * 3);
-      return { item, matchCount, fitScore };
-    }).filter(res => queryTerms.length === 0 && (tag === "全部" || !tag) ? true : res.matchCount > 0);
+      const completeness = teacherCompletenessProfile(item);
+      const metrics = computeTalentMatchMetrics(item, { query, desc: descClean, tag, category });
+      return { item, matchCount, fitScore: metrics.score, metrics, completeness };
+    }).filter((res) => (queryTerms.length === 0 && (tag === "全部" || !tag)) ? true : res.matchCount > 0);
 
-    // 按匹配评分降序排序
-    matchedList.sort((a, b) => b.fitScore - a.fitScore);
+    // 未匹配推荐列表按档案完整度降序；AI 匹配结果严格按匹配度降序（同分按档案完整度降序），避免分数倒挂
+    matchedList.sort((a, b) => {
+      if (isMatched) {
+        if (b.fitScore !== a.fitScore) return b.fitScore - a.fitScore;
+        if (b.matchCount !== a.matchCount) return b.matchCount - a.matchCount;
+        return b.completeness.score - a.completeness.score;
+      }
+      if (b.completeness.score !== a.completeness.score) return b.completeness.score - a.completeness.score;
+      return b.fitScore - a.fitScore;
+    });
 
     if (matchedList.length === 0) {
       return `
         <div class="empty-state" style="padding: 30px 16px; text-align: center; background: #fff; border-radius: 12px; margin-top: 12px;">
           <b>未检索到高度契合的专家团队</b>
-          <span style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">尝试更换检索词（如：电池、半导体、高分子、福州大学）</span>
+          <span style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">尝试切换研究领域筛选项或调整关键词与需求描述</span>
         </div>
       `;
     }
 
-    return section(`AI 匹配专家列表 (共 ${matchedList.length} 位对口专家)`, "基于知识图谱与语义关联精准匹配", rows(matchedList.map(({ item, fitScore }) => row({
-      iconName: "user-round",
-      title: item.name,
-      badge: `匹配度 ${fitScore}%`,
-      tone: "blue",
-      meta: `${item.title} · ${item.unit}`,
-      desc: `研究方向：${item.field}`,
-      route: "talentDetail",
-      routeParams: { id: item.id },
-      btnText: "查看画像"
-    }))));
+    const scopeSuffix = category ? ` · ${category}` : "";
+
+    if (!isMatched) {
+      const recCardsHtml = matchedList.map(({ item, completeness }) => {
+        const detailHref = href("talentDetail", { id: item.id });
+        const facetBadges = [];
+        if (completeness.hasAchievements) facetBadges.push(`${completeness.linkedAchievements.length}项成果`);
+        if (completeness.hasPatent) facetBadges.push("专利成果");
+        if (completeness.hasProjects) facetBadges.push("项目经验");
+        if (completeness.hasCollab) facetBadges.push("合作历史");
+        const bioText = completeness.bio || item.bio || `研究方向：${item.field}`;
+
+        return `
+          <a class="result-preview expert-recommend-card" href="${detailHref}" style="display:block; text-decoration:none; color:inherit;">
+            <div class="result-top" style="align-items:flex-start; gap:10px;">
+              <div style="display:flex; align-items:flex-start; gap:10px; flex:1; min-width:0;">
+                <div style="width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg, #165dff, #3b82f6); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; flex-shrink:0;">${escapeHtml(String(item.name || "").slice(0, 1))}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <strong class="row-title-text" data-expert-name="${escapeHtml(item.name)}" style="font-size:15px; color:var(--text-primary);">${escapeHtml(item.name)}</strong>
+                    <span style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(item.title)}</span>
+                  </div>
+                  <div style="font-size:12px; color:var(--text-tertiary); margin-top:2px;">${escapeHtml(item.unit)}</div>
+                  ${facetBadges.length ? `<div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;">${facetBadges.slice(0, 4).map((b) => `<span style="padding:1px 6px; border-radius:4px; background:#eff6ff; color:#1d4ed8; font-size:10.5px; font-weight:500;">${escapeHtml(b)}</span>`).join("")}</div>` : ""}
+                </div>
+              </div>
+              <span style="font-size:11.5px; color:var(--brand-primary); font-weight:500; display:inline-flex; align-items:center; flex-shrink:0; padding-top:4px;">查看画像${icon("chevron-right", 14)}</span>
+            </div>
+            <div class="result-body" style="padding:10px 14px 12px; gap:8px; grid-template-columns:1fr;">
+              <div>
+                <div class="section-sub" style="margin-bottom:4px;">个人简介</div>
+                <p style="margin:0; font-size:12px; color:#334155; line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(bioText)}</p>
+              </div>
+              <div style="font-size:11.5px; color:var(--text-tertiary); line-height:1.45;">
+                <span style="color:var(--text-secondary); font-weight:600;">研究方向：</span>${escapeHtml(item.field)}
+              </div>
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      return section(
+        `推荐人才列表${scopeSuffix} (共 ${matchedList.length} 位专家)`,
+        "高资质多维档案优先推荐 · 点击「开始人才匹配」生成专属匹配度与五维雷达",
+        `<div style="display:flex; flex-direction:column; gap:12px;">${recCardsHtml}</div>`
+      );
+    }
+
+    const subParts = ["含个人简介、匹配依据与三维匹配度，点击查看五维雷达画像"];
+    if (descClean) subParts.push("已融合需求描述解析");
+
+    const cardsHtml = matchedList.map(({ item, fitScore, metrics, completeness }) => {
+      const detailHref = href("talentDetail", {
+        id: item.id,
+        matched: "1",
+        ...(query ? { q: query } : {}),
+        ...(descClean ? { desc: descClean.slice(0, 60) } : {}),
+        ...(category ? { cat: category } : {}),
+        ...(tag && tag !== "全部" ? { tag } : {})
+      });
+      const facetBadges = [];
+      if (completeness.hasAchievements) facetBadges.push(`${completeness.linkedAchievements.length}项成果`);
+      if (completeness.hasPatent) facetBadges.push("专利成果");
+      if (completeness.hasProjects) facetBadges.push("项目经验");
+      if (completeness.hasCollab) facetBadges.push("合作历史");
+      const bioText = completeness.bio || item.bio || `研究方向：${item.field}`;
+
+      return `
+        <a class="result-preview expert-match-card" href="${detailHref}" style="display:block; text-decoration:none; color:inherit;">
+          <div class="result-top" style="align-items:flex-start; gap:10px;">
+            <div style="display:flex; align-items:flex-start; gap:10px; flex:1; min-width:0;">
+              <div style="width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg, #165dff, #3b82f6); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; flex-shrink:0;">${escapeHtml(String(item.name || "").slice(0, 1))}</div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <strong class="row-title-text" data-expert-name="${escapeHtml(item.name)}" style="font-size:15px; color:var(--text-primary);">${escapeHtml(item.name)}</strong>
+                  <span style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(item.title)}</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-tertiary); margin-top:2px;">${escapeHtml(item.unit)}</div>
+                ${facetBadges.length ? `<div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;">${facetBadges.slice(0, 4).map((b) => `<span style="padding:1px 6px; border-radius:4px; background:#eff6ff; color:#1d4ed8; font-size:10.5px; font-weight:500;">${escapeHtml(b)}</span>`).join("")}</div>` : ""}
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px; flex-shrink:0;">
+              <span style="font-size:10.5px; color:var(--text-tertiary);">匹配度</span>
+              <div style="display:flex; align-items:baseline; gap:1px;"><b style="font-size:22px; line-height:1; color:var(--brand-primary);">${fitScore}</b><span style="font-size:11px; font-weight:700; color:var(--brand-primary);">分</span></div>
+              <span style="font-size:11px; color:var(--brand-primary); display:inline-flex; align-items:center;">五维画像${icon("chevron-right", 13)}</span>
+            </div>
+          </div>
+          <div class="result-body" style="padding:10px 14px 12px; gap:10px; grid-template-columns:1fr;">
+            <div>
+              <div class="section-sub" style="margin-bottom:4px;">个人简介</div>
+              <p style="margin:0; font-size:12px; color:#334155; line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(bioText)}</p>
+            </div>
+            <div style="padding:8px 10px; border-radius:8px; background:#f8fbff; border:1px solid #e0ecff;">
+              <div class="section-sub" style="margin-bottom:3px; color:#1d4ed8;">匹配依据</div>
+              <p style="margin:0; font-size:12px; color:#334155; line-height:1.5;">${escapeHtml(metrics.basis)}</p>
+            </div>
+            <div>
+              <div class="section-sub" style="margin-bottom:5px;">核心匹配维度</div>
+              <div class="match-bars">${bars([
+                { name: "领域相似度", value: metrics.domainSim },
+                { name: "成果关联度", value: metrics.achRel },
+                { name: "经验匹配度", value: metrics.expFit }
+              ])}</div>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join("");
+
+    return section(`AI 人才匹配结果${scopeSuffix} (共 ${matchedList.length} 位对口人才)`, subParts.join(" · "), `<div style="display:flex; flex-direction:column; gap:12px;">${cardsHtml}</div>`);
+  }
+
+  function renderTalentPoolListHtml(category = "", query = "") {
+    const rawList = unifiedTeachers();
+    const q = String(query || "").trim().toLowerCase();
+    const filtered = rawList.filter((item) => {
+      if (category && !hasIndustryTag(item, category)) return false;
+      if (!q) return true;
+      return `${item.name} ${item.unit} ${item.title} ${item.field} ${item.bio}`.toLowerCase().includes(q);
+    });
+    const sorted = filtered
+      .map((item) => ({ item, prof: teacherCompletenessProfile(item) }))
+      .sort((a, b) => b.prof.score - a.prof.score);
+
+    if (!sorted.length) {
+      return `<div class="empty-state" style="padding:30px 16px; background:#fff; border-radius:12px;"><b>暂无符合条件的人才档案</b></div>`;
+    }
+
+    const cards = sorted.map(({ item, prof }) => {
+      const dims = [];
+      if (item.field) dims.push("研究领域");
+      if (prof.hasAchievements || prof.hasPatent) dims.push("专利成果");
+      if (prof.hasProjects) dims.push("项目经验");
+      if (prof.hasCollab) dims.push("合作历史");
+      return row({
+        iconName: "user-round",
+        title: item.name,
+        badge: prof.isComplete ? "高资质完整档案" : "",
+        tone: prof.isComplete ? "blue" : "",
+        meta: `${item.title} · ${item.unit}${dims.length ? ` · ${dims.join(" / ")}` : ""}`,
+        desc: prof.bio || `研究方向：${item.field}`,
+        route: "talentDetail",
+        routeParams: { id: item.id },
+        btnText: "查看档案"
+      });
+    });
+
+    return section(
+      `科创人才库${category ? ` · ${category}` : ""} (共 ${sorted.length} 位专家)`,
+      "高资质多维档案优先展示（未匹配浏览视图，不含五维匹配度雷达）",
+      rows(cards)
+    );
   }
 
   function expertSearchPage() {
+    const state = safeReadState() || {};
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeTab = urlParams.get("tab") || state.talentMatchTab || "match";
+    const allTeachers = unifiedTeachers();
+    const expertCategories = industryTagOptions(allTeachers, "全部专家");
+    const activeCat = state.expertSearchCategory || "";
+    const savedQuery = state.expertSearchQuery || "";
+    const savedDesc = state.expertSearchDesc || "";
+
     return `
-      ${heroBrand("专家智寻", "精准检索高校教授、专家团队与研究方向", `<a class="hero-action" href="${href("expertHistory")}">${icon("clock", 22)}</a>`)}
+      ${heroBrand("人才匹配", "科创人才库与 AI 多维精准匹配", `<a class="hero-action" href="${href("expertHistory")}" aria-label="匹配历史">${icon("clock", 22)}</a>`)}
       
       <div class="app-workbench">
-        <div class="section-box" style="padding: 14px; background: #fff; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-          <div style="font-size: 13px; font-weight: 600; color: #1f2937; margin-bottom: 8px;">专家 / 团队关键词检索</div>
-          <div class="search-input-wrap" style="display: flex; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; gap: 8px;">
-            ${icon("search", 18)}
-            <input id="expertSearchInput" type="text" placeholder="输入专家姓名、高校或研究方向（如电池、半导体）..." style="border: none; outline: none; background: transparent; width: 100%; font-size: 13px; color: #0f172a;" value="" />
+        <div class="segment" style="margin-bottom: 12px;">
+          <button class="${activeTab === "match" ? "active" : ""}" type="button" data-action="switch-talent-tab" data-tab="match">AI 智能匹配</button>
+          <button class="${activeTab === "pool" ? "active" : ""}" type="button" data-action="switch-talent-tab" data-tab="pool">人才库管理</button>
+        </div>
+
+        <div id="talent-tab-match" class="${activeTab === "match" ? "" : "hidden"}">
+          <div class="expert-search-card">
+            <div class="expert-search-card-head">
+              <span class="expert-search-card-title">${icon("sparkles", 14)} 人才匹配条件</span>
+              <span class="expert-search-card-sub">关键词 · 领域 · 方向 · 需求</span>
+            </div>
+
+            <div class="expert-search-top">
+              <div class="expert-search-input-box">
+                ${icon("search", 15)}
+                <input id="expertSearchInput" type="text" placeholder="姓名、高校或研究方向..." value="${escapeHtml(savedQuery)}" />
+              </div>
+              <div class="expert-search-filter">
+                ${filterSelect("expertSearchCatFilter", "研究领域", "filter-expert-search-cat", expertCategories, activeCat)}
+              </div>
+            </div>
+
+            <div class="expert-search-tags">
+              <span class="expert-search-tags-label">研究方向</span>
+              <div class="chip-row">
+                <button class="chip active" type="button" data-action="filter-expert-tag" data-tag="全部">全部</button>
+                <button class="chip" type="button" data-action="filter-expert-tag" data-tag="电池">电池</button>
+                <button class="chip" type="button" data-action="filter-expert-tag" data-tag="半导体">半导体</button>
+                <button class="chip" type="button" data-action="filter-expert-tag" data-tag="高分子">高分子</button>
+                <button class="chip" type="button" data-action="filter-expert-tag" data-tag="石墨烯">石墨烯</button>
+                <button class="chip" type="button" data-action="filter-expert-tag" data-tag="光子集成">光子集成</button>
+              </div>
+            </div>
+
+            <div class="expert-search-desc-wrap">
+              <div class="expert-search-desc-head">
+                <span class="expert-search-desc-label">${icon("file-text", 12)} 需求描述</span>
+                <span class="expert-search-desc-hint">选填 · 辅助 AI 精准匹配</span>
+              </div>
+              <textarea id="expertDemandDesc" class="expert-search-textarea" placeholder="描述专家研究背景、技术方向、合作需求或待解决难题...">${escapeHtml(savedDesc)}</textarea>
+            </div>
+
+            <div class="expert-search-actions">
+              <button class="action-btn" type="button" data-action="do-expert-search">
+                ${icon("search", 14)} 开始人才匹配
+              </button>
+              <button class="ghost-btn" type="button" data-action="save-expert-search">
+                ${icon("save", 13)} 保存检索
+              </button>
+            </div>
           </div>
-          <div style="display: flex; gap: 8px; margin-top: 10px;">
-            <button class="primary-btn" type="button" data-action="do-expert-search" style="flex: 1; padding: 10px; font-size: 14px; font-weight: 600; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
-              ${icon("search", 16)} 搜索专家与团队
-            </button>
-            <button class="ghost-btn" type="button" data-action="save-expert-search" style="padding: 10px 12px; font-size: 13px; border-radius: 8px; white-space: nowrap;">
-              保存检索
-            </button>
+
+          <div id="expert-thinking-slot" class="hidden" style="margin-bottom: 12px;"></div>
+
+          <div id="expert-results-container">
+            ${renderExpertListHtml(savedQuery, "全部", activeCat, savedDesc, false)}
           </div>
         </div>
 
-        ${section("热门研究方向", "点击快速筛选", `
-          <div class="chip-row" style="gap: 8px; flex-wrap: wrap;">
-            <button class="chip active" type="button" data-action="filter-expert-tag" data-tag="全部">全部</button>
-            <button class="chip" type="button" data-action="filter-expert-tag" data-tag="电池">电池</button>
-            <button class="chip" type="button" data-action="filter-expert-tag" data-tag="半导体">半导体</button>
-            <button class="chip" type="button" data-action="filter-expert-tag" data-tag="高分子">高分子</button>
-            <button class="chip" type="button" data-action="filter-expert-tag" data-tag="石墨烯">石墨烯</button>
-            <button class="chip" type="button" data-action="filter-expert-tag" data-tag="光子集成">光子集成</button>
+        <div id="talent-tab-pool" class="${activeTab === "pool" ? "" : "hidden"}">
+          <div class="expert-search-card" style="padding:10px 12px;">
+            <div class="expert-search-top">
+              <div class="expert-search-input-box">
+                ${icon("search", 15)}
+                <input id="talentPoolSearchInput" type="text" placeholder="筛选人才库姓名、高校、领域..." value="" />
+              </div>
+              <div class="expert-search-filter">
+                ${filterSelect("talentPoolCatFilter", "研究领域", "filter-talent-pool-cat", expertCategories, "")}
+              </div>
+            </div>
           </div>
-        `)}
-
-        <div id="expert-results-container">
-          ${renderExpertListHtml()}
+          <div id="talent-pool-container">
+            ${renderTalentPoolListHtml("", "")}
+          </div>
         </div>
       </div>
     `;
@@ -4357,8 +6101,8 @@
       },
       {
         route: "expertSearch",
-        title: "专家智寻",
-        description: "多维关联精准找专家",
+        title: "人才匹配",
+        description: "科创人才库与 AI 精准匹配",
         image: "assets/img/banners/expert-search.png"
       },
       {
@@ -4716,13 +6460,15 @@
       return fuzzyMatch(query, item.title) || fuzzyMatch(query, item.meta) || fuzzyMatch(query, item.description);
     });
 
-    // 排序：已转化专家优先
+    // 排序：已转化专家优先，其次按「个人简介 + 专利成果 + 关系图谱」档案完整度优先
     const sorted = matches.sort((a, b) => {
       const aConverted = convertedExpertNames.has(a.teacher.name);
       const bConverted = convertedExpertNames.has(b.teacher.name);
       if (aConverted && !bConverted) return -1;
       if (!aConverted && bConverted) return 1;
-      return 0;
+      const aScore = teacherCompletenessProfile(a.teacher).score;
+      const bScore = teacherCompletenessProfile(b.teacher).score;
+      return bScore - aScore;
     });
 
     const teachers = sorted.slice(0, 10).map(x => x.teacher);
@@ -4894,11 +6640,13 @@
     demandDetail: [demandDetailPage, "market"],
     policyDetail: [policyDetailPage, "market"],
     agent: [agentPage, "agent"],
+    recentAnalysis: [recentAnalysisPage, "agent"],
     needMatch: [() => aiFlowPage("need"), "agent"],
     needMatchDetail: [needMatchDetailPage, "agent"],
     achievementMatch: [() => aiFlowPage("achievement"), "agent"],
     prediction: [predictionPage, "agent"],
     policyMatch: [() => aiFlowPage("policy"), "agent"],
+    policyInterpret: [policyInterpretPage, "agent"],
     expertSearch: [expertSearchPage, "agent"],
     expertSearchAction: [expertSearchPage, "agent"],
     expertHistory: [expertHistoryPage, "agent"],
@@ -4990,17 +6738,34 @@
     if (el) el.innerText = getCurrentTime();
   }, 10000);
 
+  function getNeedMatchExportPayload() {
+    const caseItem = selectedNeedMatchCase();
+    if (!caseItem) return null;
+    const entries = sortedNeedMatchEntries(caseItem);
+    return {
+      mode: caseItem.mode,
+      modeLabel: needMatchModeLabel(caseItem.mode),
+      input: caseItem.input || {},
+      items: entries.map(({ item, metrics }) => ({
+        ...item,
+        metrics
+      }))
+    };
+  }
+
   window.KZAdapter = { unifiedTeachers, unifiedAchievements };
   window.KZUI = {
     render,
     href,
     icon,
     renderExpertListHtml,
+    renderTalentPoolListHtml,
     renderExpertLoadingHtml,
     computeAgentComboData,
     renderAgentComboResultHtml,
     computeDynamicAchievementMatches,
     renderDynamicAchievementResultsHtml,
-    renderCollapsedThinkingHtml
+    renderCollapsedThinkingHtml,
+    getNeedMatchExportPayload
   };
 })();

@@ -385,9 +385,23 @@
     });
 
     // 筛选下拉框：监听 change 而不是 click，否则键盘选择和系统选择器都不会触发。
+    const poolInputEl = document.getElementById("talentPoolSearchInput");
+    if (poolInputEl && !poolInputEl.__boundPoolInput) {
+      poolInputEl.__boundPoolInput = true;
+      poolInputEl.addEventListener("input", () => {
+        const catEl = document.getElementById("talentPoolCatFilter");
+        const poolContainer = document.getElementById("talent-pool-container");
+        if (poolContainer && window.KZUI?.renderTalentPoolListHtml) {
+          poolContainer.innerHTML = window.KZUI.renderTalentPoolListHtml(catEl ? catEl.value : "", poolInputEl.value);
+        }
+      });
+    }
+
     const selectFilterStateKeys = {
       "filter-achievement-cat": "achievementCategory",
       "filter-expert-cat": "expertListCategory",
+      "filter-expert-search-cat": "expertSearchCategory",
+      "filter-talent-pool-cat": "talentPoolCategory",
       "filter-demand-type": "demandType",
       "filter-org-region": "orgRegion",
       "filter-capital-cat": "capitalCategory"
@@ -399,8 +413,54 @@
       if (!stateKey) return;
       element.__boundChange = true;
       element.addEventListener("change", (event) => {
+        const val = event.target.value || "";
+        if (element.dataset.action === "filter-expert-search-cat") {
+          const inputEl = document.getElementById("expertSearchInput");
+          const descEl = document.getElementById("expertDemandDesc");
+          const activeChip = document.querySelector(".chip-row .chip.active");
+          const currentTag = activeChip ? activeChip.dataset.tag : "全部";
+          const query = inputEl ? inputEl.value : "";
+          const desc = descEl ? descEl.value : "";
+          state.update({
+            expertSearchCategory: val,
+            expertSearchQuery: query,
+            expertSearchDesc: desc
+          });
+          const root = element.closest("[data-filter-select]");
+          const selectedOpt = element.options[element.selectedIndex];
+          const valueSpan = root?.querySelector(".filter-select-value");
+          if (valueSpan && selectedOpt) valueSpan.textContent = selectedOpt.textContent;
+          root?.querySelectorAll("[data-filter-select-option]").forEach((optBtn) => {
+            const isMatch = (optBtn.dataset.filterValue || "") === val;
+            optBtn.classList.toggle("is-selected", isMatch);
+            optBtn.setAttribute("aria-selected", String(isMatch));
+          });
+          const container = document.getElementById("expert-results-container");
+          if (container && window.KZUI) {
+            container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag, val, desc, Boolean(window.__kzTalentMatched));
+          }
+          return;
+        }
+        if (element.dataset.action === "filter-talent-pool-cat") {
+          const poolInput = document.getElementById("talentPoolSearchInput");
+          const poolQuery = poolInput ? poolInput.value : "";
+          const root = element.closest("[data-filter-select]");
+          const selectedOpt = element.options[element.selectedIndex];
+          const valueSpan = root?.querySelector(".filter-select-value");
+          if (valueSpan && selectedOpt) valueSpan.textContent = selectedOpt.textContent;
+          root?.querySelectorAll("[data-filter-select-option]").forEach((optBtn) => {
+            const isMatch = (optBtn.dataset.filterValue || "") === val;
+            optBtn.classList.toggle("is-selected", isMatch);
+            optBtn.setAttribute("aria-selected", String(isMatch));
+          });
+          const poolContainer = document.getElementById("talent-pool-container");
+          if (poolContainer && window.KZUI?.renderTalentPoolListHtml) {
+            poolContainer.innerHTML = window.KZUI.renderTalentPoolListHtml(val, poolQuery);
+          }
+          return;
+        }
         const patch = {};
-        patch[stateKey] = event.target.value || "";
+        patch[stateKey] = val;
         // 需求类型筛选在需求广场面板内，重新渲染后要留在该面板。
         if (element.dataset.action === "filter-demand-type") patch.marketPanel = "demand";
         state.update(patch);
@@ -551,8 +611,85 @@
           window.setTimeout(() => navigate(window.KZUI.href("dashboard")), 450);
         }
 
+        if (action === "select-policy-node") {
+          const stepper = element.closest("[data-policy-stepper]");
+          const idx = element.dataset.nodeIndex;
+          if (stepper && idx !== undefined) {
+            stepper.querySelectorAll("[data-action='select-policy-node']").forEach((nodeEl) => {
+              nodeEl.classList.toggle("is-selected", nodeEl.dataset.nodeIndex === idx);
+            });
+            stepper.querySelectorAll("[data-node-panel]").forEach((panelEl) => {
+              panelEl.classList.toggle("hidden", panelEl.dataset.nodePanel !== idx);
+            });
+          }
+          return;
+        }
+
+        if (action === "toggle-basis-item") {
+          const itemEl = element.closest("[data-basis-item]");
+          if (itemEl) {
+            const isOpen = itemEl.classList.toggle("is-open");
+            element.setAttribute("aria-expanded", String(isOpen));
+            const accordion = element.closest("[data-basis-accordion]");
+            const allBtn = accordion?.querySelector("[data-action='toggle-all-basis']");
+            if (accordion && allBtn) {
+              const items = Array.from(accordion.querySelectorAll("[data-basis-item]"));
+              const allOpen = items.every((el) => el.classList.contains("is-open"));
+              allBtn.textContent = allOpen ? "收起全部" : "展开全部";
+            }
+          }
+          return;
+        }
+
+        if (action === "toggle-all-basis") {
+          const accordion = element.closest("[data-basis-accordion]");
+          if (accordion) {
+            const items = Array.from(accordion.querySelectorAll("[data-basis-item]"));
+            const shouldOpen = !items.every((el) => el.classList.contains("is-open"));
+            items.forEach((el) => {
+              el.classList.toggle("is-open", shouldOpen);
+              el.querySelector("[data-action='toggle-basis-item']")?.setAttribute("aria-expanded", String(shouldOpen));
+            });
+            element.textContent = shouldOpen ? "收起全部" : "展开全部";
+          }
+          return;
+        }
+
+        if (action === "toggle-hero-fact") {
+          const valEl = element.previousElementSibling;
+          if (valEl) {
+            const clamped = valEl.classList.toggle("is-clamped");
+            element.textContent = clamped ? "展开全部 ▾" : "收起 ▴";
+          }
+          return;
+        }
+
+        if (action === "toggle-collected-section") {
+          const article = element.closest(".collected-data-section");
+          const body = article?.querySelector(".collected-data-section-body");
+          if (body) {
+            const collapsed = body.classList.toggle("is-collapsed");
+            element.setAttribute("aria-expanded", String(!collapsed));
+            element.innerHTML = collapsed ? "<span>展开全部内容</span> ▾" : "<span>收起内容</span> ▴";
+          }
+          return;
+        }
+
+        if (action === "switch-talent-tab") {
+          const targetTab = element.dataset.tab === "pool" ? "pool" : "match";
+          state.update({ talentMatchTab: targetTab });
+          element.closest(".segment")?.querySelectorAll("button").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.tab === targetTab);
+          });
+          document.getElementById("talent-tab-match")?.classList.toggle("hidden", targetTab !== "match");
+          document.getElementById("talent-tab-pool")?.classList.toggle("hidden", targetTab !== "pool");
+          return;
+        }
+
         if (action === "do-expert-search" || action === "filter-expert-tag") {
           const inputEl = document.getElementById("expertSearchInput");
+          const catEl = document.getElementById("expertSearchCatFilter");
+          const descEl = document.getElementById("expertDemandDesc");
           const activeChip = document.querySelector(".chip-row .chip.active");
           let currentTag = activeChip ? activeChip.dataset.tag : "全部";
 
@@ -562,14 +699,70 @@
             element.classList.add("active");
           }
 
-          const query = inputEl ? inputEl.value : "";
+          const query = (inputEl ? inputEl.value : "").trim();
+          const category = catEl ? (catEl.value || "") : "";
+          const desc = (descEl ? descEl.value : "").trim();
+          state.update({
+            expertSearchQuery: query,
+            expertSearchCategory: category,
+            expertSearchDesc: desc
+          });
           const container = document.getElementById("expert-results-container");
+          const slotEl = document.getElementById("expert-thinking-slot");
+
+          if (action === "do-expert-search" && slotEl && container && window.KZUI) {
+            const searchBtn = element;
+            const originalHtml = searchBtn.innerHTML;
+            searchBtn.disabled = true;
+            searchBtn.style.opacity = "0.75";
+            searchBtn.textContent = "正在深度思考中...";
+
+            const targetLabel = query || (currentTag !== "全部" ? currentTag : "") || category || "全库高匹配专家";
+            const thinkingLines = [
+              `解析人才匹配目标「${targetLabel}」${category ? `（研究领域：${category}）` : ""}，提取核心技术与学科特征…`,
+              desc
+                ? `深度拆解需求描述「${desc.slice(0, 26)}${desc.length > 26 ? "…" : ""}」，结合语义同义词库扩展关联研究方向…`
+                : `联动福建省重点产业链知识图谱，扩展「${targetLabel}」相关学科与技术同义词…`,
+              `并发检索高校教授与科研团队数据库，交叉评估研究方向、学术成果与产学研转化契合度…`,
+              `完成多维匹配度加权评分，按优先级生成对口专家与团队推荐清单。`
+            ];
+
+            slotEl.classList.remove("hidden");
+            container.classList.add("hidden");
+
+            const screen = document.querySelector(".app-screen");
+            if (screen) {
+              const targetTop = slotEl.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - 12;
+              screen.scrollTop = Math.max(0, targetTop);
+            }
+
+            playAiThinking({
+              container: slotEl,
+              lines: thinkingLines,
+              onComplete: ({ durationLabel }) => {
+                window.__kzTalentMatched = true;
+                if (window.KZUI?.renderCollapsedThinkingHtml) {
+                  slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(thinkingLines, durationLabel);
+                }
+                container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag, category, desc, true);
+                container.classList.remove("hidden");
+                searchBtn.disabled = false;
+                searchBtn.style.opacity = "";
+                searchBtn.innerHTML = originalHtml;
+                bind();
+                toast("AI 人才匹配研判已完成，匹配结果已生成。");
+              }
+            });
+            return;
+          }
 
           if (container && window.KZUI) {
-            container.innerHTML = window.KZUI.renderExpertLoadingHtml(query || currentTag);
+            if (slotEl && !window.__kzTalentMatched) slotEl.classList.add("hidden");
+            container.classList.remove("hidden");
+            container.innerHTML = window.KZUI.renderExpertLoadingHtml(query || desc.slice(0, 14) || category || currentTag);
             window.clearTimeout(window.__kzExpertSearchTimer);
             window.__kzExpertSearchTimer = window.setTimeout(() => {
-              container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag);
+              container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag, category, desc, Boolean(window.__kzTalentMatched));
             }, 450);
           }
         }
@@ -756,6 +949,11 @@
           return;
         }
 
+        if (action === "export-need-match-pdf") {
+          handleExportNeedMatchPdf();
+          return;
+        }
+
         if (action === "run-ai") {
           const btn = document.getElementById("run-ai-btn");
           if (btn) {
@@ -813,7 +1011,13 @@
               if (page === "achievementMatch" && !new URLSearchParams(window.location.search).has("case") && window.KZUI?.renderDynamicAchievementResultsHtml) {
                 if (resultEl) resultEl.innerHTML = window.KZUI.renderDynamicAchievementResultsHtml(inputVal, textVal);
               } else if (page === "policyMatch" && !new URLSearchParams(window.location.search).has("case")) {
-                // 保持动态思考胶囊，直接展示政策匹配结果
+                // 保持动态思考胶囊，并将当前输入的企业名称透传到政策解读链接
+                document.querySelectorAll('a[data-policy-interpret="true"]').forEach((link) => {
+                  const pid = link.dataset.policyId || "";
+                  if (window.KZUI?.href) {
+                    link.setAttribute("href", window.KZUI.href("policyInterpret", { id: pid, enterprise: inputVal }));
+                  }
+                });
               }
               if (slotEl && window.KZUI?.renderCollapsedThinkingHtml) {
                 slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(thinkingLines, durationLabel);
@@ -824,6 +1028,10 @@
               toast("AI 深度研判已完成，匹配结果已生成。");
 
               if (page === "needMatch") {
+                const exportBtn = document.getElementById("need-match-export-btn");
+                const payload = window.KZUI?.getNeedMatchExportPayload?.();
+                const hasResults = Boolean(payload && Array.isArray(payload.items) && payload.items.length > 0);
+                exportBtn?.classList.toggle("hidden", !hasResults);
                 const resultUrl = new URL(window.location.href);
                 resultUrl.searchParams.set("view", "results");
                 window.history.replaceState({}, "", resultUrl);
@@ -950,9 +1158,13 @@
 
         if (action === "save-expert-search") {
           const inputEl = document.getElementById("expertSearchInput") || document.getElementById("expert-query");
+          const catEl = document.getElementById("expertSearchCatFilter");
+          const descEl = document.getElementById("expertDemandDesc");
           const activeChip = document.querySelector(".chip-row .chip.active");
           const tagLabel = activeChip && activeChip.dataset.tag && activeChip.dataset.tag !== "全部" ? activeChip.dataset.tag : "";
-          const query = (inputEl?.value || "").trim() || tagLabel || "全部领域专家";
+          const catLabel = catEl && catEl.value ? catEl.value : "";
+          const descLabel = (descEl?.value || "").trim().slice(0, 18);
+          const query = (inputEl?.value || "").trim() || [catLabel, descLabel, tagLabel].filter(Boolean).join(" · ") || "全部领域专家";
           let titleNodes = document.querySelectorAll("#expert-results-container .row-title-text");
           if (!titleNodes.length) {
             titleNodes = document.querySelectorAll(".expert-card[data-expert-id]");
@@ -1393,6 +1605,400 @@
       close();
       toast("预约已提交，可在「我的工作台」和「消息中心」查看进度。");
     });
+  }
+
+  function buildPdfFromJpegPages(pages) {
+    const encoder = new TextEncoder();
+    const chunks = [];
+    let offset = 0;
+    const offsets = {};
+
+    const pushBytes = (u8) => {
+      chunks.push(u8);
+      offset += u8.length;
+    };
+    const pushStr = (str) => pushBytes(encoder.encode(str));
+
+    pushStr("%PDF-1.4\n");
+    pushBytes(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+    const pageCount = pages.length;
+    const totalObjs = 2 + pageCount * 3;
+    const kidsRefs = pages.map((_, idx) => `${3 + idx * 3} 0 R`).join(" ");
+
+    offsets[1] = offset;
+    pushStr(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
+
+    offsets[2] = offset;
+    pushStr(`2 0 obj\n<< /Type /Pages /Kids [ ${kidsRefs} ] /Count ${pageCount} >>\nendobj\n`);
+
+    pages.forEach((page, idx) => {
+      const pageId = 3 + idx * 3;
+      const imgId = 4 + idx * 3;
+      const contentId = 5 + idx * 3;
+      const streamStr = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
+      const streamBytes = encoder.encode(streamStr);
+
+      offsets[pageId] = offset;
+      pushStr(
+        `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [ 0 0 595.28 841.89 ] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`
+      );
+
+      offsets[imgId] = offset;
+      pushStr(
+        `${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${page.width} /Height ${page.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${page.bytes.length} >>\nstream\n`
+      );
+      pushBytes(page.bytes);
+      pushStr(`\nendstream\nendobj\n`);
+
+      offsets[contentId] = offset;
+      pushStr(`${contentId} 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+      pushBytes(streamBytes);
+      pushStr(`endstream\nendobj\n`);
+    });
+
+    const xrefOffset = offset;
+    pushStr(`xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`);
+    for (let id = 1; id <= totalObjs; id += 1) {
+      pushStr(`${String(offsets[id]).padStart(10, "0")} 00000 n \n`);
+    }
+    pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+    const totalLength = chunks.reduce((sum, part) => sum + part.length, 0);
+    const out = new Uint8Array(totalLength);
+    let cursor = 0;
+    chunks.forEach((part) => {
+      out.set(part, cursor);
+      cursor += part.length;
+    });
+    return out;
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const base64 = dataUrl.split(",")[1] || "";
+    const binary = window.atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function renderNeedMatchPdfPages(payload) {
+    const W = 1240;
+    const H = 1754;
+    const M = 68;
+    const CW = W - M * 2;
+    const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+    const canvases = [];
+
+    const drawRoundRect = (ctx, x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
+
+    const wrapLines = (ctx, text, maxWidth) => {
+      const str = String(text || "").replace(/\r/g, "");
+      const lines = [];
+      str.split("\n").forEach((para) => {
+        let line = "";
+        for (const ch of para) {
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+      });
+      return lines.length ? lines : [""];
+    };
+
+    const createPage = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+      canvases.push(canvas);
+      return { canvas, ctx };
+    };
+
+    let { ctx } = createPage();
+    let y = 0;
+
+    // 顶部品牌页眉
+    const grad = ctx.createLinearGradient(0, 0, W, 190);
+    grad.addColorStop(0, "#165dff");
+    grad.addColorStop(1, "#0f3fb8");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 196);
+
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.font = `500 22px ${FONT}`;
+    ctx.fillText("科创智链AI · 福建省科技资源研判平台", M, 60);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `700 42px ${FONT}`;
+    ctx.fillText("企业需求匹配资源清单", M, 118);
+
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.font = `400 22px ${FONT}`;
+    ctx.fillText(`匹配模式：${payload.modeLabel}   |   匹配资源数：${payload.items.length} 项   |   导出时间：${stamp}`, M, 162);
+
+    y = 228;
+
+    // 输入企业主体信息卡片
+    const inputName = payload.input.name || "目标企业";
+    const inputMeta = `${payload.input.region || "福建省"} · ${payload.input.industry || "重点产业链"}${payload.input.phone ? ` · 电话：${payload.input.phone}` : ""}`;
+    ctx.font = `400 22px ${FONT}`;
+    const profileLines = wrapLines(ctx, `${payload.input.profileLabel || "企业画像"}：${payload.input.profile || "—"}`, CW - 56);
+    const introH = 114 + profileLines.length * 32;
+
+    drawRoundRect(ctx, M, y, CW, introH, 16);
+    ctx.fillStyle = "#f8fafc";
+    ctx.fill();
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#165dff";
+    ctx.fillRect(M, y + 20, 6, introH - 40);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = `700 28px ${FONT}`;
+    ctx.fillText(`输入主体：${inputName}`, M + 28, y + 48);
+
+    ctx.fillStyle = "#475569";
+    ctx.font = `500 21px ${FONT}`;
+    ctx.fillText(inputMeta, M + 28, y + 84);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = `400 22px ${FONT}`;
+    profileLines.forEach((line, i) => {
+      ctx.fillText(line, M + 28, y + 122 + i * 32);
+    });
+
+    y += introH + 34;
+
+    // 清单标题
+    ctx.fillStyle = "#0f172a";
+    ctx.font = `700 28px ${FONT}`;
+    ctx.fillText("标准化匹配资源清单与匹配依据", M, y);
+    ctx.fillStyle = "#64748b";
+    ctx.font = `400 20px ${FONT}`;
+    ctx.fillText("综合技术适配性（45%）、合作可行性（35%）、地域匹配度（20%）加权计算", M, y + 32);
+    y += 56;
+
+    payload.items.forEach((item, idx) => {
+      const m = item.metrics || { score: 92, tech: 94, coop: 91, region: 90 };
+      const summaryLabel = payload.mode === "requester" ? "承接关系 / 核心能力" : "核心能力 / 匹配依据";
+      const summaryText = payload.mode === "requester"
+        ? `${item.provider}可承接${inputName}提出的该项需求。${item.reason || ""}`
+        : (item.reason || "");
+
+      ctx.font = `400 21px ${FONT}`;
+      const reasonLines = wrapLines(ctx, summaryText, CW - 56);
+      const cardH = 266 + reasonLines.length * 30;
+
+      if (y + cardH > H - 110) {
+        ({ ctx } = createPage());
+        y = 76;
+        ctx.fillStyle = "#64748b";
+        ctx.font = `500 20px ${FONT}`;
+        ctx.fillText(`企业需求匹配资源清单（续） · ${inputName}`, M, y);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(M, y + 16);
+        ctx.lineTo(W - M, y + 16);
+        ctx.stroke();
+        y += 44;
+      }
+
+      drawRoundRect(ctx, M, y, CW, cardH, 16);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#dbe4f0";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 序号徽章
+      drawRoundRect(ctx, M + 24, y + 24, 42, 42, 10);
+      ctx.fillStyle = "#eff6ff";
+      ctx.fill();
+      ctx.fillStyle = "#165dff";
+      ctx.font = `700 22px ${FONT}`;
+      ctx.fillText(String(idx + 1).padStart(2, "0"), M + 32, y + 53);
+
+      // 标题与领域
+      ctx.fillStyle = "#0f172a";
+      ctx.font = `700 26px ${FONT}`;
+      const titleText = String(item.name || "");
+      const clippedTitle = titleText.length > 26 ? `${titleText.slice(0, 26)}…` : titleText;
+      ctx.fillText(clippedTitle, M + 80, y + 48);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = `500 20px ${FONT}`;
+      ctx.fillText(`细分领域：${item.field || "重点产业"}`, M + 80, y + 78);
+
+      // 右上角匹配度得分
+      drawRoundRect(ctx, W - M - 164, y + 20, 140, 62, 12);
+      ctx.fillStyle = "#eff6ff";
+      ctx.fill();
+      ctx.fillStyle = "#64748b";
+      ctx.font = `500 17px ${FONT}`;
+      ctx.fillText("综合匹配度", W - M - 140, y + 43);
+      ctx.fillStyle = "#165dff";
+      ctx.font = `700 28px ${FONT}`;
+      ctx.fillText(`${m.score} 分`, W - M - 134, y + 74);
+
+      // 三个维度进度条
+      const dims = [
+        { label: "技术适配性", val: m.tech },
+        { label: "合作可行性", val: m.coop },
+        { label: "地域匹配度", val: m.region }
+      ];
+      const colW = (CW - 56 - 40) / 3;
+      const barY = y + 108;
+      dims.forEach((d, di) => {
+        const bx = M + 28 + di * (colW + 20);
+        ctx.fillStyle = "#475569";
+        ctx.font = `500 19px ${FONT}`;
+        ctx.fillText(d.label, bx, barY);
+        ctx.fillStyle = "#165dff";
+        ctx.font = `700 19px ${FONT}`;
+        ctx.fillText(`${d.val}%`, bx + colW - 48, barY);
+
+        drawRoundRect(ctx, bx, barY + 10, colW, 12, 6);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fill();
+
+        drawRoundRect(ctx, bx, barY + 10, Math.max(12, (colW * d.val) / 100), 12, 6);
+        ctx.fillStyle = "#165dff";
+        ctx.fill();
+      });
+
+      // 供需主体信息
+      const partyY = y + 166;
+      ctx.fillStyle = "#334155";
+      ctx.font = `600 20px ${FONT}`;
+      ctx.fillText(`需求方：${item.requester || "—"}${item.requesterPhone ? `（${item.requesterPhone}）` : ""}`, M + 28, partyY);
+      ctx.fillText(`承接方：${item.provider || "—"}${item.providerPhone ? `（${item.providerPhone}）` : ""}`, M + 28, partyY + 32);
+
+      // 匹配依据 / 核心能力
+      ctx.fillStyle = "#64748b";
+      ctx.font = `600 19px ${FONT}`;
+      ctx.fillText(`${summaryLabel}：`, M + 28, partyY + 68);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = `400 21px ${FONT}`;
+      reasonLines.forEach((line, li) => {
+        ctx.fillText(line, M + 28, partyY + 98 + li * 30);
+      });
+
+      y += cardH + 24;
+    });
+
+    // 页脚页码
+    canvases.forEach((canvas, idx) => {
+      const fctx = canvas.getContext("2d");
+      fctx.strokeStyle = "#e2e8f0";
+      fctx.lineWidth = 1.5;
+      fctx.beginPath();
+      fctx.moveTo(M, H - 72);
+      fctx.lineTo(W - M, H - 72);
+      fctx.stroke();
+
+      fctx.fillStyle = "#94a3b8";
+      fctx.font = `400 19px ${FONT}`;
+      fctx.fillText("科创智链AI · 需求匹配标准化结构化导出文件", M, H - 40);
+      const pageLabel = `第 ${idx + 1} 页 / 共 ${canvases.length} 页`;
+      const labelW = fctx.measureText(pageLabel).width;
+      fctx.fillText(pageLabel, W - M - labelW, H - 40);
+    });
+
+    return canvases.map((canvas) => ({
+      width: canvas.width,
+      height: canvas.height,
+      bytes: dataUrlToUint8Array(canvas.toDataURL("image/jpeg", 0.92))
+    }));
+  }
+
+  function handleExportNeedMatchPdf() {
+    if (window.__kzExportingPdf) return;
+    const payload = window.KZUI?.getNeedMatchExportPayload?.();
+    if (!payload || !payload.items.length) {
+      toast("暂无可导出的匹配资源清单。");
+      return;
+    }
+
+    window.__kzExportingPdf = true;
+    const mountHost = document.querySelector(".phone-shell") || document.body;
+    const isScoped = mountHost !== document.body;
+    const overlay = document.createElement("div");
+    overlay.id = "pdf-export-overlay";
+    overlay.style.cssText = `position:${isScoped ? "absolute" : "fixed"};inset:0;z-index:999;background:rgba(15,23,42,0.52);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;`;
+    overlay.innerHTML = `
+      <div style="width:100%;max-width:270px;background:#fff;border-radius:16px;padding:22px 18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);text-align:center;">
+        <div style="width:42px;height:42px;margin:0 auto 12px;border-radius:50%;border:3px solid #dbeafe;border-top-color:#165dff;animation:kz-spin 0.85s linear infinite;"></div>
+        <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:6px;">正在导出 PDF 文件</div>
+        <div id="pdf-export-step" style="font-size:12px;color:#64748b;line-height:1.5;">1/3 正在整合匹配资源清单与多维匹配依据...</div>
+      </div>
+    `;
+    if (!document.getElementById("kz-spin-style")) {
+      const styleEl = document.createElement("style");
+      styleEl.id = "kz-spin-style";
+      styleEl.textContent = "@keyframes kz-spin { to { transform: rotate(360deg); } }";
+      document.head.appendChild(styleEl);
+    }
+    mountHost.appendChild(overlay);
+
+    const stepEl = overlay.querySelector("#pdf-export-step");
+    window.setTimeout(() => {
+      if (stepEl) stepEl.textContent = "2/3 正在进行结构化排版并渲染 PDF 页面...";
+    }, 650);
+
+    window.setTimeout(() => {
+      if (stepEl) stepEl.textContent = "3/3 正在生成可查看 PDF 文档并触发下载...";
+      try {
+        const jpegPages = renderNeedMatchPdfPages(payload);
+        const pdfBytes = buildPdfFromJpegPages(jpegPages);
+        const blob = new Blob([pdfBytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const safeName = String(payload.input.name || "企业需求").replace(/[\\/:*?"<>|\s]+/g, "").slice(0, 18);
+        const now = new Date();
+        const dateTag = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `需求匹配资源清单_${safeName}_${dateTag}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+        window.setTimeout(() => {
+          overlay.remove();
+          window.__kzExportingPdf = false;
+          toast(`PDF 导出成功（共 ${jpegPages.length} 页），已开始下载。`);
+        }, 550);
+      } catch (err) {
+        console.error("PDF export failed:", err);
+        overlay.remove();
+        window.__kzExportingPdf = false;
+        toast("PDF 导出失败，请重试。");
+      }
+    }, 1500);
   }
 
   function runNodeReportProgress() {
