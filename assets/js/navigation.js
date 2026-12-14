@@ -1,12 +1,12 @@
 (function () {
   const NAV_INTENT_KEY = "kz-nav-transition-intent";
-  const PRIMARY_PATHS = new Set([
+  const PRIMARY_SUFFIXES = [
     "/index.html",
     "/pages/new-home.html",
     "/pages/market.html",
     "/pages/agent.html",
     "/pages/mine.html"
-  ]);
+  ];
   let nativeTransitionEventSeen = false;
 
   function normalizedPath(url) {
@@ -16,7 +16,10 @@
 
   function isPrimaryUrl(url) {
     const path = normalizedPath(url);
-    return path === "/" || PRIMARY_PATHS.has(path);
+    if (path === "/" || (!path.includes("/pages/") && !path.endsWith(".html"))) {
+      return true;
+    }
+    return PRIMARY_SUFFIXES.some((suffix) => path.endsWith(suffix));
   }
 
   function rememberIntent(direction) {
