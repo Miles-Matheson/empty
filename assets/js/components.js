@@ -6003,7 +6003,7 @@
     const savedDesc = state.expertSearchDesc || "";
 
     return `
-      ${heroBrand("人才匹配", "科创人才库与 AI 多维精准匹配", `<a class="hero-action" href="${href("expertHistory")}" aria-label="匹配历史">${icon("clock", 22)}</a>`)}
+      ${pageHead("人才匹配", "科创人才库与 AI 多维精准匹配", "agent", `<a class="icon-btn" href="${href("expertHistory")}" aria-label="匹配历史">${icon("clock", 20)}</a>`)}
       
       <div class="app-workbench">
         <div class="segment" style="margin-bottom: 12px;">
