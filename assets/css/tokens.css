@@ -70,6 +70,13 @@
   --brand-primary:  #1677FF;
   --brand-gradient: #1677FF;
   --brand-subtle:   #E6F4FF;
+
+  /* 一级页头部渐变色阶（首页 / 找服务 / AI助手 / 企业中心共用）
+     取自参考图逐点取样，自上而下共 6 色、顺序固定、不增不减：
+     深蓝 #1a54df → #2579F5 → 天蓝 #5FAAF4 → 浅青蓝 #9BD7F4 → #C8EFF7 → 近白 #F0FBFC
+     百分比相对整屏高度，六色等距排布；渐变从屏幕顶部延伸到屏幕中点，
+     中点处融入页面底色；由 .phone-shell 统一绘制 */
+  --head-ramp: #1a54df 0%, #2579F5 9.2%, #5FAAF4 18.4%, #9BD7F4 27.6%, #C8EFF7 36.8%, #F0FBFC 46%;
   
   /* Semantic */
   --color-ai:       #1677FF;
@@ -118,7 +125,7 @@ body {
   margin: 0;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  background: #E5E7EB;
+  background: #E7ECF3;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

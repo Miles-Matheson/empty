@@ -88,8 +88,6 @@
 .section > .empty-state,
 .section > .dashboard-summary,
 .section > .agent-warning,
-.section > .identity-card,
-.section > .tool-grid,
 .section > .bento-metrics,
 .section > .portal-grid {
   margin-left: var(--space-4);
@@ -2842,10 +2840,6 @@
   color: #1677FF;
 }
 
-.tool-grid .pro-icon {
-  stroke-width: 1.7;
-}
-
 /* ─── Notification icons: semantic product duotone set ─────────────── */
 
 .notification-row {
@@ -2908,4 +2902,16 @@
     width: 34px;
     height: 34px;
   }
+}
+
+/* 设计参考图图标（透明底位图）：在容器内等比显示，不响应指针事件 */
+.ref-icon {
+  display: block;
+  width: inherit;
+  height: inherit;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }

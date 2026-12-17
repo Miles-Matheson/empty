@@ -1,0 +1,1340 @@
+{
+  "generatedAt": "2026-12-15T07:50:08.877Z",
+  "summary": {
+    "zjuDownloaded": 49,
+    "realDownloaded": 33,
+    "fzuExtraDownloaded": 1,
+    "sharedRejected": 6,
+    "totalApprovedNew": 78,
+    "secondPassAdded": 1
+  },
+  "items": {
+    "teacher-zju-c8517d4d43982f8f": {
+      "teacherId": "teacher-zju-c8517d4d43982f8f",
+      "name": "陈红胜",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0715014532-380823920.jpg",
+      "localPath": "media/zju/b779c1d55d3f10afa45672aa8ffcb6a7cb6b1f134fad88f8e4772c3c88bee4be.jpeg",
+      "bytes": 7218,
+      "sha256": "b779c1d55d3f10afa45672aa8ffcb6a7cb6b1f134fad88f8e4772c3c88bee4be",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/chenhongsheng",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-d6311a72a27ae260": {
+      "teacherId": "teacher-zju-d6311a72a27ae260",
+      "name": "戴道锌",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2020-01/0111074555-1852203785.jpg",
+      "localPath": "media/zju/4a4b3f8c32ace66b77c25a599f8cba0bd1c3f2a449e7fbec37386c333e8df4d5.jpeg",
+      "bytes": 6301,
+      "sha256": "4a4b3f8c32ace66b77c25a599f8cba0bd1c3f2a449e7fbec37386c333e8df4d5",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/dxdai",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-a1306d73691fbbf4": {
+      "teacherId": "teacher-zju-a1306d73691fbbf4",
+      "name": "陈喜群",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0715100900-1988550553.jpg",
+      "localPath": "media/zju/dbbd645a67fbb44dd3e8faaa9ac3384bac0d6112294fa69bcd07952548b4f46c.jpeg",
+      "bytes": 6097,
+      "sha256": "dbbd645a67fbb44dd3e8faaa9ac3384bac0d6112294fa69bcd07952548b4f46c",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/xiqun",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-3696f1bc2482223e": {
+      "teacherId": "teacher-zju-3696f1bc2482223e",
+      "name": "陈晓",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-03/0303110443-170478930.jpg",
+      "localPath": "media/zju/646a30b252f5e2c9b67121fd38eee3b308d9fbe83dd18f92c017aafc97d7cfbc.jpeg",
+      "bytes": 5864,
+      "sha256": "646a30b252f5e2c9b67121fd38eee3b308d9fbe83dd18f92c017aafc97d7cfbc",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/chenxiao",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-2be95cc912a0fea3": {
+      "teacherId": "teacher-zju-2be95cc912a0fea3",
+      "name": "陈华钧",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2023-07/0701043536-1967678368.jpg",
+      "localPath": "media/zju/be6b2f9177c7e6f93d4108f5d6f7cd9ac2bcc24731096d03ceb60460959e80c8.jpeg",
+      "bytes": 6266,
+      "sha256": "be6b2f9177c7e6f93d4108f5d6f7cd9ac2bcc24731096d03ceb60460959e80c8",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/huajun",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-3a352e07100bdda7": {
+      "teacherId": "teacher-zju-3a352e07100bdda7",
+      "name": "陈积明",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-07/0723044500-90845115.png",
+      "localPath": "media/zju/745c14aeaba141aad36e3650729e77d561946f6baa0302b33963e660d6648c25.png",
+      "bytes": 43560,
+      "sha256": "745c14aeaba141aad36e3650729e77d561946f6baa0302b33963e660d6648c25",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 139,
+        "height": 185
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/jmchen",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-2bd28e08f87f2bc5": {
+      "teacherId": "teacher-zju-2bd28e08f87f2bc5",
+      "name": "丁寒锋",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-08/0816104731-918617910.jpg",
+      "localPath": "media/zju/bbe178178df04a792e654d5ccc17702f7863268be37db2f12072ef2060c84963.jpeg",
+      "bytes": 6431,
+      "sha256": "bbe178178df04a792e654d5ccc17702f7863268be37db2f12072ef2060c84963",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/ding",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-d5799536ffb1ed10": {
+      "teacherId": "teacher-zju-d5799536ffb1ed10",
+      "name": "刁常宇",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2020-12/1211060855-1535611884.jpg",
+      "localPath": "media/zju/3fcbe54a7874433d068da365f7c49ae37aadb42c0c574ee6357b8af4fef0b086.jpeg",
+      "bytes": 6484,
+      "sha256": "3fcbe54a7874433d068da365f7c49ae37aadb42c0c574ee6357b8af4fef0b086",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/dcy",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-3b780f806f16d7c9": {
+      "teacherId": "teacher-zju-3b780f806f16d7c9",
+      "name": "方红生",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2019-07/0722095951-1148274736.jpg",
+      "localPath": "media/zju/d80fb22ca02ada777f4a06c09a59762f35e4be7e8f20b3f0694fcb2e69fe8099.jpeg",
+      "bytes": 11179,
+      "sha256": "d80fb22ca02ada777f4a06c09a59762f35e4be7e8f20b3f0694fcb2e69fe8099",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/fhs",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-799a211a974a6b5f": {
+      "teacherId": "teacher-zju-799a211a974a6b5f",
+      "name": "关怡新",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0712060820-1555530647.jpg",
+      "localPath": "media/zju/c7650207e4750d6d3e0c6d3e47ea7cd2e358a057cbaa4007ae587287f1214e7f.jpeg",
+      "bytes": 9165,
+      "sha256": "c7650207e4750d6d3e0c6d3e47ea7cd2e358a057cbaa4007ae587287f1214e7f",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/0095023",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-f0a1e7b5b17b1dcd": {
+      "teacherId": "teacher-zju-f0a1e7b5b17b1dcd",
+      "name": "高超",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0713014710-1811684210.png",
+      "localPath": "media/zju/db00008d6a4118d671fc1d8ac3c12d1cd929f957ac6ea96e51aaa504bde1dd93.png",
+      "bytes": 32189,
+      "sha256": "db00008d6a4118d671fc1d8ac3c12d1cd929f957ac6ea96e51aaa504bde1dd93",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 139,
+        "height": 185
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/chaogao",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-7cda432f6807cc98": {
+      "teacherId": "teacher-zju-7cda432f6807cc98",
+      "name": "高海春",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2022-07/0728111247-749674605.jpg",
+      "localPath": "media/zju/425586271014626d29171adfc8660151feccb256f3b6a0aad33121f81ebcdb14.jpeg",
+      "bytes": 6253,
+      "sha256": "425586271014626d29171adfc8660151feccb256f3b6a0aad33121f81ebcdb14",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/haichun",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-ba75ff60a5cd8c82": {
+      "teacherId": "teacher-zju-ba75ff60a5cd8c82",
+      "name": "李春光",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-12/1212052016-207908055.jpg",
+      "localPath": "media/zju/5ef65599da79d66ecbb97114793ca39bb9c82154d4ecf8ada31f2b4f757fa10a.jpeg",
+      "bytes": 6609,
+      "sha256": "5ef65599da79d66ecbb97114793ca39bb9c82154d4ecf8ada31f2b4f757fa10a",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/cgli",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-a4993ca8626d2712": {
+      "teacherId": "teacher-zju-a4993ca8626d2712",
+      "name": "何勇",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2021-11/1117042730-1313879528.jpg",
+      "localPath": "media/zju/eea172517ea13b2f2b0bc8e2d8cf9ed5992cca54119376f7309e7c27f9bfb3d1.jpeg",
+      "bytes": 7261,
+      "sha256": "eea172517ea13b2f2b0bc8e2d8cf9ed5992cca54119376f7309e7c27f9bfb3d1",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/yhe",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-bfb0170e80b249a2": {
+      "teacherId": "teacher-zju-bfb0170e80b249a2",
+      "name": "匡翠方",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2019-12/1231083203-583492800.jpg",
+      "localPath": "media/zju/1208b4215111fc868349df918a994e2508c93bbc92e77275481410767a775b9e.jpeg",
+      "bytes": 6993,
+      "sha256": "1208b4215111fc868349df918a994e2508c93bbc92e77275481410767a775b9e",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/cfkuang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-3b87f19192c31d0c": {
+      "teacherId": "teacher-zju-3b87f19192c31d0c",
+      "name": "黄飞鹤",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-05/0520071426-955051742.jpg",
+      "localPath": "media/zju/3241fe3132280184b1bbfe87abfaca12487b2520830be5186105653159d88bbb.jpeg",
+      "bytes": 7260,
+      "sha256": "3241fe3132280184b1bbfe87abfaca12487b2520830be5186105653159d88bbb",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/feihehuang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-054f175291e8ad02": {
+      "teacherId": "teacher-zju-054f175291e8ad02",
+      "name": "柯越海",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0713013120-1728906516.jpg",
+      "localPath": "media/zju/cafd4360d3ef241e05414d7de95a14040f253ba6e53752e8347a8894bba40242.jpeg",
+      "bytes": 8205,
+      "sha256": "cafd4360d3ef241e05414d7de95a14040f253ba6e53752e8347a8894bba40242",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/yke",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-9fd72f5ae579c79b": {
+      "teacherId": "teacher-zju-9fd72f5ae579c79b",
+      "name": "胡海岚",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-12/1201031354-1369121519.png",
+      "localPath": "media/zju/a1c1f7553a68225dc0be45563b813eaf8d8e412cfc38fd6e10344e99ed69778f.png",
+      "bytes": 32081,
+      "sha256": "a1c1f7553a68225dc0be45563b813eaf8d8e412cfc38fd6e10344e99ed69778f",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 139,
+        "height": 185
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/hailanhu",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-2fb857c219ee2d4b": {
+      "teacherId": "teacher-zju-2fb857c219ee2d4b",
+      "name": "刘旭",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-08/0813041509-1391634135.jpg",
+      "localPath": "media/zju/ead34a8688e9c9144363bd0a1e16a45d16b802d3e703031a39e142c63d92483d.jpeg",
+      "bytes": 6938,
+      "sha256": "ead34a8688e9c9144363bd0a1e16a45d16b802d3e703031a39e142c63d92483d",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/0090123",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-564d355cf8f52a36": {
+      "teacherId": "teacher-zju-564d355cf8f52a36",
+      "name": "鲁林荣",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2022-08/0830103647-1196954789.jpg",
+      "localPath": "media/zju/b52faa3ebfff5f8f6bf4641529ec5d166bcd757eff0ce991dbb4c0f9259bba4d.jpeg",
+      "bytes": 8608,
+      "sha256": "b52faa3ebfff5f8f6bf4641529ec5d166bcd757eff0ce991dbb4c0f9259bba4d",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/llr",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-b04e602410f9293b": {
+      "teacherId": "teacher-zju-b04e602410f9293b",
+      "name": "李兰娟",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-06/0602021704-628994205.jpg",
+      "localPath": "media/zju/ada76d2772eee224dfe86e2ce728157751e8b88bb98ac9405c103c913d549b6f.jpeg",
+      "bytes": 6530,
+      "sha256": "ada76d2772eee224dfe86e2ce728157751e8b88bb98ac9405c103c913d549b6f",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/0007106",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-ca28a7017bb9aefd": {
+      "teacherId": "teacher-zju-ca28a7017bb9aefd",
+      "name": "刘鹏",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2019-10/1020093728-1612809455.jpg",
+      "localPath": "media/zju/1e968b0ba17fa65c5515a14a75d107a6d0deac0ad2782b6e7c145ccc5b2e5a76.jpeg",
+      "bytes": 7287,
+      "sha256": "1e968b0ba17fa65c5515a14a75d107a6d0deac0ad2782b6e7c145ccc5b2e5a76",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/liupeng",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-7fa5c3972b312aff": {
+      "teacherId": "teacher-zju-7fa5c3972b312aff",
+      "name": "李玺",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-08/0819084914-352095023.jpg",
+      "localPath": "media/zju/f7f927f2980ceeb7b32a8304cb1b53c00c10300269c8eae3ada41508918179f3.jpeg",
+      "bytes": 7727,
+      "sha256": "f7f927f2980ceeb7b32a8304cb1b53c00c10300269c8eae3ada41508918179f3",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/xilics",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-71ae850db0088477": {
+      "teacherId": "teacher-zju-71ae850db0088477",
+      "name": "刘东",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-12/1218091441-492613743.png",
+      "localPath": "media/zju/9d1951087a9658b18987c2a88ddb50126004a134712b1ac644f0065b59b21c6e.png",
+      "bytes": 39714,
+      "sha256": "9d1951087a9658b18987c2a88ddb50126004a134712b1ac644f0065b59b21c6e",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 139,
+        "height": 185
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/liudong",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-b5c11b6eace9cd32": {
+      "teacherId": "teacher-zju-b5c11b6eace9cd32",
+      "name": "史炳锋",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-02/0204103732-265627985.jpg",
+      "localPath": "media/zju/d93c55b24ffcde8a2180d86d88095007e9b12a3ebda10b309f4b71319c272ea1.jpeg",
+      "bytes": 6998,
+      "sha256": "d93c55b24ffcde8a2180d86d88095007e9b12a3ebda10b309f4b71319c272ea1",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/bfshi",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-5a08aec3d97fc2a1": {
+      "teacherId": "teacher-zju-5a08aec3d97fc2a1",
+      "name": "苏彬",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2021-04/0425024732-1886834992.jpg",
+      "localPath": "media/zju/b3aad63951a33eb3bee0c1a7d3639350ce214ecfb143f6e836663a0c8e1cc175.jpeg",
+      "bytes": 7366,
+      "sha256": "b3aad63951a33eb3bee0c1a7d3639350ce214ecfb143f6e836663a0c8e1cc175",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/binsu",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-1bdb5b35b8666509": {
+      "teacherId": "teacher-zju-1bdb5b35b8666509",
+      "name": "陆展",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2021-07/0711095845-333770749.jpg",
+      "localPath": "media/zju/becf90cd948060d4989d92eba8eb657f44bfb2aaf826b70ed89227efac6c5c74.jpeg",
+      "bytes": 6377,
+      "sha256": "becf90cd948060d4989d92eba8eb657f44bfb2aaf826b70ed89227efac6c5c74",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/lu",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-96634a7abad57709": {
+      "teacherId": "teacher-zju-96634a7abad57709",
+      "name": "沈建新",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2021-12/1212113958-1302852934.jpg",
+      "localPath": "media/zju/685c8327729d9aed7b33a8a84cca0c615c50c73850a75d3c6647bf865134bd30.jpeg",
+      "bytes": 8875,
+      "sha256": "685c8327729d9aed7b33a8a84cca0c615c50c73850a75d3c6647bf865134bd30",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/jxs",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-b2214635a9e6f92d": {
+      "teacherId": "teacher-zju-b2214635a9e6f92d",
+      "name": "陆盈盈",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/14/1012060005-1762839875.jpg",
+      "localPath": "media/zju/4e50a92faeb9ac933536229c28a1c3e23f59c96d1102d241f5318bbc6447658e.jpeg",
+      "bytes": 49023,
+      "sha256": "4e50a92faeb9ac933536229c28a1c3e23f59c96d1102d241f5318bbc6447658e",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 1280,
+        "width": 852
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/yingyinglu",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-837483fd63556473": {
+      "teacherId": "teacher-zju-837483fd63556473",
+      "name": "欧阳宏伟",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2026-04/0421033203-787204557.png",
+      "localPath": "media/zju/b702887125b4ee2320863e61768b8f506bed55595a6d19d6f37468591893c068.png",
+      "bytes": 47414,
+      "sha256": "b702887125b4ee2320863e61768b8f506bed55595a6d19d6f37468591893c068",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 139,
+        "height": 185
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/ouyanghongwei",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-10cc42044d5dfd49": {
+      "teacherId": "teacher-zju-10cc42044d5dfd49",
+      "name": "王迪",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2021-01/0119074521-1445624065.jpg",
+      "localPath": "media/zju/54c570a135e172c4d0988d251d1ce7c4fe56e2fe0d64987132607763825be48d.jpeg",
+      "bytes": 6133,
+      "sha256": "54c570a135e172c4d0988d251d1ce7c4fe56e2fe0d64987132607763825be48d",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/wangdi",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-a1c0b4766f5a2ed8": {
+      "teacherId": "teacher-zju-a1c0b4766f5a2ed8",
+      "name": "王建安",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-07/0731011519-2057902920.jpg",
+      "localPath": "media/zju/bbb20dd37daa326d2c029934458e50d3ce2283f3b75d57d482d8d1b50fb569f3.jpeg",
+      "bytes": 6849,
+      "sha256": "bbb20dd37daa326d2c029934458e50d3ce2283f3b75d57d482d8d1b50fb569f3",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/wangjianan",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-00d64af900017679": {
+      "teacherId": "teacher-zju-00d64af900017679",
+      "name": "吴健",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0720021713-843386506.jpg",
+      "localPath": "media/zju/1df0566387d1909939adb2e790007e62f6ad57e1cabaa7c91f4c827a0008a878.jpeg",
+      "bytes": 6736,
+      "sha256": "1df0566387d1909939adb2e790007e62f6ad57e1cabaa7c91f4c827a0008a878",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/0004274",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-39f0c50ea5caaaf3": {
+      "teacherId": "teacher-zju-39f0c50ea5caaaf3",
+      "name": "吴飞",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-09/0905015919-851556397.jpg",
+      "localPath": "media/zju/f0935250623d04047feff33b806916c289327a842d3c7895b2e80229f6605e93.jpeg",
+      "bytes": 7241,
+      "sha256": "f0935250623d04047feff33b806916c289327a842d3c7895b2e80229f6605e93",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/wufei",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-93f2f4367ea8a1c2": {
+      "teacherId": "teacher-zju-93f2f4367ea8a1c2",
+      "name": "王勇",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2023-06/0606040009-2039595252.jpg",
+      "localPath": "media/zju/36f6f7556ae4a5d105fac7aed97127d7e061130d9b705e52c0baaa755449d384.jpeg",
+      "bytes": 6660,
+      "sha256": "36f6f7556ae4a5d105fac7aed97127d7e061130d9b705e52c0baaa755449d384",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/chemwy",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-8b78cb4ea239d74c": {
+      "teacherId": "teacher-zju-8b78cb4ea239d74c",
+      "name": "王勇",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-11/1107045417-1247610750.png",
+      "localPath": "media/zju/41c9a6126643b833a1789d35edf624798c17f6044eec27294be2a2550e76db5b.png",
+      "bytes": 39978,
+      "sha256": "41c9a6126643b833a1789d35edf624798c17f6044eec27294be2a2550e76db5b",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 139,
+        "height": 185
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/yongwang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-682f9763b8daed82": {
+      "teacherId": "teacher-zju-682f9763b8daed82",
+      "name": "张宏纲",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2021-01/0124043848-1007971677.jpg",
+      "localPath": "media/zju/5877899d23853bde583fa429c4dc621465bcbc57adf5620d3b47c1b8775ba158.jpeg",
+      "bytes": 9833,
+      "sha256": "5877899d23853bde583fa429c4dc621465bcbc57adf5620d3b47c1b8775ba158",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/honggangzhang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-d7a4192006132208": {
+      "teacherId": "teacher-zju-d7a4192006132208",
+      "name": "张朝阳",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2020-09/0908110413-179307707.jpg",
+      "localPath": "media/zju/b6ae10a71e122df54aa6904115c99c3cfacaa35a1e4e92bc3dc98878b88964fc.jpeg",
+      "bytes": 6972,
+      "sha256": "b6ae10a71e122df54aa6904115c99c3cfacaa35a1e4e92bc3dc98878b88964fc",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/zhaoyangzhang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-3d4967965057662f": {
+      "teacherId": "teacher-zju-3d4967965057662f",
+      "name": "张光新",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-08/0813123626-1954301829.jpg",
+      "localPath": "media/zju/f645c225f60d05ad2438b72f1d497fdb78fbb9434f9a32d0936f130abb3d6b2b.jpeg",
+      "bytes": 9364,
+      "sha256": "f645c225f60d05ad2438b72f1d497fdb78fbb9434f9a32d0936f130abb3d6b2b",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/gxzhang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-e3be98d1c771c191": {
+      "teacherId": "teacher-zju-e3be98d1c771c191",
+      "name": "虞露",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-09/0908114720-1826500434.jpg",
+      "localPath": "media/zju/8864a732911ef4dfed0708dce5d9b1242d5f8267bc1cc9159898626598576e89.jpeg",
+      "bytes": 10940,
+      "sha256": "8864a732911ef4dfed0708dce5d9b1242d5f8267bc1cc9159898626598576e89",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/yul",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-f1df945a4293d407": {
+      "teacherId": "teacher-zju-f1df945a4293d407",
+      "name": "杨强",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2026-06/0611051929-1296062913.jpg",
+      "localPath": "media/zju/acd07c251e5b10e03c4ba758397936cbd14ec1d033620721feb82bd893cc7710.jpeg",
+      "bytes": 9047,
+      "sha256": "acd07c251e5b10e03c4ba758397936cbd14ec1d033620721feb82bd893cc7710",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/qyang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-13bdc80166c45b62": {
+      "teacherId": "teacher-zju-13bdc80166c45b62",
+      "name": "周昆",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2022-03/0320075051-228698179.jpg",
+      "localPath": "media/zju/bf2063003d3fbf85e452c3c32995a4aa846a4809e8a6bf365f294e55318d0a6d.jpeg",
+      "bytes": 6749,
+      "sha256": "bf2063003d3fbf85e452c3c32995a4aa846a4809e8a6bf365f294e55318d0a6d",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/kunzhou",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-ba39b0e8f1c24576": {
+      "teacherId": "teacher-zju-ba39b0e8f1c24576",
+      "name": "郑强",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2024-01/0129085733-1484602657.jpg",
+      "localPath": "media/zju/acf5e285e89f97806f1bc32e3a00ad67b6ecd41b8d93f3f2b93e5328bc07c27c.jpeg",
+      "bytes": 6661,
+      "sha256": "acf5e285e89f97806f1bc32e3a00ad67b6ecd41b8d93f3f2b93e5328bc07c27c",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/zhengqiang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-39bd7e96bc394d00": {
+      "teacherId": "teacher-zju-39bd7e96bc394d00",
+      "name": "张绍志",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2022-10/1004091633-1107135037.jpg",
+      "localPath": "media/zju/74f922c3148773b4f33688cc2392e3466e9bbdd7f6473f6859a475405dfc7d39.jpeg",
+      "bytes": 7277,
+      "sha256": "74f922c3148773b4f33688cc2392e3466e9bbdd7f6473f6859a475405dfc7d39",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/enezsz",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-335f82f03cba30bd": {
+      "teacherId": "teacher-zju-335f82f03cba30bd",
+      "name": "赵洲",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0706093953-1972605912.jpg",
+      "localPath": "media/zju/2833d2d81bd4109fe0f581b7a87a9baa97440075403bae8121b905feb68ce393.jpeg",
+      "bytes": 7025,
+      "sha256": "2833d2d81bd4109fe0f581b7a87a9baa97440075403bae8121b905feb68ce393",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/zhaozhou",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-32a69f5148ecfd51": {
+      "teacherId": "teacher-zju-32a69f5148ecfd51",
+      "name": "郑绍建",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-12/1204030021-1642723959.jpg",
+      "localPath": "media/zju/e36c146b1c1ae52d9b57e99261485386f08c35bd8fd7ddf316d3c16c21fe94d8.jpeg",
+      "bytes": 8844,
+      "sha256": "e36c146b1c1ae52d9b57e99261485386f08c35bd8fd7ddf316d3c16c21fe94d8",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/sjzheng",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-d9ad2a7598b15558": {
+      "teacherId": "teacher-zju-d9ad2a7598b15558",
+      "name": "赵春晖",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2025-07/0705075515-522714643.png",
+      "localPath": "media/zju/d87245ea048045b9d888accd76e412a95e5a68e48c8ef37d780789c9f558d27e.png",
+      "bytes": 51047,
+      "sha256": "d87245ea048045b9d888accd76e412a95e5a68e48c8ef37d780789c9f558d27e",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 139,
+        "height": 185
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/chhzhao",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-d6be75f4e47bf32d": {
+      "teacherId": "teacher-zju-d6be75f4e47bf32d",
+      "name": "庄越挺",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2018-07/0712100601-1836012811.jpg",
+      "localPath": "media/zju/67e06bbe9411e28ed73991d184f3173306584d3e4a9e42c2ee353aaa82ec62a8.jpeg",
+      "bytes": 7470,
+      "sha256": "67e06bbe9411e28ed73991d184f3173306584d3e4a9e42c2ee353aaa82ec62a8",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/yzhuang",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-zju-2b88c1ec089f3aed": {
+      "teacherId": "teacher-zju-2b88c1ec089f3aed",
+      "name": "SAILING HE",
+      "university": "浙江大学",
+      "url": "https://person.zju.edu.cn/person//attachments/2020-05/0503095659-968749680.jpg",
+      "localPath": "media/zju/9b5d329a450490a9d83c5ea0858a2de87bd9c4b7623b1ebe52995d894dc0bd16.jpeg",
+      "bytes": 6891,
+      "sha256": "9b5d329a450490a9d83c5ea0858a2de87bd9c4b7623b1ebe52995d894dc0bd16",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 185,
+        "width": 139
+      },
+      "sourcePageUrl": "https://person.zju.edu.cn/sailinghe",
+      "method": "zju-official-snapshot"
+    },
+    "teacher-real-xmu-sunshigang": {
+      "teacherId": "teacher-real-xmu-sunshigang",
+      "name": "孙世刚",
+      "university": "厦门大学",
+      "url": "https://chem.xmu.edu.cn/virtual_attach_file.vsb?afc=TolQtVLz7DL8M2Mj7nfM8l4Lz62nlCw8M8V2L46knmLaMR90gihFp2hmCIa0nkh2U1hfoSyaUzL8L4W7M8LaoRnkLzCbM7lDnRlZoR9aUzQFMlLbLRUsL4AFM4NPLSb/v2veo4OeCDATpShXptQ0g478LmG0Lz-DoSbw62X8c&oid=1582043906&tid=1420&nid=1269&e=.jpg",
+      "localPath": "media/xmu/d970757e51d2d1f47b7a1ff1772bbfd9b578159150e1126265775d47d7556b15.jpeg",
+      "bytes": 30993,
+      "sha256": "d970757e51d2d1f47b7a1ff1772bbfd9b578159150e1126265775d47d7556b15",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 224,
+        "width": 160
+      },
+      "sourcePageUrl": "https://chem.xmu.edu.cn/info/1420/1269.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-yangyong": {
+      "teacherId": "teacher-real-xmu-yangyong",
+      "name": "杨勇",
+      "university": "厦门大学",
+      "url": "https://chem.xmu.edu.cn/virtual_attach_file.vsb?afc=TUNVtRLRCaL7MVUj87aM4vZnmG8nm7w4o7Wfn7l8MR9Zoz90gihFp2hmCIa0LSh2okyDLYh7UlVkL8rfn7-sLzUPLRUbnzW7UlUaMRNZLRnFLNnVnzNbMNVFM4f2L1b/v2veo4OeCDATpShXptQ0g478LmG0Lz-DLkbw62X8c&oid=1582043906&tid=1420&nid=1260&e=.jpg",
+      "localPath": "media/xmu/e25112516c7e9c22593733d20997b5f24b5fcf5ae774ceb983561db165cb13c2.jpeg",
+      "bytes": 28914,
+      "sha256": "e25112516c7e9c22593733d20997b5f24b5fcf5ae774ceb983561db165cb13c2",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 224,
+        "width": 160
+      },
+      "sourcePageUrl": "https://chem.xmu.edu.cn/info/1420/1260.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fzu-wangyaxiong": {
+      "teacherId": "teacher-real-fzu-wangyaxiong",
+      "name": "王亚雄",
+      "university": "福州大学",
+      "url": "https://jxxy.fzu.edu.cn/__local/3/BB/F7/3ABB3CFAE1F7B6174A75FB6BE65_D570FB97_1A4C8.jpg",
+      "localPath": "media/fzu/3e86e48395943b1471dedf9bdaa36b76f9393ae9cff30eb2a1d49e1e05cd241e.jpeg",
+      "bytes": 107720,
+      "sha256": "3e86e48395943b1471dedf9bdaa36b76f9393ae9cff30eb2a1d49e1e05cd241e",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 1134,
+        "width": 780
+      },
+      "sourcePageUrl": "https://jxxy.fzu.edu.cn/info/1218/5456.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-xierongjun": {
+      "teacherId": "teacher-real-xmu-xierongjun",
+      "name": "解荣军",
+      "university": "厦门大学",
+      "url": "https://cm.xmu.edu.cn/virtual_attach_file.vsb?afc=5MRnC7Lln2nmfVnQmNYolMVLRLiUzNqanN-4L8M2LRVRnzU0gihFp2hmCIa0oSyZM1yPMSh7U4vsU4r2LRU8MmfRn7MVnznkUm-4M47sM8nFUmWVoRGZM7VFLz9DMkb/v2veo4OeCD80qIbtpYyxLYyxLYbw62p8c&oid=1980379991&e=.jpg",
+      "localPath": "media/xmu/e5288a663fdff714c14b497f098d0d39e3ebd969c4f0971a46bd3110f06784f5.jpeg",
+      "bytes": 6244,
+      "sha256": "e5288a663fdff714c14b497f098d0d39e3ebd969c4f0971a46bd3110f06784f5",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 200,
+        "width": 163
+      },
+      "sourcePageUrl": "https://cm.xmu.edu.cn/szdw/gccrc.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-dailizong": {
+      "teacherId": "teacher-real-xmu-dailizong",
+      "name": "戴李宗",
+      "university": "厦门大学",
+      "url": "https://bkimg.cdn.bcebos.com/pic/b58f8c5494eef01fb2d8d3b9effe9925bd317dfa?x-bce-process=image/resize,m_lfit,w_536,limit_1/quality,Q_70",
+      "localPath": "media/xmu/097a4f317f203aaf8f10fa483af36200b04ea0882c533e06293d139c6f388450.jpeg",
+      "bytes": 11749,
+      "sha256": "097a4f317f203aaf8f10fa483af36200b04ea0882c533e06293d139c6f388450",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 490,
+        "width": 400
+      },
+      "sourcePageUrl": "https://baike.baidu.com/item/%E6%88%B4%E6%9D%8E%E5%AE%97",
+      "method": "baike-verified"
+    },
+    "teacher-real-fjirsm-caorong": {
+      "teacherId": "teacher-real-fjirsm-caorong",
+      "name": "曹荣",
+      "university": "中国科学院福建物质结构研究所",
+      "url": "https://people.ucas.ac.cn/self/img/35a3cb9a-833e-4f83-afe7-b9975040faa8.jpg",
+      "localPath": "media/fjirsm/dd217c2dbf9045d42fd19d5eb18ba60752c5906440cfdf3ba5f0d7b6a951538c.jpeg",
+      "bytes": 783189,
+      "sha256": "dd217c2dbf9045d42fd19d5eb18ba60752c5906440cfdf3ba5f0d7b6a951538c",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 1600,
+        "width": 1200
+      },
+      "sourcePageUrl": "https://people.ucas.ac.cn/~rcao",
+      "method": "official-profile"
+    },
+    "teacher-real-fzu-chenbaochun": {
+      "teacherId": "teacher-real-fzu-chenbaochun",
+      "name": "陈宝春",
+      "university": "福州大学",
+      "url": "https://civil.fzu.edu.cn/__local/2/40/7F/67D563215BC71C025F26709968E_B84E4302_9075.jpg",
+      "localPath": "media/fzu/e1f4e9bd7cd8526eb2e685ff5c18b9c55da830d2ba13330e69625d74cf0535d2.jpeg",
+      "bytes": 36981,
+      "sha256": "e1f4e9bd7cd8526eb2e685ff5c18b9c55da830d2ba13330e69625d74cf0535d2",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 412,
+        "width": 553
+      },
+      "sourcePageUrl": "https://civil.fzu.edu.cn/info/1389/12420.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fzu-laizhichao": {
+      "teacherId": "teacher-real-fzu-laizhichao",
+      "name": "赖志超",
+      "university": "福州大学",
+      "url": "https://civil.fzu.edu.cn/__local/4/66/B4/D1F37A951A1A34298ADA239B240_9D1420A7_2E9C.jpg",
+      "localPath": "media/fzu/cbe9e72c317755ec96570297fb4eb7ebd13e3c0617ca77ead0b081a7b445aaf2.jpeg",
+      "bytes": 11932,
+      "sha256": "cbe9e72c317755ec96570297fb4eb7ebd13e3c0617ca77ead0b081a7b445aaf2",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 277,
+        "width": 208
+      },
+      "sourcePageUrl": "https://civil.fzu.edu.cn/info/1389/12444.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fzu-zhuoweidong": {
+      "teacherId": "teacher-real-fzu-zhuoweidong",
+      "name": "卓卫东",
+      "university": "福州大学",
+      "url": "https://civil.fzu.edu.cn/__local/7/4C/B7/03AF23F18E382E1EAEF4889C6EF_F28C8276_D2AE.jpg",
+      "localPath": "media/fzu/59cdedd7e792c16ab148a57e37dff0f358ab8ee75e1f65bee85f6546046e3405.jpeg",
+      "bytes": 53934,
+      "sha256": "59cdedd7e792c16ab148a57e37dff0f358ab8ee75e1f65bee85f6546046e3405",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 447,
+        "width": 640
+      },
+      "sourcePageUrl": "https://civil.fzu.edu.cn/info/1389/12423.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fzu-zhangchao": {
+      "teacherId": "teacher-real-fzu-zhangchao",
+      "name": "张超",
+      "university": "福州大学",
+      "url": "https://civil.fzu.edu.cn/__local/E/9C/1B/2B1C9EDC5A2268A7662E0FE94E3_45FC68BD_4122.jpg",
+      "localPath": "media/fzu/0141dcb36471d630b1d7f4c50eaff0ba7f0717272efba7bb52f7abd4819992d2.jpeg",
+      "bytes": 16674,
+      "sha256": "0141dcb36471d630b1d7f4c50eaff0ba7f0717272efba7bb52f7abd4819992d2",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 324,
+        "width": 219
+      },
+      "sourcePageUrl": "https://civil.fzu.edu.cn/info/1389/12454.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fafu-xiehuaan": {
+      "teacherId": "teacher-real-fafu-xiehuaan",
+      "name": "谢华安",
+      "university": "福建农林大学",
+      "url": "https://www.fafu.edu.cn/_upload/article/images/67/a8/d33016ae4d9f930e35f35d1bf79e/366daaa9-8f59-42c8-a031-f4eea93ee544.jpg",
+      "localPath": "media/fafu/98e0dd35985fe8dbe618ed3c5fd6e4681ff99903705218e5afb29916e08c6d24.jpeg",
+      "bytes": 63010,
+      "sha256": "98e0dd35985fe8dbe618ed3c5fd6e4681ff99903705218e5afb29916e08c6d24",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 487,
+        "width": 649
+      },
+      "sourcePageUrl": "https://www.fafu.edu.cn/2024/1202/c587a85611/pagem.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fafu-liaohong": {
+      "teacherId": "teacher-real-fafu-liaohong",
+      "name": "廖红",
+      "university": "福建农林大学",
+      "url": "https://net.fafu.edu.cn/_upload/article/images/63/78/a4bebc544a8faa92c6ce52089f65/85079244-b56f-41f4-854a-8861b894e6c2.jpg",
+      "localPath": "media/fafu/e985f129f0d0ebacef71bf4de11639cc2f65353819590e19892a98e9fd5ee9f4.jpeg",
+      "bytes": 47268,
+      "sha256": "e985f129f0d0ebacef71bf4de11639cc2f65353819590e19892a98e9fd5ee9f4",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 175,
+        "width": 238
+      },
+      "sourcePageUrl": "https://net.fafu.edu.cn/hist/13/c0/c6007a136128/page.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fafu-zhangyi": {
+      "teacherId": "teacher-real-fafu-zhangyi",
+      "name": "张怡",
+      "university": "福建农林大学",
+      "url": "https://spxy.fafu.edu.cn/_upload/article/images/15/f0/5517d33142b383dcdccf6e9bdab6/398ed749-f4e6-4e0b-a33d-14015bb0daf6.png",
+      "localPath": "media/fafu/ce7492a893915464a7c1994982e92851eb92e5e2d90155ed2e0b2bc1bbc6471f.png",
+      "bytes": 88916,
+      "sha256": "ce7492a893915464a7c1994982e92851eb92e5e2d90155ed2e0b2bc1bbc6471f",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 211,
+        "height": 281
+      },
+      "sourcePageUrl": "https://spxy.fafu.edu.cn/23/ab/c447a9131/pagem.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fafu-liyi": {
+      "teacherId": "teacher-real-fafu-liyi",
+      "name": "李毅",
+      "university": "福建农林大学",
+      "url": "https://sklafb.fafu.edu.cn/__local/6/BD/F9/425C3D8E014BE246D51325F0A5E_FD4F0AD6_2ECE3.jpg?e=.jpg",
+      "localPath": "media/fafu/f7057ae2bd6504407b2aa336961c699dccb28edd65c129d8fc9028e40f940a9a.jpeg",
+      "bytes": 191715,
+      "sha256": "f7057ae2bd6504407b2aa336961c699dccb28edd65c129d8fc9028e40f940a9a",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 482,
+        "width": 399
+      },
+      "sourcePageUrl": "https://sklafb.fafu.edu.cn/info/1042/6421.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-hqu-xuxipeng": {
+      "teacherId": "teacher-real-hqu-xuxipeng",
+      "name": "徐西鹏",
+      "university": "华侨大学",
+      "url": "https://med.hqu.edu.cn/virtual_attach_file.vsb?afc=5MNUC8nzliMz7aLQ4LiMl-YL8Q7U4lqDUlM7L7lPMmvZLNl0gihFp2hmCIa0L1yaL1hfokysUmA2U8nVnRLPoRT2MNliUz98MzMVnmMkoznFUzWRoz-ZnRrFMm-ZLYb/v2veo4Oeqtn/_tnw_dNYLR-igDTJQty0gzL0gzLJqdpnx",
+      "localPath": "media/hqu/1101c17dc596aecf869835cc9846fcd70f2d13bffb84d71969971740bd667a55.jpeg",
+      "bytes": 25219,
+      "sha256": "1101c17dc596aecf869835cc9846fcd70f2d13bffb84d71969971740bd667a55",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 499,
+        "width": 418
+      },
+      "sourcePageUrl": "https://med.hqu.edu.cn/info/1104/92432.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-fzu-hebingwei": {
+      "teacherId": "teacher-real-fzu-hebingwei",
+      "name": "何炳蔚",
+      "university": "福州大学",
+      "url": "https://jdzx.fzu.edu.cn/__local/C/7A/03/68AC5F4C808E416F992B87B9E1E_AE86858A_1B6E9.jpg",
+      "localPath": "media/fzu/6a6b969293afe9df19b284e71b8deb92a1a622b20e4c23750cd4a5efd8d9f9a8.jpeg",
+      "bytes": 112361,
+      "sha256": "6a6b969293afe9df19b284e71b8deb92a1a622b20e4c23750cd4a5efd8d9f9a8",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 1200,
+        "width": 960
+      },
+      "sourcePageUrl": "https://jdzx.fzu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1008",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-xianingshao": {
+      "teacherId": "teacher-real-xmu-xianingshao",
+      "name": "夏宁邵",
+      "university": "厦门大学",
+      "url": "https://life.xmu.edu.cn/virtual_attach_file.vsb?afc=5o7VCfUzVRnml8MQ7-anlC4U4-Yoz7qPL4lYnz-PnNQkLmC0gihFp2hmCIa0MkybMYysn1ysnzNaM7lYL49aUlLZUzv8LlVfUzfkM4GanmWFMzLZLNU4oRQFM8V2LRLJqjfjo4OeoDPXQtlYLR-agDTJQty0gzL0gzLJqdpnx&oid=1696976642&e=.jpg",
+      "localPath": "media/xmu/cfa20d661837cd77f1f258d98a153090bacbfa2d0e4b54a91c0e1d6f1fd05649.jpeg",
+      "bytes": 503555,
+      "sha256": "cfa20d661837cd77f1f258d98a153090bacbfa2d0e4b54a91c0e1d6f1fd05649",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 2844,
+        "width": 2032
+      },
+      "sourcePageUrl": "https://life.xmu.edu.cn/info/1039/2049.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-wuqiao": {
+      "teacherId": "teacher-real-xmu-wuqiao",
+      "name": "吴乔",
+      "university": "厦门大学",
+      "url": "https://life.xmu.edu.cn/virtual_attach_file.vsb?afc=5MllCsLRviMRl4MQR9ZMRA2nl7YMzMq2o7C4n7QfMNLZUNL0gihFp2hmCIa0UYyan1ybnSy8M8-ZMl-4Lm62M4v4nmLDMRGinRNZLRvbo7VFUl-4nzQ7n7MFUzn7LmU4gtXaQ4Oeo4xOqIQTLmGYLkhXptQ0gY84gY84gtA8pUpcc&oid=1696976642&e=.jpg",
+      "localPath": "media/xmu/16a44236796e876c26ed285a47d82011ba6353c1b85f57bb5115c833c99f8671.jpeg",
+      "bytes": 10801731,
+      "sha256": "16a44236796e876c26ed285a47d82011ba6353c1b85f57bb5115c833c99f8671",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 5472,
+        "width": 3648
+      },
+      "sourcePageUrl": "https://life.xmu.edu.cn/info/1039/2099.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-yelongwu": {
+      "teacherId": "teacher-real-xmu-yelongwu",
+      "name": "叶龙武",
+      "university": "厦门大学",
+      "url": "https://bkimg.cdn.bcebos.com/pic/8c1001e93901213fb80ed10eeeaf21d12f2eb8383f82?x-bce-process=image/resize,m_lfit,w_536,limit_1/quality,Q_70",
+      "localPath": "media/xmu/ac214235833313120c61e640712481e2725bb9279459ae6a79991e5e5b78df25.png",
+      "bytes": 304864,
+      "sha256": "ac214235833313120c61e640712481e2725bb9279459ae6a79991e5e5b78df25",
+      "contentType": "image/png",
+      "detectedContentType": "image/png",
+      "dimensions": {
+        "width": 536,
+        "height": 692
+      },
+      "sourcePageUrl": "https://baike.baidu.com/item/%E5%8F%B6%E9%BE%99%E6%AD%A6",
+      "method": "baike-verified"
+    },
+    "teacher-real-xmu-huangbangqin": {
+      "teacherId": "teacher-real-xmu-huangbangqin",
+      "name": "黄邦钦",
+      "university": "厦门大学",
+      "url": "https://www.jgxy.xmu.edu.cn/uploads2/images/teachers/img/ese/hbq.jpg",
+      "localPath": "media/xmu/8eb6473f7ca7c536e0a6fba2b1f59ee401f6526aca07c9facb21c5a01777bba8.jpeg",
+      "bytes": 9211,
+      "sha256": "8eb6473f7ca7c536e0a6fba2b1f59ee401f6526aca07c9facb21c5a01777bba8",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 181,
+        "width": 230
+      },
+      "sourcePageUrl": "https://www.jgxy.xmu.edu.cn/teacher/info/x4yx02no.html",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-duxingqiang": {
+      "teacherId": "teacher-real-xmu-duxingqiang",
+      "name": "杜兴强",
+      "university": "厦门大学",
+      "url": "https://cas.xmu.edu.cn/virtual_attach_file.vsb?afc=5LmCC8MmL8MRQfMQm9ZM7VRM4A7M4MqVoz-iMRvYM4Qfo7L0gihFp2hmCIa0MYy8LYyaMYh7LmlbLz7aUzNiLN7PM8CDM8rRLNMfM4VfoRVFUm7aLRfRL8rFUmLsoSb/v2veo4OeCDV4L1hXptQ0gY84gY84gtA8pUpcc&oid=2112175491&e=.jpg",
+      "localPath": "media/xmu/7c2a61c1a13d2203571b0a98976251d7854bed5db865d821675b36f1d01fd5f5.jpeg",
+      "bytes": 45945,
+      "sha256": "7c2a61c1a13d2203571b0a98976251d7854bed5db865d821675b36f1d01fd5f5",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 458,
+        "width": 304
+      },
+      "sourcePageUrl": "https://cas.xmu.edu.cn/info/1025/2665.htm",
+      "method": "official-profile"
+    },
+    "teacher-fzu-19d512c1fb1e621f": {
+      "teacherId": "teacher-fzu-19d512c1fb1e621f",
+      "name": "陈昭炯",
+      "university": "福州大学",
+      "url": "https://bkimg.cdn.bcebos.com/pic/962bd40735fae6cd7a3d465805b30f2442a70f79?x-bce-process=image/resize,m_lfit,w_536,limit_1/quality,Q_70",
+      "localPath": "media/fzu/0585170894e4ab946462d9c973e14f64656e77c8458b86efa6285ca3f9b49079.jpeg",
+      "bytes": 5092,
+      "sha256": "0585170894e4ab946462d9c973e14f64656e77c8458b86efa6285ca3f9b49079",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 220,
+        "width": 183
+      },
+      "sourcePageUrl": "https://baike.baidu.com/item/%E9%99%88%E6%98%AD%E7%82%AF",
+      "method": "baike-verified"
+    },
+    "teacher-real-xmu-jirongrong": {
+      "teacherId": "teacher-real-xmu-jirongrong",
+      "name": "纪荣嵘",
+      "university": "厦门大学",
+      "url": "https://bkimg.cdn.bcebos.com/pic/fd039245d688d43f8794989e0747c51b0ef41bd58d1c?x-bce-process=image/resize,m_lfit,w_536,limit_1/quality,Q_70",
+      "localPath": "media/xmu/e24473d24f6d59f649d6f16d9c508eb49a2b425af41515be79134a559c595f55.jpeg",
+      "bytes": 22174,
+      "sha256": "e24473d24f6d59f649d6f16d9c508eb49a2b425af41515be79134a559c595f55",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 596,
+        "width": 536
+      },
+      "sourcePageUrl": "https://baike.baidu.com/item/%E7%BA%AA%E8%8D%A3%E5%B5%98",
+      "method": "baike-verified"
+    },
+    "teacher-real-thu-luojianbin": {
+      "teacherId": "teacher-real-thu-luojianbin",
+      "name": "雒建斌",
+      "university": "清华大学",
+      "url": "https://www.tsinghua.edu.cn/__local/E/D3/E4/0D44ABF3EB15AC629D2E0400681_3C250EEA_6491.jpg",
+      "localPath": "media/thu/59f41ce5b83d5ca43c9709e17ab4dd21f8db0fe1fcdd81b983838691d4d6d2e6.jpeg",
+      "bytes": 25745,
+      "sha256": "59f41ce5b83d5ca43c9709e17ab4dd21f8db0fe1fcdd81b983838691d4d6d2e6",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 159,
+        "width": 112
+      },
+      "sourcePageUrl": "https://www.tsinghua.edu.cn/info/1167/93877.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-sjtu-dinghan": {
+      "teacherId": "teacher-real-sjtu-dinghan",
+      "name": "丁汉",
+      "university": "上海交通大学",
+      "url": "https://sir.sustech.edu.cn/file/upload/2024-10/19/202410191420337585.jpg",
+      "localPath": "media/sjtu/663773e28ae6e561c8cfbd0ebacbae4f1a4784c2e626552628015993d2461b1b.jpeg",
+      "bytes": 136248,
+      "sha256": "663773e28ae6e561c8cfbd0ebacbae4f1a4784c2e626552628015993d2461b1b",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 350,
+        "width": 350
+      },
+      "sourcePageUrl": "https://sir.sustech.edu.cn/team-detail/id-2.html",
+      "method": "official-profile"
+    },
+    "teacher-real-xmu-renbin": {
+      "teacherId": "teacher-real-xmu-renbin",
+      "name": "任斌",
+      "university": "厦门大学",
+      "url": "https://chem.xmu.edu.cn/virtual_attach_file.vsb?afc=BnzCG8M4lbnNLZMfRnkMmC4LmTfnzCkZnmARMRW2LRviLmG0gihFp2hmCIa0okyZn1yiU1hfUzLPnN-4Mm-8nNLsM49sLNrko77DUm6VLm6FnlM2MRfRLRrFUl-bUYb/v2veo4OeCDATpShXptQ0g478Mz90Lz-4LYbw62R8c&oid=1582043906&tid=1458&nid=1233&e=.jpg",
+      "localPath": "media/xmu/2354cadc993532fc331ccbaf8894f01bb115a32253c4b6e4e842254832d6f22c.jpeg",
+      "bytes": 43932,
+      "sha256": "2354cadc993532fc331ccbaf8894f01bb115a32253c4b6e4e842254832d6f22c",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 224,
+        "width": 160
+      },
+      "sourcePageUrl": "https://chem.xmu.edu.cn/info/1458/1233.htm",
+      "method": "official-profile"
+    },
+    "teacher-real-jn-chenwei": {
+      "teacherId": "teacher-real-jn-chenwei",
+      "name": "陈卫",
+      "university": "江南大学",
+      "url": "https://www.cae.cn/cae/admin/upload/img/20200311100538155111251.jpg",
+      "localPath": "media/jiangnan/e0e55fc0f03e7f5cd1f4d5759de542636d4a23d8d98907836f09ff0f036c8c16.jpeg",
+      "bytes": 152652,
+      "sha256": "e0e55fc0f03e7f5cd1f4d5759de542636d4a23d8d98907836f09ff0f036c8c16",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 578,
+        "width": 413
+      },
+      "sourcePageUrl": "https://www.cae.cn/cae/html/main/colys/29547905.html",
+      "method": "official-profile"
+    },
+    "teacher-real-sysu-hejianguo": {
+      "teacherId": "teacher-real-sysu-hejianguo",
+      "name": "何建国",
+      "university": "中山大学",
+      "url": "https://sklbc.sysu.edu.cn/sites/default/files/inline-images/2-%E4%BD%95%E5%BB%BA%E5%9B%BD.jpg",
+      "localPath": "media/sysu/73bd693bc040e59e964b27dbfa576d1a74984829599b37d3b2ddf118c9767ea4.jpeg",
+      "bytes": 26163,
+      "sha256": "73bd693bc040e59e964b27dbfa576d1a74984829599b37d3b2ddf118c9767ea4",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 259,
+        "width": 195
+      },
+      "sourcePageUrl": "https://sklbc.sysu.edu.cn/leadership",
+      "method": "official-profile"
+    },
+    "teacher-real-tongji-sunlimin": {
+      "teacherId": "teacher-real-tongji-sunlimin",
+      "name": "孙利民",
+      "university": "同济大学",
+      "url": "https://shmc.tongji.edu.cn/_upload/article/68/c1/784b74af4afbbadf70e315daa247/e2d55aa3-642d-4b46-8f5c-8ca19f0a47c5.jpg",
+      "localPath": "media/tongji/cac4e6c84b7dc54ea4758d3dba494798e58e61e27c04e990601e258bdbe70e5d.jpeg",
+      "bytes": 3421,
+      "sha256": "cac4e6c84b7dc54ea4758d3dba494798e58e61e27c04e990601e258bdbe70e5d",
+      "contentType": "image/jpeg",
+      "detectedContentType": "image/jpeg",
+      "dimensions": {
+        "height": 154,
+        "width": 120
+      },
+      "sourcePageUrl": "https://shmc.tongji.edu.cn/33/ec/c2302a13292/page.htm",
+      "method": "official-profile"
+    }
+  },
+  "updatedAt": "2026-12-15T07:55:25.247Z"
+}

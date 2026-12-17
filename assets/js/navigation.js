@@ -1,5 +1,6 @@
 (function () {
   const NAV_INTENT_KEY = "kz-nav-transition-intent";
+  const NAV_STACK_KEY = "kz-nav-page-stack";
   const PRIMARY_SUFFIXES = [
     "/index.html",
     "/pages/new-home.html",
@@ -7,11 +8,16 @@
     "/pages/agent.html",
     "/pages/mine.html"
   ];
-  let nativeTransitionEventSeen = false;
 
   function normalizedPath(url) {
     const path = new URL(url, window.location.href).pathname.replace(/\/+$/, "");
     return path || "/index.html";
+  }
+
+  function isSameSiteUrl(urlObj) {
+    if (!urlObj || urlObj.protocol !== window.location.protocol) return false;
+    if (urlObj.protocol === "file:") return true;
+    return urlObj.origin === window.location.origin;
   }
 
   function isPrimaryUrl(url) {
@@ -46,15 +52,55 @@
     }
   }
 
+  function readPageStack() {
+    try {
+      const raw = window.sessionStorage.getItem(NAV_STACK_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writePageStack(stack) {
+    try {
+      window.sessionStorage.setItem(NAV_STACK_KEY, JSON.stringify(stack.slice(-30)));
+    } catch (_) {
+      // Ignore storage errors in restricted environments.
+    }
+  }
+
+  function syncPageStack() {
+    const currentPath = normalizedPath(window.location.href);
+    const currentUrl = window.location.href;
+    const stack = readPageStack();
+    const isBackForward =
+      window.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward" ||
+      readIntent() === "pop";
+
+    if (
+      isBackForward &&
+      stack.length >= 2 &&
+      stack[stack.length - 1]?.path !== currentPath &&
+      stack[stack.length - 2]?.path === currentPath
+    ) {
+      stack.pop();
+    }
+
+    if (stack.length && stack[stack.length - 1]?.path === currentPath) {
+      stack[stack.length - 1] = { path: currentPath, url: currentUrl };
+    } else {
+      stack.push({ path: currentPath, url: currentUrl });
+    }
+    writePageStack(stack);
+  }
+
   function clearIntentAfterTransition(direction) {
     if (direction !== "push" && direction !== "pop") {
       clearIntent();
       return;
     }
 
-    // Keep the click intent alive until pagereveal has had a chance to apply
-    // the transition. Some pages do not expose navigation.activation on the
-    // first frame, which would otherwise overwrite push with "none".
     window.setTimeout(() => {
       if (readIntent() === direction) clearIntent();
     }, 420);
@@ -97,6 +143,14 @@
   function applyDirection(viewTransition, direction, source) {
     document.documentElement.dataset.navTransition = direction;
     document.documentElement.dataset.navTransitionSource = source;
+    if (direction === "none") {
+      try {
+        viewTransition?.skipTransition?.();
+      } catch (_) {
+        // Ignore if transition is already finished or skipped.
+      }
+      return;
+    }
     if (viewTransition?.types?.add && (direction === "push" || direction === "pop")) {
       viewTransition.types.add(direction);
     }
@@ -113,14 +167,75 @@
     window.location.href = url;
   }
 
+  function safeBack(fallbackUrl) {
+    const currentPath = normalizedPath(window.location.href);
+
+    if (window.navigation?.entries && window.navigation?.currentEntry) {
+      const entries = window.navigation.entries();
+      const currentIdx = window.navigation.currentEntry.index;
+      for (let i = currentIdx - 1; i >= 0; i -= 1) {
+        const entry = entries[i];
+        if (!entry?.url) continue;
+        try {
+          const entryUrl = new URL(entry.url);
+          if (isSameSiteUrl(entryUrl) && normalizedPath(entryUrl.href) !== currentPath) {
+            rememberIntent("pop");
+            applyDirection(null, "pop", "go-back");
+            window.navigation.traverseTo(entry.key);
+            return;
+          }
+        } catch (_) {
+          // Skip malformed history entry URLs.
+        }
+      }
+      if (fallbackUrl) {
+        navigate(fallbackUrl, "pop");
+        return;
+      }
+    }
+
+    const stack = readPageStack();
+    if (stack.length && stack[stack.length - 1]?.path === currentPath) {
+      stack.pop();
+      writePageStack(stack);
+    }
+    const prevEntry = stack.length ? stack[stack.length - 1] : null;
+
+    let referrerDiffPath = false;
+    if (document.referrer) {
+      try {
+        const refUrl = new URL(document.referrer);
+        referrerDiffPath = isSameSiteUrl(refUrl) && normalizedPath(refUrl.href) !== currentPath;
+      } catch (_) {
+        referrerDiffPath = false;
+      }
+    }
+
+    if (prevEntry && prevEntry.path !== currentPath && window.history.length > 1 && referrerDiffPath) {
+      rememberIntent("pop");
+      applyDirection(null, "pop", "go-back");
+      window.history.back();
+      return;
+    }
+
+    const targetUrl = (prevEntry && prevEntry.path !== currentPath ? prevEntry.url : "") || fallbackUrl;
+    if (targetUrl) {
+      navigate(targetUrl, "pop");
+    } else if (window.history.length > 1) {
+      rememberIntent("pop");
+      applyDirection(null, "pop", "go-back");
+      window.history.back();
+    }
+  }
+
   function recordLinkIntent(event) {
-    // Record before another click handler can prevent the default navigation.
-    // Pointer events also cover touch-style activation where `button` may be
-    // omitted by the host browser.
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const eventTarget = event.target instanceof Element ? event.target : null;
     const anchor = eventTarget?.closest("a[href]");
     if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+
+    const action = anchor.dataset.action || "";
+    if (action && action !== "go-back") return;
 
     const rawHref = anchor.getAttribute("href") || "";
     if (anchor.classList.contains("back-btn") || rawHref.includes("history.back")) {
@@ -131,44 +246,29 @@
     if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:") || rawHref.startsWith("javascript:")) return;
 
     const target = new URL(anchor.href, window.location.href);
-    if (target.origin !== window.location.origin) return;
-    if (target.pathname === window.location.pathname && target.search === window.location.search) return;
+    if (!isSameSiteUrl(target)) return;
+    if (normalizedPath(target.href) === normalizedPath(window.location.href)) {
+      rememberIntent("none");
+      applyDirection(null, "none", "intent");
+      return;
+    }
 
     const direction = intentForTarget(target);
     rememberIntent(direction);
     applyDirection(null, direction, "intent");
   }
 
-  function runFallbackEntry() {
-    if (nativeTransitionEventSeen) return;
-
-    const storedIntent = readIntent();
-    const direction = storedIntent || document.documentElement.dataset.navTransition || inferredDirection() || "none";
-    applyDirection(null, direction || "none", "fallback");
-    if (direction !== "push" && direction !== "pop") {
-      clearIntent();
-      return;
-    }
-
-    document.documentElement.classList.add(`nav-fallback-${direction}`);
-    window.setTimeout(() => {
-      document.documentElement.classList.remove(`nav-fallback-${direction}`);
-    }, 320);
-    clearIntentAfterTransition(direction);
-  }
+  syncPageStack();
 
   document.addEventListener("pointerdown", recordLinkIntent, true);
   document.addEventListener("click", recordLinkIntent, true);
 
   window.addEventListener("pageswap", (event) => {
-    nativeTransitionEventSeen = true;
     const direction = directionFromActivation(event.activation);
     applyDirection(event.viewTransition, direction, "pageswap");
   });
 
   window.addEventListener("pagereveal", (event) => {
-    nativeTransitionEventSeen = true;
-    document.documentElement.classList.remove("nav-fallback-push", "nav-fallback-pop");
     const direction = directionFromActivation(window.navigation?.activation);
     applyDirection(event.viewTransition, direction, "pagereveal");
     clearIntentAfterTransition(direction);
@@ -176,6 +276,7 @@
 
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
+    syncPageStack();
     const activatedDirection = directionFromActivation(window.navigation?.activation);
     const direction = activatedDirection === "none"
       ? (readIntent() || document.documentElement.dataset.navTransition || inferredDirection() || "pop")
@@ -186,14 +287,16 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
-      window.requestAnimationFrame(runFallbackEntry);
+      clearIntentAfterTransition(readIntent() || document.documentElement.dataset.navTransition || "none");
     }, { once: true });
   } else {
-    window.requestAnimationFrame(runFallbackEntry);
+    clearIntentAfterTransition(readIntent() || document.documentElement.dataset.navTransition || "none");
   }
 
   window.KZNavigation = {
     navigate,
-    rememberIntent
+    rememberIntent,
+    safeBack,
+    syncCurrentPage: syncPageStack
   };
 })();

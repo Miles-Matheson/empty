@@ -23,14 +23,83 @@
     const toastMessage = oldToast && !oldToast.classList.contains("hidden") ? oldToast.textContent : "";
     window.KZUI.render();
     bind();
+    window.KZEnhance?.sync?.();
     if (toastMessage) toast(toastMessage);
+  }
+
+  const PRIMARY_TAB_PAGES = new Set(["newHome", "home", "market", "agent", "mine"]);
+  const tabScrollMemory = {};
+
+  function performTabSwitch(targetPage, rawHref, opts = {}) {
+    if (!PRIMARY_TAB_PAGES.has(targetPage) || !window.KZUI?.switchTab) {
+      if (rawHref) navigate(rawHref, "none");
+      return;
+    }
+
+    const currentPage = document.body.dataset.page || "";
+    const appScreen = document.querySelector("main.app-screen");
+
+    if (targetPage === currentPage && !opts.modeSwitch) {
+      const activeTab = document.querySelector(".bottom-tabs a.tab.active");
+      if (activeTab) {
+        activeTab.classList.remove("is-tapping");
+        void activeTab.offsetWidth;
+        activeTab.classList.add("is-tapping");
+        window.clearTimeout(activeTab.__kzTapTimer);
+        activeTab.__kzTapTimer = window.setTimeout(() => activeTab.classList.remove("is-tapping"), 260);
+      }
+      if (appScreen && appScreen.scrollTop > 0) {
+        appScreen.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (currentPage && appScreen) {
+      tabScrollMemory[currentPage] = appScreen.scrollTop;
+    }
+
+    if (!opts.skipHistory) {
+      const resolvedHref = rawHref || window.KZUI.href(targetPage);
+      if (resolvedHref) {
+        try {
+          window.history.replaceState({ kzTab: targetPage }, "", new URL(resolvedHref, window.location.href).href);
+        } catch (_) {
+          try {
+            const fb = new URL(window.location.href);
+            fb.searchParams.set("tab", targetPage);
+            window.history.replaceState({ kzTab: targetPage }, "", fb.search);
+          } catch (__) {}
+        }
+        window.KZNavigation?.syncCurrentPage?.();
+      }
+    }
+
+    if (targetPage === "home" && !state.read()?.selectedIndustry) {
+      state.update({ selectedIndustry: "电子信息" });
+    }
+
+    window.KZUI.switchTab(targetPage, { fromPage: currentPage, modeSwitch: Boolean(opts.modeSwitch) });
+
+    const nextScreen = document.querySelector("main.app-screen");
+    if (nextScreen) {
+      nextScreen.scrollTop = opts.modeSwitch ? 0 : (tabScrollMemory[targetPage] || 0);
+    }
+
+    bind();
+    window.KZEnhance?.sync?.();
+    if (targetPage === "agent") startReportProgressTicker();
   }
 
   function showPanel(id, button) {
     document.querySelectorAll("[data-panel]").forEach((panel) => panel.classList.add("hidden"));
     document.getElementById(id)?.classList.remove("hidden");
-    button.closest(".segment")?.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
+    const group = button.closest("[data-tab-group], .segment");
+    group?.querySelectorAll("button").forEach((item) => {
+      item.classList.remove("active");
+      item.setAttribute("aria-selected", "false");
+    });
     button.classList.add("active");
+    button.setAttribute("aria-selected", "true");
   }
 
   function toggleAiResultDetail(detailId) {
@@ -186,7 +255,14 @@
     const projectCount = Number(radar.dataset.projectCount || 0);
     const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const visibleRows = 3;
-    let rowHeight = projectRows[0]?.getBoundingClientRect().height || 64;
+    const measureStep = () => {
+      if (projectRows.length > 1) {
+        const step = projectRows[1].offsetTop - projectRows[0].offsetTop;
+        if (step > 0) return step;
+      }
+      return projectRows[0]?.getBoundingClientRect().height || 64;
+    };
+    let rowHeight = measureStep();
     let activeIndex = 0;
     let timer = null;
     let isPaused = false;
@@ -210,7 +286,7 @@
 
     const resetToStart = () => {
       isLoopTransition = false;
-      rowHeight = projectRows[0]?.getBoundingClientRect().height || 64;
+      rowHeight = measureStep();
       setIndex(0, false);
       window.requestAnimationFrame(() => {
         if (!isDestroyed) track.style.removeProperty("transition");
@@ -260,7 +336,7 @@
     };
 
     const handleResize = () => {
-      rowHeight = projectRows[0]?.getBoundingClientRect().height || 64;
+      rowHeight = measureStep();
       setIndex(activeIndex, false);
     };
 
@@ -300,6 +376,194 @@
     };
   }
 
+  function syncExpertResultUrl({ query = "", category = "", tag = "全部", desc = "" } = {}) {
+    if (document.body.dataset.page !== "expertMatchResult") return;
+    const nextUrl = new URL(window.location.href);
+    ["q", "cat", "tag", "desc", "descRef", "run"].forEach((k) => nextUrl.searchParams.delete(k));
+    const q = String(query || "").trim();
+    const cat = String(category || "").trim();
+    const t = String(tag || "全部").trim() || "全部";
+    const d = String(desc || "").trim();
+    if (q) nextUrl.searchParams.set("q", q);
+    if (cat) nextUrl.searchParams.set("cat", cat);
+    if (t && t !== "全部") nextUrl.searchParams.set("tag", t);
+    if (d) {
+      if (d.length <= 300) nextUrl.searchParams.set("desc", d);
+      else nextUrl.searchParams.set("descRef", "1");
+    }
+    window.history.replaceState({}, "", nextUrl);
+  }
+
+  function refreshExpertResultPage({ query = "", category = "", tag = "全部", desc = "", withThinking = false, searchBtn = null } = {}) {
+    if (document.body.dataset.page !== "expertMatchResult" || !window.KZUI) return;
+    const slotEl = document.getElementById("expert-result-thinking-slot");
+    const container = document.getElementById("expert-results-container");
+    const metaEl = document.getElementById("expert-match-result-meta");
+    if (!container) return;
+
+    const q = String(query || "").trim();
+    const cat = String(category || "").trim();
+    const t = String(tag || "全部").trim() || "全部";
+    const d = String(desc || "").trim();
+
+    if (metaEl) {
+      metaEl.dataset.query = q;
+      metaEl.dataset.cat = cat;
+      metaEl.dataset.tag = t;
+      metaEl.dataset.desc = d;
+    }
+
+    const thinkingLines = window.KZUI.buildExpertThinkingLines
+      ? window.KZUI.buildExpertThinkingLines({ query: q, category: cat, tag: t, desc: d })
+      : [];
+
+    if (!withThinking) {
+      window.clearTimeout(window.__kzExpertSearchTimer);
+      if (window.__kzThinkingCleanup) {
+        window.__kzThinkingCleanup();
+        window.__kzThinkingCleanup = null;
+      }
+      if (slotEl && window.KZUI.renderCollapsedThinkingHtml) {
+        slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(thinkingLines, "1.6 秒");
+        slotEl.dataset.runThinking = "0";
+        slotEl.classList.remove("hidden");
+      }
+      container.innerHTML = window.KZUI.renderExpertListHtml(q, t, cat, d, true);
+      container.classList.remove("hidden");
+      syncExpertResultUrl({ query: q, category: cat, tag: t, desc: d });
+      bind();
+      return;
+    }
+
+    window.clearTimeout(window.__kzExpertSearchTimer);
+    let originalHtml = "";
+    if (searchBtn) {
+      originalHtml = searchBtn.innerHTML;
+      searchBtn.disabled = true;
+      searchBtn.style.opacity = "0.75";
+      searchBtn.textContent = "正在深度思考中...";
+    }
+
+    if (slotEl) {
+      slotEl.classList.remove("hidden");
+      slotEl.dataset.runThinking = "1";
+    }
+    container.classList.add("hidden");
+
+    playAiThinking({
+      container: slotEl,
+      lines: thinkingLines,
+      onComplete: ({ durationLabel }) => {
+        if (slotEl && window.KZUI.renderCollapsedThinkingHtml) {
+          slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(thinkingLines, durationLabel);
+          slotEl.dataset.runThinking = "0";
+        }
+        container.innerHTML = window.KZUI.renderExpertListHtml(q, t, cat, d, true);
+        container.classList.remove("hidden");
+        if (searchBtn) {
+          searchBtn.disabled = false;
+          searchBtn.style.opacity = "";
+          searchBtn.innerHTML = originalHtml;
+        }
+        syncExpertResultUrl({ query: q, category: cat, tag: t, desc: d });
+        bind();
+        toast("AI 人才匹配研判已完成，匹配结果已生成。");
+      }
+    });
+  }
+
+  function syncAgentComboResultUrl({ query = "", activeTab = "all" } = {}) {
+    if (document.body.dataset.page !== "agentComboResult") return;
+    const nextUrl = new URL(window.location.href);
+    ["q", "tab", "run"].forEach((k) => nextUrl.searchParams.delete(k));
+    const q = String(query || "").trim();
+    const tab = ["all", "experts", "achievements", "policies"].includes(activeTab) ? activeTab : "all";
+    if (q) nextUrl.searchParams.set("q", q);
+    if (tab && tab !== "all") nextUrl.searchParams.set("tab", tab);
+    window.history.replaceState({}, "", nextUrl);
+  }
+
+  function refreshAgentComboResultPage({ query = "", activeTab = "all", withThinking = false, searchBtn = null } = {}) {
+    if (document.body.dataset.page !== "agentComboResult" || !window.KZUI) return;
+    const slotEl = document.getElementById("agent-result-thinking-slot");
+    const container = document.getElementById("agent-combo-results-container");
+    const metaEl = document.getElementById("agent-combo-result-meta");
+    const inputEl = document.getElementById("agentResultInput");
+    if (!container) return;
+
+    const q = String(query || "").trim();
+    const tab = ["all", "experts", "achievements", "policies"].includes(activeTab) ? activeTab : "all";
+    state.update({ agentQuery: q });
+
+    if (inputEl && inputEl.value !== q) inputEl.value = q;
+    if (metaEl) {
+      metaEl.dataset.query = q;
+      metaEl.dataset.tab = tab;
+    }
+    document.querySelectorAll(".ag-result-prompt-scroll .ag-combo-chip").forEach((chip) => {
+      chip.classList.toggle("active", (chip.dataset.prompt || "") === q);
+    });
+
+    const thinkingLines = q && window.KZUI.buildAgentComboThinkingLines
+      ? window.KZUI.buildAgentComboThinkingLines(q)
+      : [];
+
+    if (!withThinking || !q) {
+      if (window.__kzThinkingCleanup) {
+        window.__kzThinkingCleanup();
+        window.__kzThinkingCleanup = null;
+      }
+      if (slotEl) {
+        slotEl.innerHTML = thinkingLines.length && window.KZUI.renderCollapsedThinkingHtml
+          ? window.KZUI.renderCollapsedThinkingHtml(thinkingLines, "2.1 秒")
+          : "";
+        slotEl.dataset.runThinking = "0";
+      }
+      container.innerHTML = window.KZUI.renderAgentComboResultBodyHtml(q, tab);
+      container.classList.remove("hidden");
+      syncAgentComboResultUrl({ query: q, activeTab: tab });
+      bind();
+      window.KZEnhance?.sync?.();
+      return;
+    }
+
+    const triggerBtn = searchBtn || document.querySelector('[data-action="rerun-agent-combo"]');
+    let originalHtml = "";
+    if (triggerBtn) {
+      originalHtml = triggerBtn.innerHTML;
+      triggerBtn.disabled = true;
+      triggerBtn.style.opacity = "0.75";
+      triggerBtn.textContent = "思考中…";
+    }
+    if (slotEl) {
+      slotEl.classList.remove("hidden");
+      slotEl.dataset.runThinking = "1";
+    }
+    container.classList.add("hidden");
+
+    playAiThinking({
+      container: slotEl,
+      lines: thinkingLines,
+      onComplete: ({ durationLabel }) => {
+        if (slotEl && window.KZUI.renderCollapsedThinkingHtml) {
+          slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(thinkingLines, durationLabel);
+          slotEl.dataset.runThinking = "0";
+        }
+        container.innerHTML = window.KZUI.renderAgentComboResultBodyHtml(q, tab);
+        container.classList.remove("hidden");
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.style.opacity = "";
+          triggerBtn.innerHTML = originalHtml;
+        }
+        syncAgentComboResultUrl({ query: q, activeTab: tab });
+        bind();
+        window.KZEnhance?.sync?.();
+        toast("AI 智链联合匹配完成，已生成专家/成果/政策方案。");
+      }
+    });
+  }
+
   function bind() {
     bindAiServiceCarousel();
     bindHomeProjectRadar();
@@ -308,16 +572,60 @@
       expertInput.__boundInput = true;
       expertInput.addEventListener("input", (e) => {
         const query = e.target.value;
-        const activeChip = document.querySelector(".chip-row .chip.active");
+        const catEl = document.getElementById("expertSearchCatFilter");
+        const descEl = document.getElementById("expertDemandDesc");
+        const category = catEl ? (catEl.value || "") : "";
+        const desc = descEl ? descEl.value : "";
+        const activeChip = document.querySelector("#expertSearchTagRow .chip.active") || document.querySelector(".chip-row .chip.active");
         const currentTag = activeChip ? activeChip.dataset.tag : "全部";
+        state.update({
+          expertSearchQuery: query,
+          expertSearchCategory: category,
+          expertSearchTag: currentTag,
+          expertSearchDesc: desc
+        });
+        if (document.body.dataset.page !== "expertMatchResult") return;
         const container = document.getElementById("expert-results-container");
         if (container && window.KZUI) {
-          container.innerHTML = window.KZUI.renderExpertLoadingHtml(query || currentTag);
+          container.innerHTML = window.KZUI.renderExpertLoadingHtml(query || category || currentTag);
           window.clearTimeout(window.__kzExpertSearchTimer);
           window.__kzExpertSearchTimer = window.setTimeout(() => {
-            container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag);
-          }, 450);
+            refreshExpertResultPage({ query, category, tag: currentTag, desc, withThinking: false });
+          }, 400);
         }
+      });
+    }
+
+    const agentComboInput = document.getElementById("agentComboInput");
+    if (agentComboInput && !agentComboInput.__boundComboEnter) {
+      agentComboInput.__boundComboEnter = true;
+      agentComboInput.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+        e.preventDefault();
+        const query = (agentComboInput.value || "").trim();
+        if (!query) {
+          toast("请输入您想查询的技术问题、专家方向或政策需求。");
+          return;
+        }
+        state.update({ agentQuery: query });
+        navigate(window.KZUI.href("agentComboResult", { q: query, run: "1" }));
+      });
+    }
+
+    const agentResultInput = document.getElementById("agentResultInput");
+    if (agentResultInput && !agentResultInput.__boundResultEnter) {
+      agentResultInput.__boundResultEnter = true;
+      agentResultInput.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+        e.preventDefault();
+        const query = (agentResultInput.value || "").trim();
+        if (!query) {
+          toast("请输入您想查询的技术问题、专家方向或政策需求。");
+          return;
+        }
+        const metaEl = document.getElementById("agent-combo-result-meta");
+        const activeTab = (metaEl && metaEl.dataset.tab) || "all";
+        refreshAgentComboResultPage({ query, activeTab, withThinking: true });
       });
     }
 
@@ -339,6 +647,8 @@
         
         function triggerSearch(val) {
           window.clearTimeout(window[`__kz${id}Timer`]);
+          const toolbar = inputEl.closest(".mk-toolbar");
+          if (toolbar) toolbar.setAttribute("data-loading", "1");
           window[`__kz${id}Timer`] = window.setTimeout(() => {
             state.update({ [stateKey]: val });
             if (window.KZUI) {
@@ -417,12 +727,12 @@
         if (element.dataset.action === "filter-expert-search-cat") {
           const inputEl = document.getElementById("expertSearchInput");
           const descEl = document.getElementById("expertDemandDesc");
-          const activeChip = document.querySelector(".chip-row .chip.active");
-          const currentTag = activeChip ? activeChip.dataset.tag : "全部";
+          const nextTag = "全部";
           const query = inputEl ? inputEl.value : "";
           const desc = descEl ? descEl.value : "";
           state.update({
             expertSearchCategory: val,
+            expertSearchTag: nextTag,
             expertSearchQuery: query,
             expertSearchDesc: desc
           });
@@ -435,9 +745,17 @@
             optBtn.classList.toggle("is-selected", isMatch);
             optBtn.setAttribute("aria-selected", String(isMatch));
           });
-          const container = document.getElementById("expert-results-container");
-          if (container && window.KZUI) {
-            container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag, val, desc, Boolean(window.__kzTalentMatched));
+          const tagRow = document.getElementById("expertSearchTagRow");
+          if (tagRow && window.KZUI?.renderExpertDirectionTagsHtml) {
+            tagRow.innerHTML = window.KZUI.renderExpertDirectionTagsHtml(val, nextTag);
+            tagRow.scrollLeft = 0;
+            bind();
+          }
+          if (descEl && window.KZUI?.expertDemandPlaceholder) {
+            descEl.placeholder = window.KZUI.expertDemandPlaceholder(val, nextTag);
+          }
+          if (document.body.dataset.page === "expertMatchResult") {
+            refreshExpertResultPage({ query, category: val, tag: nextTag, desc, withThinking: false });
           }
           return;
         }
@@ -537,9 +855,54 @@
         return;
       }
 
+      if (element.dataset.action === "select-policy-node") {
+        element.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            element.click();
+          }
+        });
+      }
+
       element.addEventListener("click", (event) => {
         const action = element.dataset.action;
         if (action !== "toast") event.preventDefault();
+
+        if (action === "switch-tab") {
+          performTabSwitch(element.dataset.tabPage, element.getAttribute("href"));
+          return;
+        }
+
+        if (action === "switch-ai-case" || action === "switch-need-case") {
+          const rawHref = element.getAttribute("href");
+          if (rawHref) {
+            const targetUrl = new URL(rawHref, window.location.href);
+            const scrollBox = document.querySelector(".need-match-case-switch");
+            const savedScrollLeft = scrollBox ? scrollBox.scrollLeft : 0;
+            try {
+              window.history.replaceState({}, "", targetUrl.href);
+            } catch (_) {
+              window.location.replace(targetUrl.href);
+              return;
+            }
+            reloadUi();
+            const nextScrollBox = document.querySelector(".need-match-case-switch");
+            if (nextScrollBox && savedScrollLeft) nextScrollBox.scrollLeft = savedScrollLeft;
+          }
+          return;
+        }
+
+        if (action === "go-back") {
+          const fallback = element.getAttribute("href");
+          if (window.KZNavigation?.safeBack) {
+            window.KZNavigation.safeBack(fallback);
+          } else if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            navigate(fallback, "pop");
+          }
+          return;
+        }
 
         if (action === "expand") {
           element.classList.toggle("expanded");
@@ -616,7 +979,9 @@
           const idx = element.dataset.nodeIndex;
           if (stepper && idx !== undefined) {
             stepper.querySelectorAll("[data-action='select-policy-node']").forEach((nodeEl) => {
-              nodeEl.classList.toggle("is-selected", nodeEl.dataset.nodeIndex === idx);
+              const on = nodeEl.dataset.nodeIndex === idx;
+              nodeEl.classList.toggle("is-selected", on);
+              nodeEl.setAttribute("aria-selected", String(on));
             });
             stepper.querySelectorAll("[data-node-panel]").forEach((panelEl) => {
               panelEl.classList.toggle("hidden", panelEl.dataset.nodePanel !== idx);
@@ -690,7 +1055,7 @@
           const inputEl = document.getElementById("expertSearchInput");
           const catEl = document.getElementById("expertSearchCatFilter");
           const descEl = document.getElementById("expertDemandDesc");
-          const activeChip = document.querySelector(".chip-row .chip.active");
+          const activeChip = document.querySelector("#expertSearchTagRow .chip.active") || document.querySelector(".chip-row .chip.active");
           let currentTag = activeChip ? activeChip.dataset.tag : "全部";
 
           if (action === "filter-expert-tag") {
@@ -702,68 +1067,44 @@
           const query = (inputEl ? inputEl.value : "").trim();
           const category = catEl ? (catEl.value || "") : "";
           const desc = (descEl ? descEl.value : "").trim();
+          if (action === "filter-expert-tag" && descEl && window.KZUI?.expertDemandPlaceholder) {
+            descEl.placeholder = window.KZUI.expertDemandPlaceholder(category, currentTag);
+          }
           state.update({
             expertSearchQuery: query,
             expertSearchCategory: category,
+            expertSearchTag: currentTag,
             expertSearchDesc: desc
           });
           const container = document.getElementById("expert-results-container");
           const slotEl = document.getElementById("expert-thinking-slot");
 
-          if (action === "do-expert-search" && slotEl && container && window.KZUI) {
-            const searchBtn = element;
-            const originalHtml = searchBtn.innerHTML;
-            searchBtn.disabled = true;
-            searchBtn.style.opacity = "0.75";
-            searchBtn.textContent = "正在深度思考中...";
-
-            const targetLabel = query || (currentTag !== "全部" ? currentTag : "") || category || "全库高匹配专家";
-            const thinkingLines = [
-              `解析人才匹配目标「${targetLabel}」${category ? `（研究领域：${category}）` : ""}，提取核心技术与学科特征…`,
-              desc
-                ? `深度拆解需求描述「${desc.slice(0, 26)}${desc.length > 26 ? "…" : ""}」，结合语义同义词库扩展关联研究方向…`
-                : `联动福建省重点产业链知识图谱，扩展「${targetLabel}」相关学科与技术同义词…`,
-              `并发检索高校教授与科研团队数据库，交叉评估研究方向、学术成果与产学研转化契合度…`,
-              `完成多维匹配度加权评分，按优先级生成对口专家与团队推荐清单。`
-            ];
-
-            slotEl.classList.remove("hidden");
-            container.classList.add("hidden");
-
-            const screen = document.querySelector(".app-screen");
-            if (screen) {
-              const targetTop = slotEl.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop - 12;
-              screen.scrollTop = Math.max(0, targetTop);
+          if (action === "do-expert-search" && window.KZUI) {
+            if (document.body.dataset.page === "expertMatchResult") {
+              refreshExpertResultPage({
+                query,
+                category,
+                tag: currentTag,
+                desc,
+                withThinking: true,
+                searchBtn: element
+              });
+              return;
             }
-
-            playAiThinking({
-              container: slotEl,
-              lines: thinkingLines,
-              onComplete: ({ durationLabel }) => {
-                window.__kzTalentMatched = true;
-                if (window.KZUI?.renderCollapsedThinkingHtml) {
-                  slotEl.innerHTML = window.KZUI.renderCollapsedThinkingHtml(thinkingLines, durationLabel);
-                }
-                container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag, category, desc, true);
-                container.classList.remove("hidden");
-                searchBtn.disabled = false;
-                searchBtn.style.opacity = "";
-                searchBtn.innerHTML = originalHtml;
-                bind();
-                toast("AI 人才匹配研判已完成，匹配结果已生成。");
-              }
-            });
+            const params = { run: "1" };
+            if (query) params.q = query;
+            if (category) params.cat = category;
+            if (currentTag && currentTag !== "全部") params.tag = currentTag;
+            if (desc) {
+              if (desc.length <= 300) params.desc = desc;
+              else params.descRef = "1";
+            }
+            navigate(window.KZUI.href("expertMatchResult", params));
             return;
           }
 
-          if (container && window.KZUI) {
-            if (slotEl && !window.__kzTalentMatched) slotEl.classList.add("hidden");
-            container.classList.remove("hidden");
-            container.innerHTML = window.KZUI.renderExpertLoadingHtml(query || desc.slice(0, 14) || category || currentTag);
-            window.clearTimeout(window.__kzExpertSearchTimer);
-            window.__kzExpertSearchTimer = window.setTimeout(() => {
-              container.innerHTML = window.KZUI.renderExpertListHtml(query, currentTag, category, desc, Boolean(window.__kzTalentMatched));
-            }, 450);
+          if (action === "filter-expert-tag" && document.body.dataset.page === "expertMatchResult") {
+            refreshExpertResultPage({ query, category, tag: currentTag, desc, withThinking: false });
           }
         }
 
@@ -876,12 +1217,11 @@
           const rdOk = document.getElementById("calc-rd-ratio")?.checked;
           const score = (inFujian ? 40 : 10) + (highTech ? 35 : 15) + (rdOk ? 25 : 10);
           const subsidy = box.dataset.policySubsidy || "最高50-200万元";
+          const level = score >= 85 ? "high" : score >= 60 ? "mid" : "low";
           const levelText = score >= 85 ? "高度符合申报条件，建议立即准备材料" : score >= 60 ? "基本符合条件，建议补充佐证材料后申报" : "当前条件匹配偏低，建议先培育高企/研发资质";
-          resultEl.style.background = score >= 85 ? "#f0fdf4" : score >= 60 ? "#fffbeb" : "#fef2f2";
-          resultEl.style.borderColor = score >= 85 ? "#bbf7d0" : score >= 60 ? "#fde68a" : "#fecaca";
-          resultEl.style.color = score >= 85 ? "#166534" : score >= 60 ? "#92400e" : "#991b1b";
-          resultEl.innerHTML = `<strong>测算匹配度：${score}分</strong><br/>结论：${levelText}。<br/>参考扶持力度：${subsidy}`;
-          resultEl.classList.remove("hidden");
+          resultEl.removeAttribute("style");
+          resultEl.className = `pc-result is-${level}`;
+          resultEl.innerHTML = `<strong>测算匹配度：${score}分</strong><span>结论：${levelText}</span><span>参考扶持力度：${subsidy}</span>`;
           toast(`测算完成：匹配度 ${score} 分。`);
           return;
         }
@@ -904,15 +1244,45 @@
             toast("请输入您想查询的技术问题、专家方向或政策需求。");
             return;
           }
-          runAgentComboWithThinking(query);
+          state.update({ agentQuery: query });
+          navigate(window.KZUI.href("agentComboResult", { q: query, run: "1" }));
           return;
         }
 
         if (action === "pick-agent-prompt") {
-          const promptText = element.dataset.prompt || "";
-          const inputEl = document.getElementById("agentComboInput");
-          if (inputEl) inputEl.value = promptText;
-          runAgentComboWithThinking(promptText);
+          const promptText = (element.dataset.prompt || "").trim();
+          if (!promptText) return;
+          state.update({ agentQuery: promptText });
+          navigate(window.KZUI.href("agentComboResult", { q: promptText, run: "1" }));
+          return;
+        }
+
+        if (action === "rerun-agent-combo") {
+          const inputEl = document.getElementById("agentResultInput");
+          const query = (inputEl?.value || "").trim();
+          if (!query) {
+            toast("请输入您想查询的技术问题、专家方向或政策需求。");
+            return;
+          }
+          const metaEl = document.getElementById("agent-combo-result-meta");
+          const activeTab = (metaEl && metaEl.dataset.tab) || "all";
+          refreshAgentComboResultPage({ query, activeTab, withThinking: true, searchBtn: element });
+          return;
+        }
+
+        if (action === "switch-agent-combo-prompt") {
+          const promptText = (element.dataset.prompt || "").trim();
+          if (!promptText) return;
+          refreshAgentComboResultPage({ query: promptText, activeTab: "all", withThinking: true });
+          return;
+        }
+
+        if (action === "filter-agent-combo-tab") {
+          const nextTab = element.dataset.tab || "all";
+          const metaEl = document.getElementById("agent-combo-result-meta");
+          const inputEl = document.getElementById("agentResultInput");
+          const query = ((inputEl ? inputEl.value : (metaEl?.dataset.query || "")) || "").trim();
+          refreshAgentComboResultPage({ query, activeTab: nextTab, withThinking: false });
           return;
         }
 
@@ -979,7 +1349,7 @@
           if (page === "achievementMatch") {
             dynamicAchRes = window.KZUI?.computeDynamicAchievementMatches
               ? window.KZUI.computeDynamicAchievementMatches(inputVal, textVal)
-              : { total: 219, matchedCount: 5, top: [], terms: [] };
+              : { total: 245, matchedCount: 5, top: [], terms: [] };
             const hitWords = dynamicAchRes.terms.slice(0, 4).join(" / ") || inputVal;
             thinkingLines = [
               `正在解析成果检索需求「${inputVal}」，提取核心技术特征：${hitWords}…`,
@@ -1011,6 +1381,9 @@
               if (page === "achievementMatch" && !new URLSearchParams(window.location.search).has("case") && window.KZUI?.renderDynamicAchievementResultsHtml) {
                 if (resultEl) resultEl.innerHTML = window.KZUI.renderDynamicAchievementResultsHtml(inputVal, textVal);
               } else if (page === "policyMatch" && !new URLSearchParams(window.location.search).has("case")) {
+                if (resultEl && window.KZUI?.renderDynamicPolicyResultsHtml) {
+                  resultEl.innerHTML = window.KZUI.renderDynamicPolicyResultsHtml(inputVal, textVal);
+                }
                 // 保持动态思考胶囊，并将当前输入的企业名称透传到政策解读链接
                 document.querySelectorAll('a[data-policy-interpret="true"]').forEach((link) => {
                   const pid = link.dataset.policyId || "";
@@ -1157,14 +1530,24 @@
         }
 
         if (action === "save-expert-search") {
+          const resultContainer = document.getElementById("expert-results-container");
+          if (resultContainer?.classList.contains("hidden")) {
+            toast("匹配结果正在生成，请稍候保存。");
+            return;
+          }
+          const metaEl = document.getElementById("expert-match-result-meta");
           const inputEl = document.getElementById("expertSearchInput") || document.getElementById("expert-query");
           const catEl = document.getElementById("expertSearchCatFilter");
           const descEl = document.getElementById("expertDemandDesc");
-          const activeChip = document.querySelector(".chip-row .chip.active");
-          const tagLabel = activeChip && activeChip.dataset.tag && activeChip.dataset.tag !== "全部" ? activeChip.dataset.tag : "";
-          const catLabel = catEl && catEl.value ? catEl.value : "";
-          const descLabel = (descEl?.value || "").trim().slice(0, 18);
-          const query = (inputEl?.value || "").trim() || [catLabel, descLabel, tagLabel].filter(Boolean).join(" · ") || "全部领域专家";
+          const activeChip = document.querySelector("#expertSearchTagRow .chip.active") || document.querySelector(".chip-row .chip.active");
+          const tagLabel = activeChip
+            ? (activeChip.dataset.tag && activeChip.dataset.tag !== "全部" ? activeChip.dataset.tag : "")
+            : (metaEl?.dataset.tag && metaEl.dataset.tag !== "全部" ? metaEl.dataset.tag : "");
+          const catLabel = catEl ? (catEl.value || "") : (metaEl?.dataset.cat || "");
+          const descRaw = descEl ? (descEl.value || "") : (metaEl?.dataset.desc || "");
+          const descLabel = descRaw.trim().slice(0, 18);
+          const queryRaw = inputEl ? (inputEl.value || "") : (metaEl?.dataset.query || "");
+          const query = queryRaw.trim() || [catLabel, descLabel, tagLabel].filter(Boolean).join(" · ") || "全部领域专家";
           let titleNodes = document.querySelectorAll("#expert-results-container .row-title-text");
           if (!titleNodes.length) {
             titleNodes = document.querySelectorAll(".expert-card[data-expert-id]");
@@ -1185,6 +1568,16 @@
         if (action === "clear-new-home-search") {
           state.update({ newHomeQuery: "" });
           reloadUi();
+          return;
+        }
+
+        if (action === "back-expert-search") {
+          if (document.referrer && document.referrer.includes("expert-search.html") && window.history.length > 1) {
+            window.KZNavigation?.rememberIntent?.("pop");
+            window.history.back();
+          } else {
+            navigate(window.KZUI.href("expertSearch"), "pop");
+          }
           return;
         }
 
@@ -1244,16 +1637,16 @@
         const isCurrentlyNew = document.body.dataset.page === "newHome";
         const newMode = isCurrentlyNew ? "classic" : "new";
         localStorage.setItem("kz-home-mode", newMode);
+        const targetPage = newMode === "new" ? "newHome" : "home";
         const inPages = window.location.pathname.includes("/pages/");
         const targetUrl = newMode === "new"
           ? (inPages ? "../pages/new-home.html" : "pages/new-home.html")
           : (inPages ? "../index.html" : "index.html");
+        performTabSwitch(targetPage, targetUrl, { modeSwitch: true });
         toast(newMode === "new" ? "已切换到企业服务端首页" : "已切换到产业分析端首页");
-        setTimeout(() => {
-          window.location.href = targetUrl;
-        }, 300);
       });
     }
+    try { mountDemandFab(); } catch (e) { /* 运行时不支持 DOM 挂载时忽略 */ }
   }
 
   function playAiThinking({ container, lines = [], stepMs = 520, onComplete }) {
@@ -1348,40 +1741,13 @@
     streamLine(0);
   }
 
-  function runAgentComboWithThinking(query) {
-    state.update({ agentQuery: query });
-    const container = document.getElementById("agent-combo-result");
-    if (!container || !window.KZUI || typeof window.KZUI.computeAgentComboData !== "function") return;
-    const combo = window.KZUI.computeAgentComboData(query);
-    const domainText = combo.domainLabels.length ? combo.domainLabels.join(" / ") : query.slice(0, 14);
-    const enterpriseName = (combo.profile && combo.profile.name) || "当前企业主体";
-    const thinkingLines = [
-      `正在解析用户意图「${query}」及企业画像（${enterpriseName}）…`,
-      `提取核心技术语义：${domainText}，自动扩展同义技术图谱…`,
-      `并发检索高校专家库（${combo.teacherTotal} 位）与科技成果库（${combo.achievementTotal} 项），初筛命中 ${combo.experts.length} 位高契合专家、${combo.achievements.length} 项相关成果…`,
-      `结合福建省四级政策库（${combo.policyTotal} 项）交叉校验申报门槛，正在生成四链组合对接方案。`
-    ];
-
-    playAiThinking({
-      container,
-      lines: thinkingLines,
-      onComplete: ({ durationLabel }) => {
-        container.innerHTML = window.KZUI.renderAgentComboResultHtml(query, {
-          thinkingLines,
-          durationLabel
-        });
-        bind();
-        toast("AI 深度思考完成，已生成专家/成果/政策组合方案。");
-      }
-    });
-  }
-
   function openConfirmModal({ title, message, confirmText = "确认", onConfirm }) {
     document.getElementById("kz-confirm-modal")?.remove();
     const shell = document.querySelector(".phone-shell") || document.body;
+    const isScoped = shell !== document.body;
     const overlay = document.createElement("div");
     overlay.id = "kz-confirm-modal";
-    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:center;justify-content:center;padding:20px;";
+    overlay.style.cssText = `position:${isScoped ? "absolute" : "fixed"};inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:center;justify-content:center;padding:20px;`;
     overlay.innerHTML = `
       <div style="width:100%;max-width:340px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);">
         <div id="kz-confirm-title" style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:8px;"></div>
@@ -1407,45 +1773,45 @@
 
   function openEnterpriseProfileModal() {
     document.getElementById("kz-profile-modal")?.remove();
-    const profile = state.read().enterpriseProfile || {};
-    const shell = document.querySelector(".phone-shell") || document.body;
+    const profile = (state.read() && state.read().enterpriseProfile) || {};
     const overlay = document.createElement("div");
     overlay.id = "kz-profile-modal";
-    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;";
+    overlay.className = "kz-modal";
     overlay.innerHTML = `
-      <div style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);max-height:85vh;overflow-y:auto;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div>
-            <div style="font-size:16px;font-weight:700;color:#0f172a;">编辑我的企业档案</div>
-            <div style="font-size:12px;color:#64748b;margin-top:2px;">保存后将自动联动政策测算、需求预测与对接预约</div>
+      <div class="kz-profile" role="dialog" aria-label="编辑我的企业档案">
+        <div class="kz-profile__head">
+          <div class="kz-profile__head-copy">
+            <div class="kz-profile__title">编辑我的企业档案</div>
+            <div class="kz-profile__sub">保存后将自动联动政策测算、需求预测与对接预约</div>
           </div>
-          <button type="button" id="kz-profile-close" style="border:none;background:#f1f5f9;color:#475569;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;">×</button>
+          <button type="button" id="kz-profile-close" class="kz-profile__close" aria-label="关闭">×</button>
         </div>
-        <form id="kz-profile-form" style="display:flex;flex-direction:column;gap:10px;">
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>企业名称 *</span><input name="name" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>所属行业</span><input name="industry" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>所在设区市</span><input name="region" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+        <form id="kz-profile-form" class="kz-profile__form">
+          <label class="kz-profile__field"><span>企业名称 *</span><input name="name" required /></label>
+          <div class="kz-profile__grid">
+            <label class="kz-profile__field"><span>所属行业</span><input name="industry" /></label>
+            <label class="kz-profile__field"><span>所在设区市</span><input name="region" /></label>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>企业资质</span><input name="qualification" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>研发投入占比</span><input name="rdRatio" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          <div class="kz-profile__grid">
+            <label class="kz-profile__field"><span>企业资质</span><input name="qualification" /></label>
+            <label class="kz-profile__field"><span>研发投入占比</span><input name="rdRatio" /></label>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>联系人</span><input name="contactName" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#334155;"><span>联系电话</span><input name="phone" required style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" /></label>
+          <div class="kz-profile__grid">
+            <label class="kz-profile__field"><span>联系人</span><input name="contactName" required /></label>
+            <label class="kz-profile__field"><span>联系电话</span><input name="phone" required /></label>
           </div>
-          <div style="display:flex;gap:8px;margin-top:6px;">
-            <button type="button" id="kz-profile-cancel" class="ghost-btn" style="flex:1;">取消</button>
-            <button type="submit" class="action-btn" style="flex:1;">保存企业档案</button>
+          <div class="kz-profile__actions">
+            <button type="button" id="kz-profile-cancel" class="ghost-btn">取消</button>
+            <button type="submit" class="action-btn">保存企业档案</button>
           </div>
         </form>
       </div>
     `;
-    shell.appendChild(overlay);
+    const shell = document.querySelector(".phone-shell");
+    (shell || document.body).appendChild(overlay);
     const form = overlay.querySelector("#kz-profile-form");
     ["name", "industry", "region", "qualification", "rdRatio", "contactName", "phone"].forEach((k) => {
-      if (form.elements[k]) form.elements[k].value = profile[k] || "";
+      if (form.elements && form.elements[k]) form.elements[k].value = profile[k] || "";
     });
     const close = () => overlay.remove();
     overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
@@ -1473,9 +1839,10 @@
     document.getElementById("kz-demand-modal")?.remove();
     const profile = state.read().enterpriseProfile || {};
     const shell = document.querySelector(".phone-shell") || document.body;
+    const isScoped = shell !== document.body;
     const overlay = document.createElement("div");
     overlay.id = "kz-demand-modal";
-    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;";
+    overlay.style.cssText = `position:${isScoped ? "absolute" : "fixed"};inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;`;
     overlay.innerHTML = `
       <div style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -1532,9 +1899,10 @@
     document.getElementById("kz-booking-modal")?.remove();
     const profile = state.read().enterpriseProfile || {};
     const shell = document.querySelector(".phone-shell") || document.body;
+    const isScoped = shell !== document.body;
     const overlay = document.createElement("div");
     overlay.id = "kz-booking-modal";
-    overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;";
+    overlay.style.cssText = `position:${isScoped ? "absolute" : "fixed"};inset:0;z-index:9999;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:16px;`;
     const actionName = target.targetType === "金融产品" ? "金融咨询预约" : "产学研对接预约";
     overlay.innerHTML = `
       <div style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(15,23,42,0.22);font-family:inherit;">
@@ -2022,10 +2390,179 @@
     }, 600);
   }
 
+  function runExpertMatchResultThinking() {
+    if (document.body.dataset.page !== "expertMatchResult" || window.__kzExpertResultThinkingRunning) return;
+    const slotEl = document.getElementById("expert-result-thinking-slot");
+    const container = document.getElementById("expert-results-container");
+    const metaEl = document.getElementById("expert-match-result-meta");
+    if (!slotEl || !container || slotEl.dataset.runThinking !== "1") return;
+
+    window.__kzExpertResultThinkingRunning = true;
+    const inputEl = document.getElementById("expertSearchInput");
+    const catEl = document.getElementById("expertSearchCatFilter");
+    const descEl = document.getElementById("expertDemandDesc");
+    const activeChip = document.querySelector("#expertSearchTagRow .chip.active");
+    const query = (inputEl ? inputEl.value : (metaEl?.dataset.query || "")).trim();
+    const category = (catEl ? (catEl.value || "") : (metaEl?.dataset.cat || "")).trim();
+    const tag = (activeChip ? activeChip.dataset.tag : (metaEl?.dataset.tag || "全部")) || "全部";
+    const desc = (descEl ? descEl.value : (metaEl?.dataset.desc || "")).trim();
+    refreshExpertResultPage({ query, category, tag, desc, withThinking: true });
+  }
+
+  function runAgentComboResultThinking() {
+    if (document.body.dataset.page !== "agentComboResult" || window.__kzAgentResultThinkingRunning) return;
+    const slotEl = document.getElementById("agent-result-thinking-slot");
+    const container = document.getElementById("agent-combo-results-container");
+    const metaEl = document.getElementById("agent-combo-result-meta");
+    if (!slotEl || !container || slotEl.dataset.runThinking !== "1") return;
+
+    window.__kzAgentResultThinkingRunning = true;
+    const inputEl = document.getElementById("agentResultInput");
+    const query = (inputEl ? inputEl.value : (metaEl?.dataset.query || "")).trim();
+    const activeTab = (metaEl?.dataset.tab || "all").trim() || "all";
+    refreshAgentComboResultPage({ query, activeTab, withThinking: true });
+  }
+
+  // 找服务「发需求」：右下角圆形悬浮按钮，可按住拖动，松手吸附最近的左/右边缘并记忆位置。
+  function mountDemandFab() {
+    if (window.__kzSvFabResizeCleanup) {
+      window.__kzSvFabResizeCleanup();
+      window.__kzSvFabResizeCleanup = null;
+    }
+    const shell = document.querySelector(".phone-shell");
+    shell?.querySelector(".sv-fab")?.remove();
+    if (!shell || document.body.dataset.page !== "market") return;
+    const STORE = "kz.svFabPos";
+    const SIZE = 56, MARGIN = 12, TOP_SAFE = 54, TAB_H = 84;
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { saved = null; }
+    if (!saved || saved.v !== 2) saved = null;
+
+    const fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "sv-fab";
+    fab.setAttribute("aria-label", "发需求");
+    fab.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="sv-fab__text">发需求</span>';
+    shell.appendChild(fab);
+
+    const bounds = () => {
+      const r = shell.getBoundingClientRect();
+      const minX = MARGIN, maxX = Math.max(MARGIN, r.width - SIZE - MARGIN);
+      const minY = TOP_SAFE, maxY = Math.max(TOP_SAFE, r.height - TAB_H - SIZE - MARGIN);
+      return { minX, maxX, minY, maxY, w: r.width };
+    };
+    const place = (x, y, animate) => {
+      const b = bounds();
+      const nx = Math.min(b.maxX, Math.max(b.minX, x));
+      const ny = Math.min(b.maxY, Math.max(b.minY, y));
+      if (animate) {
+        fab.classList.remove("is-drag");
+        requestAnimationFrame(() => { fab.style.left = nx + "px"; fab.style.top = ny + "px"; });
+      } else {
+        fab.style.left = nx + "px"; fab.style.top = ny + "px";
+      }
+      return { x: nx, y: ny, b };
+    };
+
+    if (saved && (saved.side === "left" || saved.side === "right") && Number.isFinite(saved.fy)) {
+      const b = bounds();
+      const x = saved.side === "left" ? b.minX : b.maxX;
+      place(x, b.minY + saved.fy * (b.maxY - b.minY), false);
+    } else {
+      place(bounds().maxX, bounds().maxY, false);
+    }
+
+    let dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    fab.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true; moved = false;
+      sx = e.clientX; sy = e.clientY;
+      const r = fab.getBoundingClientRect(), sh = shell.getBoundingClientRect();
+      ox = r.left - sh.left; oy = r.top - sh.top;
+      try { fab.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      fab.classList.add("is-hold");
+    });
+    fab.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) > 6) { moved = true; fab.classList.add("is-drag"); }
+      if (moved) place(ox + dx, oy + dy, false);
+    });
+    const finish = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      fab.classList.remove("is-hold");
+      if (!moved) return;
+      try { fab.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      const r = fab.getBoundingClientRect(), sh = shell.getBoundingClientRect();
+      const b = bounds();
+      const side = (r.left - sh.left + SIZE / 2) < sh.width / 2 ? "left" : "right";
+      const y = r.top - sh.top;
+      place(side === "left" ? b.minX : b.maxX, y, true);
+      try { localStorage.setItem(STORE, JSON.stringify({ v: 2, side, fy: (y - b.minY) / Math.max(1, b.maxY - b.minY) })); } catch (err) { /* ignore */ }
+      fab.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+    };
+    fab.addEventListener("click", (e) => { e.preventDefault(); openPublishDemandModal(); });
+    fab.addEventListener("pointerup", finish);
+    fab.addEventListener("pointercancel", finish);
+    const onFabResize = () => {
+      if (dragging) return;
+      const r = fab.getBoundingClientRect(), sh = shell.getBoundingClientRect();
+      place(r.left - sh.left, r.top - sh.top, false);
+    };
+    window.addEventListener("resize", onFabResize);
+    window.__kzSvFabResizeCleanup = () => window.removeEventListener("resize", onFabResize);
+  }
+
+  function startReportProgressTicker() {
+    if (window.__kzReportTicker) return;
+    window.__kzReportTicker = window.setInterval(() => {
+      if (document.hidden) return;
+      const st = window.KZState;
+      if (!st || typeof st.advanceReportProgress !== "function") return;
+      const result = st.advanceReportProgress(2);
+      if (!result) return;
+      if (result.completed) {
+        window.KZUI.render();
+        bind();
+        return;
+      }
+      const ring = document.querySelector(`[data-report-progress="${result.id}"]`);
+      if (ring) {
+        ring.style.setProperty("--p", String(result.progress));
+        ring.dataset.progress = String(result.progress);
+        const num = ring.querySelector("b");
+        if (num) num.textContent = `${result.progress}%`;
+      }
+    }, 2500);
+  }
+
+  const initialBodyPage = document.body.dataset.page || "";
+  const urlTabParam = new URLSearchParams(window.location.search).get("tab") || "";
+  if (PRIMARY_TAB_PAGES.has(initialBodyPage) && PRIMARY_TAB_PAGES.has(urlTabParam) && urlTabParam !== initialBodyPage) {
+    document.body.dataset.page = urlTabParam;
+    document.body.classList.toggle("gg-inner", urlTabParam === "home");
+    document.body.classList.remove("gg-drill");
+    if (urlTabParam === "home" || urlTabParam === "newHome") {
+      try { localStorage.setItem("kz-home-mode", urlTabParam === "home" ? "classic" : "new"); } catch (_) {}
+    }
+  }
+
+  window.addEventListener("popstate", (event) => {
+    const currentPage = document.body.dataset.page || "";
+    const nextTab = (event.state && event.state.kzTab) || new URLSearchParams(window.location.search).get("tab") || "";
+    if (PRIMARY_TAB_PAGES.has(currentPage) && PRIMARY_TAB_PAGES.has(nextTab) && nextTab !== currentPage) {
+      performTabSwitch(nextTab, window.location.href, { skipHistory: true });
+    }
+  });
+
   if (document.body.dataset.page === "home" && !window.location.search.includes("industry")) {
     state.update({ selectedIndustry: "电子信息" });
   }
   window.KZUI.render();
   bind();
   runNodeReportProgress();
+  runExpertMatchResultThinking();
+  runAgentComboResultThinking();
+  if (document.body.dataset.page === "agent") startReportProgressTicker();
 })();

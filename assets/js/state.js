@@ -85,12 +85,37 @@
     return notifications.find((item) => item.id === id) || null;
   }
 
-  function addReport(title, type = "AI 研判报告", status = "已完成") {
+  function addReport(title, type = "AI 研判报告", status = "已完成", progress) {
     const state = read();
-    const item = { id: `report-${Date.now()}`, title, type, status, time: nowLabel() };
+    // 进度缺省规则：生成中默认 65%，其余视为 100%（供最近研判进度环实时展示）
+    const value = typeof progress === "number"
+      ? Math.max(0, Math.min(100, progress))
+      : (status === "生成中" ? 65 : 100);
+    const item = { id: `report-${Date.now()}`, title, type, status, progress: value, time: nowLabel() };
     update({ reports: [item, ...state.reports] });
     addNotification("AI 任务", `${title}已生成完成。`, { targetRoute: "reportView", targetId: item.id });
     return item;
+  }
+
+  // 最近研判「生成中」报告的进度推进：每次调用 +2%（上限 99%）；达到 100 时置为已完成并推送通知。
+  function advanceReportProgress(step = 2) {
+    const state = read();
+    const idx = state.reports.findIndex((r) => r && r.status === "生成中");
+    if (idx === -1) return null;
+    const report = state.reports[idx];
+    const next = Math.min(100, (typeof report.progress === "number" ? report.progress : 65) + step);
+    if (next >= 100) {
+      const done = { ...report, status: "已完成", progress: 100 };
+      const reports = state.reports.slice();
+      reports[idx] = done;
+      update({ reports });
+      addNotification("AI 任务", `${report.title}已生成完成。`, { targetRoute: "reportView", targetId: done.id });
+      return { ...done, completed: true };
+    }
+    const reports = state.reports.slice();
+    reports[idx] = { ...report, progress: next };
+    update({ reports });
+    return { ...reports[idx], completed: false };
   }
 
   function deleteReport(id) {
@@ -251,6 +276,7 @@
     addNotification,
     markNotificationRead,
     addReport,
+    advanceReportProgress,
     deleteReport,
     regenerateReport,
     toggleFavorite,
